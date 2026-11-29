@@ -1,5 +1,39 @@
 [
   {
+    "date": "2026-11-29",
+    "anomalies": [
+      "M6.7 earthquake — 62 km NNW of Yelizovo, Russia",
+      "Quake clustering — 7 M4.5+ events in 24 h around Indonesia (swarm/aftershock pattern, computed from the feed)"
+    ],
+    "counts": {
+      "quakes_global_m45": 20,
+      "quakes_local_m25": 0,
+      "biggest_quake_mag": 6.7,
+      "gw_alerts_week": 0,
+      "kp_latest": 2.33,
+      "kp_max_today": 3.67,
+      "aqi_max_today": 39,
+      "closest_neo_km": 23795825,
+      "moon_illum_pct": 71,
+      "space_headlines": 5,
+      "local_outlets_live": 1
+    },
+    "snapshot": {
+      "kp_latest": 2.33,
+      "kp_max_today": 3.67,
+      "biggest_quake_mag": 6.7,
+      "closest_neo_km": 23795825,
+      "aqi_max_today": 39,
+      "moon_illum_pct": 71,
+      "gw_alerts_week": 0,
+      "btc_usd": 58647,
+      "co2_ppm": "430.81",
+      "oni_anomaly": "+2.46"
+    },
+    "prev_hash": "5f8ed0ca42321bb7123f67aeb4cca95189fedd5e91e8fc276e70a34231fbfeb2",
+    "hash": "cf272dd814daaef76cfa632c386deac238fb81a3318fc32d49c069f954c03eb4"
+  },
+  {
     "date": "2026-11-28",
     "anomalies": [],
     "counts": {
