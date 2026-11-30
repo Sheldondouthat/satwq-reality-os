@@ -1,20 +1,21 @@
 {
-  "date": "2026-11-29",
-  "generated_at": "2026-11-29T11:16:08.902Z",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T11:16:08.674Z",
   "flags": [
-    "M6.7 earthquake — 62 km NNW of Yelizovo, Russia",
-    "Quake clustering — 7 M4.5+ events in 24 h around Indonesia (swarm/aftershock pattern, computed from the feed)"
+    "M6.0 earthquake — 287 km ESE of Attu Station, Alaska",
+    "M7.4 earthquake — 295 km ESE of Attu Station, Alaska",
+    "Quake clustering — 16 M4.5+ events in 24 h around Alaska (swarm/aftershock pattern, computed from the feed)"
   ],
   "counts": {
-    "quakes_global_m45": 20,
+    "quakes_global_m45": 26,
     "quakes_local_m25": 0,
-    "biggest_quake_mag": 6.7,
+    "biggest_quake_mag": 7.4,
     "gw_alerts_week": 0,
-    "kp_latest": 2.33,
-    "kp_max_today": 3.67,
-    "aqi_max_today": 39,
-    "closest_neo_km": 23795825,
-    "moon_illum_pct": 71,
+    "kp_latest": 1.33,
+    "kp_max_today": 2,
+    "aqi_max_today": 34,
+    "closest_neo_km": 17697438,
+    "moon_illum_pct": 60,
     "space_headlines": 5,
     "local_outlets_live": 1
   }
