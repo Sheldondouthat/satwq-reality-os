@@ -5,9 +5,9 @@
   "data_ts": "2026-11-30T22:30:00.000Z",
   "data_epoch": 1796077800,
   "data_ts_label": "22:30 UTC \u00b7 NOV 30, 2026",
-  "rendered_ts": "2026-11-30T23:32:35.000Z",
-  "rendered_epoch": 1796081555,
-  "age_at_render_seconds": 3755,
+  "rendered_ts": "2026-11-30T23:47:37.000Z",
+  "rendered_epoch": 1796082457,
+  "age_at_render_seconds": 4657,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "STALE",
@@ -24,7 +24,7 @@
   "values": {
     "condition": "NORMAL",
     "stage_ft": 4.18,
-    "discharge_cfs": 3860,
+    "discharge_cfs": 3920,
     "trend_direction": "RISING",
     "trend_delta_ft": 0.1,
     "trend_over_hours": 3,
