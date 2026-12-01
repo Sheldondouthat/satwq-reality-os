@@ -1,21 +1,20 @@
 {
-  "date": "2026-11-30",
-  "generated_at": "2026-11-30T11:16:08.674Z",
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T11:16:07.001Z",
   "flags": [
-    "M6.0 earthquake — 287 km ESE of Attu Station, Alaska",
-    "M7.4 earthquake — 295 km ESE of Attu Station, Alaska",
-    "Quake clustering — 16 M4.5+ events in 24 h around Alaska (swarm/aftershock pattern, computed from the feed)"
+    "M6.8 earthquake — 4 km ESE of Nueva Palestina, Mexico",
+    "Quake clustering — 6 M4.5+ events in 24 h around Alaska (swarm/aftershock pattern, computed from the feed)"
   ],
   "counts": {
-    "quakes_global_m45": 26,
+    "quakes_global_m45": 16,
     "quakes_local_m25": 0,
-    "biggest_quake_mag": 7.4,
+    "biggest_quake_mag": 6.8,
     "gw_alerts_week": 0,
-    "kp_latest": 1.33,
-    "kp_max_today": 2,
-    "aqi_max_today": 34,
-    "closest_neo_km": 17697438,
-    "moon_illum_pct": 60,
+    "kp_latest": 0,
+    "kp_max_today": 0.67,
+    "aqi_max_today": 58,
+    "closest_neo_km": 10693017,
+    "moon_illum_pct": 49,
     "space_headlines": 5,
     "local_outlets_live": 1
   }
