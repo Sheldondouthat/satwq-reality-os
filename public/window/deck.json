@@ -2,12 +2,12 @@
   "format": "gev-window-frame/1",
   "room": "deck",
   "frame_file": "deck.png",
-  "data_ts": "2026-12-01T06:47:22.000Z",
-  "data_epoch": 1796107642,
-  "data_ts_label": "06:47 UTC \u00b7 DEC 01, 2026",
-  "rendered_ts": "2026-12-01T07:02:35.000Z",
-  "rendered_epoch": 1796108555,
-  "age_at_render_seconds": 913,
+  "data_ts": "2026-12-01T07:47:17.000Z",
+  "data_epoch": 1796111237,
+  "data_ts_label": "07:47 UTC \u00b7 DEC 01, 2026",
+  "rendered_ts": "2026-12-01T07:47:36.000Z",
+  "rendered_epoch": 1796111256,
+  "age_at_render_seconds": 19,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -21,9 +21,9 @@
   },
   "values": {
     "chain_ok": true,
-    "journal_records": 508,
-    "journal_last_journaled_at": "2026-12-01T06:42:23Z",
-    "last_evaluation_id": "evt-000384",
+    "journal_records": 509,
+    "journal_last_journaled_at": "2026-12-01T07:42:22Z",
+    "last_evaluation_id": "evt-000385",
     "last_evaluation_band": "NORMAL",
     "tasks_open": 0,
     "witness_wspr_ok": true,
@@ -32,15 +32,15 @@
     "lines": [
       {
         "label": "JOURNAL CHAIN",
-        "value": "UNBROKEN \u2014 CLOSING 7c4aca060566\u2026"
+        "value": "UNBROKEN \u2014 CLOSING 7a49ca6605e0\u2026"
       },
       {
         "label": "JOURNAL",
-        "value": "508 RECORDS (489 FEED) \u00b7 LAST JOURNALED 06:42 UTC"
+        "value": "509 RECORDS (490 FEED) \u00b7 LAST JOURNALED 07:42 UTC"
       },
       {
         "label": "EVALUATOR",
-        "value": "EVT-000384 \u00b7 BAND NORMAL \u00b7 NO-CROSSING \u00b7 06:47 UTC"
+        "value": "EVT-000385 \u00b7 BAND NORMAL \u00b7 NO-CROSSING \u00b7 07:47 UTC"
       },
       {
         "label": "HELM TASKS",
