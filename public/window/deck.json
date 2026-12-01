@@ -2,12 +2,12 @@
   "format": "gev-window-frame/1",
   "room": "deck",
   "frame_file": "deck.png",
-  "data_ts": "2026-12-01T16:47:20.000Z",
-  "data_epoch": 1796143640,
-  "data_ts_label": "16:47 UTC \u00b7 DEC 01, 2026",
-  "rendered_ts": "2026-12-01T16:47:33.000Z",
-  "rendered_epoch": 1796143653,
-  "age_at_render_seconds": 13,
+  "data_ts": "2026-12-01T16:57:21.000Z",
+  "data_epoch": 1796144241,
+  "data_ts_label": "16:57 UTC \u00b7 DEC 01, 2026",
+  "rendered_ts": "2026-12-01T17:02:38.000Z",
+  "rendered_epoch": 1796144558,
+  "age_at_render_seconds": 317,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -21,8 +21,8 @@
   },
   "values": {
     "chain_ok": true,
-    "journal_records": 520,
-    "journal_last_journaled_at": "2026-12-01T16:42:22Z",
+    "journal_records": 521,
+    "journal_last_journaled_at": "2026-12-01T16:57:21Z",
     "last_evaluation_id": "evt-000394",
     "last_evaluation_band": "NORMAL",
     "tasks_open": 0,
@@ -32,11 +32,11 @@
     "lines": [
       {
         "label": "JOURNAL CHAIN",
-        "value": "UNBROKEN \u2014 CLOSING 34bb3c3e6292\u2026"
+        "value": "UNBROKEN \u2014 CLOSING 3018e75d05a0\u2026"
       },
       {
         "label": "JOURNAL",
-        "value": "520 RECORDS (501 FEED) \u00b7 LAST JOURNALED 16:42 UTC"
+        "value": "521 RECORDS (502 FEED) \u00b7 LAST JOURNALED 16:57 UTC"
       },
       {
         "label": "EVALUATOR",
@@ -48,11 +48,11 @@
       },
       {
         "label": "WITNESS \u00b7 WSPR",
-        "value": "OK \u00b7 1,500 SPOTS \u00b7 15:56 UTC"
+        "value": "OK \u00b7 1,500 SPOTS \u00b7 16:56 UTC"
       },
       {
         "label": "WITNESS \u00b7 WP937",
-        "value": "NO READING \u2014 OPERATOR ENDPOINTS FAILING \u00b7 LAST ATTEMPT 15:56 UTC"
+        "value": "NO READING \u2014 OPERATOR ENDPOINTS FAILING \u00b7 LAST ATTEMPT 16:56 UTC"
       }
     ]
   }

@@ -5,9 +5,9 @@
   "data_ts": "2026-12-01T16:30:00.000Z",
   "data_epoch": 1796142600,
   "data_ts_label": "16:30 UTC \u00b7 DEC 01, 2026",
-  "rendered_ts": "2026-12-01T16:47:33.000Z",
-  "rendered_epoch": 1796143653,
-  "age_at_render_seconds": 1053,
+  "rendered_ts": "2026-12-01T17:02:38.000Z",
+  "rendered_epoch": 1796144558,
+  "age_at_render_seconds": 1958,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -20,20 +20,20 @@
     "detail": "sky-map-quest/home-node/journal, read on this node"
   },
   "values": {
-    "records_total": 503,
-    "feed_records": 501,
+    "records_total": 504,
+    "feed_records": 502,
     "verdict_records": 1,
     "coverage_from": "2026-11-15T07:30:00+00:00",
     "coverage_to": "2026-12-01T16:30:00+00:00",
     "chain_ok": true,
-    "closing_hash": "34bb3c3e62924a150bc68170fde8c5332e2c9f57bd559ccf27f47f6055d6b236",
+    "closing_hash": "3018e75d05a0418c111f7552a3aba7b49a84382d276de5f06042ce03278cb71d",
     "latest_kind": "feed-record",
     "drill_verdict": "FAIL",
     "headline": "THE JOURNAL \u2014 CHAIN UNBROKEN",
     "lines": [
       {
         "label": "RECORDS",
-        "value": "503 ON CHAIN \u2014 501 FEED \u00b7 1 REGISTRY-CHANGE \u00b7 1 VERDICT (+17 SEGMENT HEADER)"
+        "value": "504 ON CHAIN \u2014 502 FEED \u00b7 1 REGISTRY-CHANGE \u00b7 1 VERDICT (+17 SEGMENT HEADER)"
       },
       {
         "label": "COVERAGE",
@@ -41,11 +41,11 @@
       },
       {
         "label": "CHAIN",
-        "value": "UNBROKEN \u2014 CLOSING HASH 34bb3c3e6292\u2026"
+        "value": "UNBROKEN \u2014 CLOSING HASH 3018e75d05a0\u2026"
       },
       {
         "label": "LATEST",
-        "value": "FEED-RECORD \u00b7 DATA 16:30 UTC \u00b7 JOURNALED 16:42 UTC"
+        "value": "FEED-RECORD \u00b7 DATA 16:30 UTC \u00b7 JOURNALED 16:57 UTC"
       },
       {
         "label": "DEATH DRILL",
