@@ -2,16 +2,16 @@
   "format": "gev-window-frame/1",
   "room": "mind",
   "frame_file": "mind.png",
-  "data_ts": "2026-12-02T09:30:00.000Z",
-  "data_epoch": 1796203800,
-  "data_ts_label": "09:30 UTC \u00b7 DEC 02, 2026",
-  "rendered_ts": "2026-12-02T10:32:30.000Z",
-  "rendered_epoch": 1796207550,
-  "age_at_render_seconds": 3750,
+  "data_ts": "2026-12-02T10:30:00.000Z",
+  "data_epoch": 1796207400,
+  "data_ts_label": "10:30 UTC \u00b7 DEC 02, 2026",
+  "rendered_ts": "2026-12-02T11:02:32.000Z",
+  "rendered_epoch": 1796209352,
+  "age_at_render_seconds": 1952,
   "max_age_seconds": 3600,
   "freshness": {
-    "verdict": "STALE",
-    "basis": "age at render crossed the room record's 3600 s max-age"
+    "verdict": "CURRENT",
+    "basis": "record fresh at render: age inside the room record's 3600 s max-age"
   },
   "renderer_epoch": "2026-11-15",
   "min_channel_format": 1,
@@ -20,32 +20,32 @@
     "detail": "sky-map-quest/home-node/journal, read on this node"
   },
   "values": {
-    "records_total": 524,
-    "feed_records": 522,
+    "records_total": 525,
+    "feed_records": 523,
     "verdict_records": 1,
     "coverage_from": "2026-11-15T07:30:00+00:00",
-    "coverage_to": "2026-12-02T09:30:00+00:00",
+    "coverage_to": "2026-12-02T10:30:00+00:00",
     "chain_ok": true,
-    "closing_hash": "b608bed706a0eaf59838833739ecb4ee583afc13f5a4cfbc312ca68e4bbaba2b",
+    "closing_hash": "b6c6f965571d915bedbeb9fe6125aefef89c6d3f8c862531b7dfb23b03a98d3e",
     "latest_kind": "feed-record",
     "drill_verdict": "FAIL",
     "headline": "THE JOURNAL \u2014 CHAIN UNBROKEN",
     "lines": [
       {
         "label": "RECORDS",
-        "value": "524 ON CHAIN \u2014 522 FEED \u00b7 1 REGISTRY-CHANGE \u00b7 1 VERDICT (+18 SEGMENT HEADER)"
+        "value": "525 ON CHAIN \u2014 523 FEED \u00b7 1 REGISTRY-CHANGE \u00b7 1 VERDICT (+18 SEGMENT HEADER)"
       },
       {
         "label": "COVERAGE",
-        "value": "DATA 07:30 UTC \u2192 09:30 UTC \u00b7 2026-12-02"
+        "value": "DATA 07:30 UTC \u2192 10:30 UTC \u00b7 2026-12-02"
       },
       {
         "label": "CHAIN",
-        "value": "UNBROKEN \u2014 CLOSING HASH b608bed706a0\u2026"
+        "value": "UNBROKEN \u2014 CLOSING HASH b6c6f965571d\u2026"
       },
       {
         "label": "LATEST",
-        "value": "FEED-RECORD \u00b7 DATA 09:30 UTC \u00b7 JOURNALED 09:57 UTC"
+        "value": "FEED-RECORD \u00b7 DATA 10:30 UTC \u00b7 JOURNALED 10:57 UTC"
       },
       {
         "label": "DEATH DRILL",
