@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-01",
-  "generated_at": "2026-12-01T11:16:07.001Z",
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T11:16:10.984Z",
   "flags": [
-    "M6.8 earthquake — 4 km ESE of Nueva Palestina, Mexico",
+    "Quake clustering — 5 M4.5+ events in 24 h around Russia (swarm/aftershock pattern, computed from the feed)",
     "Quake clustering — 6 M4.5+ events in 24 h around Alaska (swarm/aftershock pattern, computed from the feed)"
   ],
   "counts": {
-    "quakes_global_m45": 16,
+    "quakes_global_m45": 17,
     "quakes_local_m25": 0,
-    "biggest_quake_mag": 6.8,
+    "biggest_quake_mag": 5.3,
     "gw_alerts_week": 0,
-    "kp_latest": 0,
-    "kp_max_today": 0.67,
-    "aqi_max_today": 58,
-    "closest_neo_km": 10693017,
-    "moon_illum_pct": 49,
+    "kp_latest": 1.33,
+    "kp_max_today": 2,
+    "aqi_max_today": 41,
+    "closest_neo_km": 13004033,
+    "moon_illum_pct": 38,
     "space_headlines": 5,
     "local_outlets_live": 1
   }
