@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-03",
+    "anomalies": [
+      "M1.0-class solar flare (peak 2026-12-03T05:20:00Z)"
+    ],
+    "counts": {
+      "quakes_global_m45": 15,
+      "quakes_local_m25": 0,
+      "biggest_quake_mag": 5.7,
+      "gw_alerts_week": 0,
+      "kp_latest": 1,
+      "kp_max_today": 1.33,
+      "aqi_max_today": 38,
+      "closest_neo_km": 9633247,
+      "moon_illum_pct": 27,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 1,
+      "kp_max_today": 1.33,
+      "biggest_quake_mag": 5.7,
+      "closest_neo_km": 9633247,
+      "aqi_max_today": 38,
+      "moon_illum_pct": 27,
+      "gw_alerts_week": 0,
+      "btc_usd": 52836,
+      "co2_ppm": "430.98",
+      "oni_anomaly": "+2.51"
+    },
+    "prev_hash": "be3df1cd91edb4e80a39465298354f29f039dcae99c8ecac2a375b2c9817b24c",
+    "hash": "3e80da0f82e30c8e5f9d81dc7296126abcf1fea2e36ea11201206ec59fa101c9"
+  },
+  {
     "date": "2026-12-02",
     "anomalies": [
       "Quake clustering — 5 M4.5+ events in 24 h around Russia (swarm/aftershock pattern, computed from the feed)",
