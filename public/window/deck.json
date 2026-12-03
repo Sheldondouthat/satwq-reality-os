@@ -2,12 +2,12 @@
   "format": "gev-window-frame/1",
   "room": "deck",
   "frame_file": "deck.png",
-  "data_ts": "2026-12-03T04:02:22.000Z",
-  "data_epoch": 1796270542,
-  "data_ts_label": "04:02 UTC \u00b7 DEC 03, 2026",
-  "rendered_ts": "2026-12-03T04:02:34.000Z",
-  "rendered_epoch": 1796270554,
-  "age_at_render_seconds": 12,
+  "data_ts": "2026-12-03T05:02:17.000Z",
+  "data_epoch": 1796274137,
+  "data_ts_label": "05:02 UTC \u00b7 DEC 03, 2026",
+  "rendered_ts": "2026-12-03T05:02:33.000Z",
+  "rendered_epoch": 1796274153,
+  "age_at_render_seconds": 16,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -21,9 +21,9 @@
   },
   "values": {
     "chain_ok": true,
-    "journal_records": 565,
-    "journal_last_journaled_at": "2026-12-03T03:57:16Z",
-    "last_evaluation_id": "evt-000429",
+    "journal_records": 566,
+    "journal_last_journaled_at": "2026-12-03T04:57:17Z",
+    "last_evaluation_id": "evt-000430",
     "last_evaluation_band": "NORMAL",
     "tasks_open": 0,
     "witness_wspr_ok": true,
@@ -32,15 +32,15 @@
     "lines": [
       {
         "label": "JOURNAL CHAIN",
-        "value": "UNBROKEN \u2014 CLOSING 175075f84d02\u2026"
+        "value": "UNBROKEN \u2014 CLOSING be9b1be371bd\u2026"
       },
       {
         "label": "JOURNAL",
-        "value": "565 RECORDS (544 FEED) \u00b7 LAST JOURNALED 03:57 UTC"
+        "value": "566 RECORDS (545 FEED) \u00b7 LAST JOURNALED 04:57 UTC"
       },
       {
         "label": "EVALUATOR",
-        "value": "EVT-000429 \u00b7 BAND NORMAL \u00b7 NO-CROSSING \u00b7 04:02 UTC"
+        "value": "EVT-000430 \u00b7 BAND NORMAL \u00b7 NO-CROSSING \u00b7 05:02 UTC"
       },
       {
         "label": "HELM TASKS",
@@ -48,11 +48,11 @@
       },
       {
         "label": "WITNESS \u00b7 WSPR",
-        "value": "OK \u00b7 1,500 SPOTS \u00b7 03:56 UTC"
+        "value": "OK \u00b7 1,500 SPOTS \u00b7 04:56 UTC"
       },
       {
         "label": "WITNESS \u00b7 WP937",
-        "value": "NO READING \u2014 OPERATOR ENDPOINTS FAILING \u00b7 LAST ATTEMPT 03:56 UTC"
+        "value": "NO READING \u2014 OPERATOR ENDPOINTS FAILING \u00b7 LAST ATTEMPT 04:56 UTC"
       }
     ]
   }
