@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-04",
+    "anomalies": [],
+    "counts": {
+      "quakes_global_m45": 10,
+      "quakes_local_m25": 0,
+      "biggest_quake_mag": 5.4,
+      "gw_alerts_week": 0,
+      "kp_latest": 3.33,
+      "kp_max_today": 3.33,
+      "aqi_max_today": 57,
+      "closest_neo_km": 1189881,
+      "moon_illum_pct": 19,
+      "space_headlines": 5,
+      "local_outlets_live": 1
+    },
+    "snapshot": {
+      "kp_latest": 3.33,
+      "kp_max_today": 3.33,
+      "biggest_quake_mag": 5.4,
+      "closest_neo_km": 1189881,
+      "aqi_max_today": 57,
+      "moon_illum_pct": 19,
+      "gw_alerts_week": 0,
+      "btc_usd": 51219,
+      "co2_ppm": "430.81",
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "3e80da0f82e30c8e5f9d81dc7296126abcf1fea2e36ea11201206ec59fa101c9",
+    "hash": "873d28f78cf489177975fe806a5d445874a2eb5e3da8549eb57d80b175b20a84"
+  },
+  {
     "date": "2026-12-03",
     "anomalies": [
       "M1.0-class solar flare (peak 2026-12-03T05:20:00Z)"
