@@ -2,12 +2,12 @@
   "format": "gev-window-frame/1",
   "room": "deck",
   "frame_file": "deck.png",
-  "data_ts": "2026-12-05T01:02:23.000Z",
-  "data_epoch": 1796432543,
-  "data_ts_label": "01:02 UTC \u00b7 DEC 05, 2026",
-  "rendered_ts": "2026-12-05T01:02:31.000Z",
-  "rendered_epoch": 1796432551,
-  "age_at_render_seconds": 8,
+  "data_ts": "2026-12-05T01:42:20.000Z",
+  "data_epoch": 1796434940,
+  "data_ts_label": "01:42 UTC \u00b7 DEC 05, 2026",
+  "rendered_ts": "2026-12-05T01:47:34.000Z",
+  "rendered_epoch": 1796435254,
+  "age_at_render_seconds": 314,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -21,8 +21,8 @@
   },
   "values": {
     "chain_ok": true,
-    "journal_records": 621,
-    "journal_last_journaled_at": "2026-12-05T00:57:20Z",
+    "journal_records": 622,
+    "journal_last_journaled_at": "2026-12-05T01:42:20Z",
     "last_evaluation_id": "evt-000474",
     "last_evaluation_band": "NORMAL",
     "tasks_open": 0,
@@ -32,11 +32,11 @@
     "lines": [
       {
         "label": "JOURNAL CHAIN",
-        "value": "UNBROKEN \u2014 CLOSING 22cc9175cb66\u2026"
+        "value": "UNBROKEN \u2014 CLOSING 5c805f7e7a13\u2026"
       },
       {
         "label": "JOURNAL",
-        "value": "621 RECORDS (598 FEED) \u00b7 LAST JOURNALED 00:57 UTC"
+        "value": "622 RECORDS (599 FEED) \u00b7 LAST JOURNALED 01:42 UTC"
       },
       {
         "label": "EVALUATOR",
