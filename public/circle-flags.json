@@ -1,18 +1,21 @@
 {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T11:16:09.063Z",
-  "flags": [],
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T11:16:10.168Z",
+  "flags": [
+    "M6.1 earthquake — southern East Pacific Rise",
+    "M6.4 earthquake — Fiji region"
+  ],
   "counts": {
-    "quakes_global_m45": 10,
+    "quakes_global_m45": 11,
     "quakes_local_m25": 0,
-    "biggest_quake_mag": 5.4,
+    "biggest_quake_mag": 6.4,
     "gw_alerts_week": 0,
-    "kp_latest": 3.33,
-    "kp_max_today": 3.33,
-    "aqi_max_today": 57,
-    "closest_neo_km": 1189881,
-    "moon_illum_pct": 19,
+    "kp_latest": 2,
+    "kp_max_today": 3,
+    "aqi_max_today": 52,
+    "closest_neo_km": 26961738,
+    "moon_illum_pct": 11,
     "space_headlines": 5,
-    "local_outlets_live": 1
+    "local_outlets_live": 2
   }
 }
