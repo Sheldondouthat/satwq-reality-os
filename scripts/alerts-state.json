@@ -450,8 +450,12 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.532ce929c487eb0fc37a516aa699799848f6ea47.001.1": "2026-12-05T22:57:19.241Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.10b193293cd0c8bc43fffbc904f0efb1da3f2496.001.1": "2026-12-05T22:57:19.241Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8b5c5f9bb8d8bd435a9ae11af8e2a41bdca14ed8.001.1": "2026-12-06T03:48:24.806Z",
-    "mirova:223020:05-Dec-2026 23:30:02": "2026-12-06T03:48:24.806Z"
+    "mirova:223020:05-Dec-2026 23:30:02": "2026-12-06T03:48:24.806Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.48a8cabc0b507368ad0ddd026601110376c6971f.001.1": "2026-12-06T13:00:17.881Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5e4efc09f172f7d1bd758e326e7f58070e4ea2b4.001.1": "2026-12-06T13:00:17.881Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8637d8383253d78c1a511d37308b94b30d4041f1.001.1": "2026-12-06T13:00:17.881Z",
+    "faa:closure:EWR": "2026-12-06T13:00:17.881Z"
   },
-  "updatedAt": "2026-12-06T03:48:24.806Z",
+  "updatedAt": "2026-12-06T13:00:17.881Z",
   "topic": "satwq-alerts"
 }
