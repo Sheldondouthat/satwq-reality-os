@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-06",
+    "anomalies": [],
+    "counts": {
+      "quakes_global_m45": 12,
+      "quakes_local_m25": 0,
+      "biggest_quake_mag": 5.6,
+      "gw_alerts_week": 0,
+      "kp_latest": 1.33,
+      "kp_max_today": 3,
+      "aqi_max_today": 53,
+      "closest_neo_km": 40223012,
+      "moon_illum_pct": 6,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 1.33,
+      "kp_max_today": 3,
+      "biggest_quake_mag": 5.6,
+      "closest_neo_km": 40223012,
+      "aqi_max_today": 53,
+      "moon_illum_pct": 6,
+      "gw_alerts_week": 0,
+      "btc_usd": 45063,
+      "co2_ppm": "429.56",
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "4912155ca15d82ee743d12bc0141984c54292ece4e0214946d35c778fccdb464",
+    "hash": "179ff488102be3a53f5a2694faccad2ff1f84627b3f0171a42ac5c5017dbf62d"
+  },
+  {
     "date": "2026-12-05",
     "anomalies": [
       "M6.1 earthquake — southern East Pacific Rise",
