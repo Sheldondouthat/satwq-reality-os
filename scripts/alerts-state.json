@@ -462,8 +462,17 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d1d9584d2876190236fb944fd19fa4ab40bc3e19.001.1": "2026-12-06T21:18:02.716Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6d396ca25900eccbbea2de117f5ff448db24b83e.001.1": "2026-12-06T21:18:02.716Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b929ff20891789f771ec0c24b58472822c881a1c.001.1": "2026-12-06T21:18:02.716Z",
-    "faa:gdp:YYZ": "2026-12-06T21:18:02.716Z"
+    "faa:gdp:YYZ": "2026-12-06T21:18:02.716Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c8ad86b6d182e1fb07e22828b4b3a257d1574c4b.001.1": "2026-12-07T02:46:14.037Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2804bfe3ddf65afb8540d01fd3e104fb5250b153.001.1": "2026-12-07T02:46:14.037Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9bee91b47ea14bfcc9b9d9573efa35cc239b0e05.001.1": "2026-12-07T02:46:14.037Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5314af1c5d4a06546049932502b5a59e16d57625.001.1": "2026-12-07T02:46:14.037Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.32877872f90130fa28344cf36e71d3ce89080ff7.001.1": "2026-12-07T02:46:14.037Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84d08835946bef60d545527312eb72d9a1682d47.001.1": "2026-12-07T02:46:14.037Z",
+    "faa:ground-stop:CLT": "2026-12-07T02:46:14.037Z",
+    "faa:gdp:ATL": "2026-12-07T02:46:14.037Z",
+    "mirova:223020:06-Dec-2026 23:12:02": "2026-12-07T02:46:14.037Z"
   },
-  "updatedAt": "2026-12-06T21:18:02.716Z",
+  "updatedAt": "2026-12-07T02:46:14.037Z",
   "topic": "satwq-alerts"
 }
