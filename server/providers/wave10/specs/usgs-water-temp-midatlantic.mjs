@@ -46,7 +46,8 @@ export const SPEC = {
   source: 'USGS WDFN API V1 — latest-continuous (NWIS)',
   attribution: 'Data: U.S. Geological Survey, NWIS via the WDFN API — keyless.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-temp-midatlantic',
   title: 'USGS Water — Water temperature (Delaware, Potomac)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=01646500,01463500,01578310&parameter_code=00010&limit=100',

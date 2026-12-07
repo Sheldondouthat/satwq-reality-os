@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Instantaneous discharge, typically updated every 15-60 min; values may be flagged provisional (approval_status Provisional). Site can go dark in winter ice conditions. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-yellowstone-flow',
   title: 'USGS Water — Yellowstone River streamflow (Corwin Springs, MT)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=06191500&parameter_code=00060&limit=100',

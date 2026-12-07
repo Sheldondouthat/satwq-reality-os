@@ -48,7 +48,8 @@ export const SPEC = {
   honesty:
     'Depth to water level in feet BELOW land surface (larger number = deeper water table), from continuous recorder wells over the Ogallala in western Nebraska, typically updated hourly. bBox query: the set of wells returned can change as recorders go dark or come back online. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name. The legacy siteType=GW restriction has no WDFN equivalent; the sweep is every station reporting 72019 in the bbox.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-gw-ogallala',
   title: 'USGS Water — Groundwater levels, High Plains aquifer (Ogallala)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?bbox=-103.5,39.5,-100.5,41.5&parameter_code=72019&limit=200',

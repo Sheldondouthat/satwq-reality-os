@@ -50,5 +50,6 @@ export const SPEC = {
   honesty:
     'Live 15-min dissolved oxygen (mg/L) at Mississippi River Dam 13 near Fulton IL; typically updated every 15-60 min. DO telemetry is sparse on the main stem — this is the active station. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
 };

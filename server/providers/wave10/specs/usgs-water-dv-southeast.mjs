@@ -49,5 +49,6 @@ export const SPEC = {
   },
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-daily/items?monitoring_location_number=02336000,02197000,02037500&parameter_code=00060&statistic_id=00003&limit=100',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices DV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices DV, 2026-11-15)',
 };

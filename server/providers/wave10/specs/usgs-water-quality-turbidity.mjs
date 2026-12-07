@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Instantaneous turbidity at Mississippi (St. Louis, MO), Missouri (Hermann, MO), and Ohio (Olmsted, IL), typically updated every 15-60 min; provisional values possible (approval_status Provisional). Not every gage carries a turbidity sensor year-round. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-quality-turbidity',
   title: 'USGS Water — Turbidity, major rivers',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=07010000,06934500,03611500&parameter_code=63680&limit=100',

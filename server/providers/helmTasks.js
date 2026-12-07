@@ -86,7 +86,10 @@ export function parseStore(tasksRaw, eventsRaw) {
 }
 
 /** Build the endpoint payload from a parsed store (or null). Pure. */
-export function buildPayload(store, { now = () => Date.now(), taskId = null } = {}) {
+export function buildPayload(
+  store,
+  { now = () => Date.now(), taskId = null } = {},
+) {
   const base = {
     schemaVersion: 1,
     generatedAt: new Date(now()).toISOString(),

@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Instantaneous discharge, typically updated every 15-60 min; provisional values possible (approval_status Provisional). Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-skagit-flow',
   title: 'USGS Water — Skagit River streamflow (Mount Vernon, WA)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=12200500&parameter_code=00060&limit=100',

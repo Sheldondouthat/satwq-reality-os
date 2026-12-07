@@ -58,5 +58,6 @@ export const SPEC = {
   },
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?bbox=-81.6,36.9,-80.3,37.9&parameter_code=00060&limit=200',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack port (dual-run vs WaterServices IV, 2026-11-15)',
 };

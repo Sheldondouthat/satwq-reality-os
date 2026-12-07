@@ -60,7 +60,11 @@ test('catalogs construct distinct layers and classification from their supplied 
   );
   assert.deepEqual(
     first.metadata.find(({ id }) => id === 'sovereign-mesh-nodes'),
-    { id: 'sovereign-mesh-nodes', disposition: 'local-only', class: 'PERSONAL' },
+    {
+      id: 'sovereign-mesh-nodes',
+      disposition: 'local-only',
+      class: 'PERSONAL',
+    },
     'the PERSONAL-class layer is never serialized into links',
   );
   assert.ok(
@@ -69,7 +73,11 @@ test('catalogs construct distinct layers and classification from their supplied 
   );
   assert.deepEqual(
     first.metadata.find(({ id }) => id === 'sovereign-mesh-coverage'),
-    { id: 'sovereign-mesh-coverage', disposition: 'local-only', class: 'PERSONAL' },
+    {
+      id: 'sovereign-mesh-coverage',
+      disposition: 'local-only',
+      class: 'PERSONAL',
+    },
     'the PERSONAL-class coverage layer is never serialized into links',
   );
   assert.notEqual(first.weatherClock, second.weatherClock);

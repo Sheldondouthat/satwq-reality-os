@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Instantaneous values, typically updated every 15-60 min; some sites go dark seasonally. Values may be flagged provisional (approval_status Provisional). Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-hudson-flow',
   title: 'USGS Water — Hudson River streamflow (Green Island, NY)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=01358000&parameter_code=00060&limit=100',

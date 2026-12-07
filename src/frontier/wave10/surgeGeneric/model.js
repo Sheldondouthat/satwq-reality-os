@@ -133,7 +133,9 @@ export function renderPanelHtml(meta, payload) {
     ? payload.staleItemCount
     : 0;
   const staleItemNote =
-    staleItems > 0 ? ` · ${staleItems} stale item${staleItems === 1 ? '' : 's'}` : '';
+    staleItems > 0
+      ? ` · ${staleItems} stale item${staleItems === 1 ? '' : 's'}`
+      : '';
   parts.push(
     `<div style="font-size:10px;color:#8aa4d6;margin:2px 0">` +
       `${escapeHtml(payload?.source ?? '')} · ${count} item${count === 1 ? '' : 's'}` +

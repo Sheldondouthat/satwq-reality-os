@@ -51,5 +51,6 @@ export const SPEC = {
   },
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?bbox=-79.5,37,-77.5,38.7&parameter_code=72019&limit=200',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
 };

@@ -18,11 +18,7 @@
 export const FADE_WINDOW_S = 900;
 export const FADE_FLOOR = 0.35;
 
-export const MARGIN_CLASSES = Object.freeze([
-  'strong',
-  'workable',
-  'marginal',
-]);
+export const MARGIN_CLASSES = Object.freeze(['strong', 'workable', 'marginal']);
 
 const validCoord = (lat, lon) =>
   typeof lat === 'number' &&
@@ -37,8 +33,7 @@ const validCoord = (lat, lon) =>
   // missing end, not a node in the Gulf of Guinea.
   !(lat === 0 && lon === 0);
 
-const num = (v) =>
-  typeof v === 'number' && Number.isFinite(v) ? v : null;
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 /** Opacity for a node's last-heard age under the FeedSpec fade. */
 export function nodeOpacity(lastHeardAgeS) {

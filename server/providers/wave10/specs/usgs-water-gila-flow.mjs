@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Instantaneous discharge, typically updated every 15-60 min; provisional values possible (approval_status Provisional). Desert river — gage can read zero or go dark in dry periods. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-gila-flow',
   title: 'USGS Water — Gila River streamflow (Gila, NM)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=09430500&parameter_code=00060&limit=100',

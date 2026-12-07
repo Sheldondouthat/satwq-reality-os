@@ -22,11 +22,7 @@
  * (altitude_m_reported), falling back to its SRTM ground elevation;
  * the records are taken as given, never adjusted.
  */
-import {
-  TERRAIN_ELEVATIONS_M,
-  TERRAIN_LATS,
-  TERRAIN_LONS,
-} from './terrain.js';
+import { TERRAIN_ELEVATIONS_M, TERRAIN_LATS, TERRAIN_LONS } from './terrain.js';
 
 export const FREQ_MHZ = 915.0;
 export const LAMBDA_M = 299792458.0 / (FREQ_MHZ * 1e6);
@@ -55,8 +51,7 @@ export const BUNDLED_TERRAIN_GRID = Object.freeze({
   elevationsM: TERRAIN_ELEVATIONS_M,
 });
 
-const num = (v) =>
-  typeof v === 'number' && Number.isFinite(v) ? v : null;
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 /** Bilinear SRTM elevation at (lat, lon); null outside the grid. */
 export function elevationAt(grid, lat, lon) {
@@ -144,8 +139,7 @@ export function linkVerdict(grid, from, to) {
   if (minClear < 0) verdict = 'BLOCKED';
   else if (minFresnelMargin < 0) verdict = 'GRAZED';
   else verdict = 'CLEAR';
-  const fsplDb =
-    32.44 + 20 * Math.log10(FREQ_MHZ) + 20 * Math.log10(distKm);
+  const fsplDb = 32.44 + 20 * Math.log10(FREQ_MHZ) + 20 * Math.log10(distKm);
   const fsplExcessDb = LINK_BUDGET_DB - fsplDb;
   let marginClass;
   if (verdict === 'BLOCKED') marginClass = 'none';
@@ -228,7 +222,11 @@ export function computeCoverage(nodes, grid = BUNDLED_TERRAIN_GRID) {
       const corners = [
         { lat: lats[i], lon: lons[j], elevM: elevationsM[i][j] },
         { lat: lats[i], lon: lons[j + 1], elevM: elevationsM[i][j + 1] },
-        { lat: lats[i + 1], lon: lons[j + 1], elevM: elevationsM[i + 1][j + 1] },
+        {
+          lat: lats[i + 1],
+          lon: lons[j + 1],
+          elevM: elevationsM[i + 1][j + 1],
+        },
         { lat: lats[i + 1], lon: lons[j], elevM: elevationsM[i + 1][j] },
       ];
       if (corners.some((c) => typeof c.elevM !== 'number')) continue;

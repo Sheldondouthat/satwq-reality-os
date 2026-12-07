@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Daily mean discharge for the most recent computed day (usually yesterday, provisional). Not every site has daily values computed at request time — the set of sites returning data can vary. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices DV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices DV, 2026-11-15)',
   id: 'usgs-water-dv-major-rivers',
   title: 'USGS Water — Daily mean river flow (Hudson, Delaware)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-daily/items?monitoring_location_number=01646500,06934500,03611500,01463500,01358000&parameter_code=00060&statistic_id=00003&limit=100',

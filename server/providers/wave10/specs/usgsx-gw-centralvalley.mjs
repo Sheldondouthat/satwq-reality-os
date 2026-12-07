@@ -50,5 +50,6 @@ export const SPEC = {
   honesty:
     "Depth to water level in feet BELOW land surface at five real-time wells in California's Central Valley (including a 4-well nested site), typically updated hourly.",
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
 };

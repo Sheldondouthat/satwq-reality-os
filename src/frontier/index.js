@@ -138,21 +138,12 @@ import { init as initTess } from './wave3/tess/index.js';
 import { init as initWave3Eonet } from './wave3/eonet/index.js';
 import { init as initWave3Geomag } from './wave3/intermagnet/index.js';
 import { init as initWave3Sealevel } from './wave3/ioc-sealevel/index.js';
-import {
-  createDotCamsLayer,
-  mountDotCamsDock,
-} from './wave3/dotCams/index.js';
+import { createDotCamsLayer, mountDotCamsDock } from './wave3/dotCams/index.js';
 import { createTfrLayer, mountTfrDock } from './wave3/tfr/index.js';
-import {
-  createVaacAshLayer,
-  mountVaacAshDock,
-} from './wave3/vaacAsh/index.js';
+import { createVaacAshLayer, mountVaacAshDock } from './wave3/vaacAsh/index.js';
 import { init as initVolcanoInfrasound } from './wave3/infrasound/index.js';
 import { init as initWave3Argo } from './wave3/argo/index.js';
-import {
-  initSatOracle,
-  mountSatOracleDock,
-} from './wave3/satOracle/index.js';
+import { initSatOracle, mountSatOracleDock } from './wave3/satOracle/index.js';
 import { init as initPskreporter } from './wave6/pskreporter/index.js';
 import { init as initWspr } from './wave6/wspr/index.js';
 import { init as initSondes } from './wave6/sondes/index.js';
@@ -263,8 +254,7 @@ function createDock() {
   // screen. Flex column + min-height:0 keeps the header pinned and the
   // content reachable.
   const body = el('div', {
-    style:
-      'padding:0 12px 12px;display:block;overflow-y:auto;min-height:0;',
+    style: 'padding:0 12px 12px;display:block;overflow-y:auto;min-height:0;',
   });
   head.addEventListener('click', () => {
     const open = body.style.display !== 'none';

@@ -4,7 +4,11 @@ import {
   SOVEREIGN_MESH_COVERAGE_CREDIT,
 } from '../../data/dataCredits.js';
 import { BUNDLED_TERRAIN_GRID, computeCoverage } from './coverage.js';
-import { COVERAGE_FILL_ALPHA, coverageCellDescription, coverageColorHex } from './model.js';
+import {
+  COVERAGE_FILL_ALPHA,
+  coverageCellDescription,
+  coverageColorHex,
+} from './model.js';
 export * from './coverage.js';
 export * from './model.js';
 
@@ -137,10 +141,7 @@ export function createSovereignMeshCoverageLayer({ source, grid } = {}) {
           source: snapshot.source,
           confidence: snapshot.confidence,
         };
-        const { cells, skippedNodes } = computeCoverage(
-          snapshot.nodes,
-          grid,
-        );
+        const { cells, skippedNodes } = computeCoverage(snapshot.nodes, grid);
         for (const cell of cells) {
           _dataSource.entities.add(
             new Cesium.Entity({

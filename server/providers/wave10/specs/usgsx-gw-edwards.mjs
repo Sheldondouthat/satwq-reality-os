@@ -50,5 +50,6 @@ export const SPEC = {
   honesty:
     'Depth to water level in feet BELOW land surface (larger number = deeper water table) at three real-time Edwards Aquifer wells in south-central Texas, typically updated hourly. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
 };

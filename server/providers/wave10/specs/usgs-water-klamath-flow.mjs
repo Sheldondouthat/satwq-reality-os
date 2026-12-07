@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Instantaneous discharge near the mouth, typically updated every 15-60 min; provisional values possible (approval_status Provisional). Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-klamath-flow',
   title: 'USGS Water — Klamath River streamflow (Klamath, CA)',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=11530500&parameter_code=00060&limit=100',

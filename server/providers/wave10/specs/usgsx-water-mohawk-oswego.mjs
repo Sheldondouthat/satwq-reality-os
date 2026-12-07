@@ -50,5 +50,6 @@ export const SPEC = {
   honesty:
     'Live 15-min streamflow (cfs) at two major New York rivers: Mohawk River at Cohoes and Oswego River at Lock 7, Oswego; typically updated every 15-60 min. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
 };

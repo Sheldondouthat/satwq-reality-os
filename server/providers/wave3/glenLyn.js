@@ -141,12 +141,7 @@ export function parseGlenLynPayload(input) {
     }
   }
   const gageHeight = parseVariable(heightFeature, 'Gage height', 'ft', 2);
-  const discharge = parseVariable(
-    flowFeature,
-    'Streamflow',
-    'ft^3/s',
-    0,
-  );
+  const discharge = parseVariable(flowFeature, 'Streamflow', 'ft^3/s', 0);
   if (!gageHeight && !discharge)
     throw Object.assign(new Error('glenlyn_no_data'), { status: 502 });
   return { gageHeight, discharge, lat, lon };

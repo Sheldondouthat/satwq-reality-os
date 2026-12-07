@@ -54,7 +54,8 @@ export function createSovereignMeshLayer({ source } = {}) {
     updateInterval: 60000,
 
     init(viewer) {
-      if (_viewer) throw new Error('Sovereign Mesh layer is already initialized');
+      if (_viewer)
+        throw new Error('Sovereign Mesh layer is already initialized');
       _viewer = viewer;
       _dataSource = new Cesium.CustomDataSource('sovereign-mesh-nodes');
       _dataSource.show = false;
@@ -126,8 +127,7 @@ export function createSovereignMeshLayer({ source } = {}) {
           snapshot.nodes.map((n) => [n.id, n.shortname]),
         );
         for (const node of snapshot.nodes) {
-          const altitudeM =
-            node.altitudeM ?? node.groundElevMSrtm ?? 0;
+          const altitudeM = node.altitudeM ?? node.groundElevMSrtm ?? 0;
           _dataSource.entities.add(
             new Cesium.Entity({
               id: `sovereign-mesh-node-${node.id}`,

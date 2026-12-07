@@ -50,7 +50,8 @@ export const SPEC = {
   honesty:
     'Instantaneous dissolved oxygen at Susquehanna (Conowingo, MD), Potomac (Washington, DC), and Delaware (Trenton, NJ), typically updated every 15-60 min; provisional values possible (approval_status Provisional). Any gage can go dark. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-quality-do-midatlantic',
   title: 'USGS Water — Dissolved oxygen, mid-Atlantic rivers',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=01578310,01646500,01463500&parameter_code=00300&limit=100',

@@ -689,7 +689,8 @@ export const SPECS = {
   'mb-artist-the-beatles': _mb_artist_the_beatles,
   'mb-label-blue-note': _mb_label_blue_note,
   'mb-place-royal-albert-hall': _mb_place_royal_albert_hall,
-  'mb-release-group-dark-side-of-the-moon': _mb_release_group_dark_side_of_the_moon,
+  'mb-release-group-dark-side-of-the-moon':
+    _mb_release_group_dark_side_of_the_moon,
   'mb-release-group-nevermind': _mb_release_group_nevermind,
   'metno-atlanta': _metno_atlanta,
   'metno-boston': _metno_boston,
@@ -792,10 +793,12 @@ export const SPECS = {
   'policeuk-stops-2026-07-west-midlands': _policeuk_stops_2026_07_west_midlands,
   'policeuk-stops-2026-08-essex': _policeuk_stops_2026_08_essex,
   'policeuk-stops-2026-08-kent': _policeuk_stops_2026_08_kent,
-  'policeuk-stops-2026-08-west-yorkshire': _policeuk_stops_2026_08_west_yorkshire,
+  'policeuk-stops-2026-08-west-yorkshire':
+    _policeuk_stops_2026_08_west_yorkshire,
   'scholar-crossref-ai': _scholar_crossref_ai,
   'scholar-crossref-alzheimer': _scholar_crossref_alzheimer,
-  'scholar-crossref-antibiotic-resistance': _scholar_crossref_antibiotic_resistance,
+  'scholar-crossref-antibiotic-resistance':
+    _scholar_crossref_antibiotic_resistance,
   'scholar-crossref-battery': _scholar_crossref_battery,
   'scholar-crossref-black-hole': _scholar_crossref_black_hole,
   'scholar-crossref-carbon-capture': _scholar_crossref_carbon_capture,
@@ -810,7 +813,8 @@ export const SPECS = {
   'scholar-crossref-neural-network': _scholar_crossref_neural_network,
   'scholar-crossref-ocean-acidification': _scholar_crossref_ocean_acidification,
   'scholar-crossref-quantum': _scholar_crossref_quantum,
-  'scholar-crossref-quantum-error-correction': _scholar_crossref_quantum_error_correction,
+  'scholar-crossref-quantum-error-correction':
+    _scholar_crossref_quantum_error_correction,
   'scholar-crossref-recent-2026': _scholar_crossref_recent_2026,
   'scholar-crossref-solar-panel': _scholar_crossref_solar_panel,
   'scholar-crossref-vaccine': _scholar_crossref_vaccine,

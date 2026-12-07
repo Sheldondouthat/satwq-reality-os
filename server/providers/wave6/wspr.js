@@ -192,8 +192,9 @@ export function trimWsprPayload(text) {
     count: spots.length,
     droppedNoCoords,
     spots,
-    note: 'WSPR spots via wspr.live (mirror of wsprnet.org), trailing 1h, newest first. Spots missing either endpoint\'s coordinates are dropped and counted in droppedNoCoords.',
-    source: 'wspr.live (non-commercial use only; please respect the ~20 req/min ceiling)',
+    note: "WSPR spots via wspr.live (mirror of wsprnet.org), trailing 1h, newest first. Spots missing either endpoint's coordinates are dropped and counted in droppedNoCoords.",
+    source:
+      'wspr.live (non-commercial use only; please respect the ~20 req/min ceiling)',
   };
 }
 

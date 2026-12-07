@@ -45,7 +45,8 @@ export const SPEC = {
   honesty:
     'Instantaneous pH at Sacramento (Freeport, CA), Willamette (Portland, OR), and Colorado (Lees Ferry, AZ), typically updated every 15-60 min; provisional values possible (approval_status Provisional). Any gage can go dark. Items are labeled by monitoring location id (USGS-########) because WDFN value features carry no station name.',
   verifiedAt: '2026-11-15',
-  verifiedBy: 'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
+  verifiedBy:
+    'WDFN migration — GEV own-stack long-tail port (dual-run vs WaterServices IV, 2026-11-15)',
   id: 'usgs-water-quality-ph-west',
   title: 'USGS Water — pH, western rivers',
   url: 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_number=11447650,14211720,09380000&parameter_code=00400&limit=100',

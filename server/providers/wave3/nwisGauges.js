@@ -265,7 +265,10 @@ export function trailingZ(values) {
 
 /** Bare site number from a WDFN monitoring_location_id ("USGS-03176500" -> "03176500"). */
 export function bareSiteNumber(monitoringLocationId) {
-  return String(monitoringLocationId ?? '').replace(/^[A-Za-z][A-Za-z0-9]*-/, '');
+  return String(monitoringLocationId ?? '').replace(
+    /^[A-Za-z][A-Za-z0-9]*-/,
+    '',
+  );
 }
 
 /**
@@ -401,7 +404,10 @@ export function nwisGaugesProxy({
     signal.throwIfAborted();
     const response = await fetchImpl(url, {
       signal,
-      headers: { 'User-Agent': USER_AGENT, Accept: 'application/geo+json, application/json' },
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'application/geo+json, application/json',
+      },
     });
     if (!response.ok) {
       await response.body?.cancel().catch(() => {});
