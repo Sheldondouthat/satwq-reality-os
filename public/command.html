@@ -186,10 +186,16 @@
       <section class="panel" id="p-weather">
         <div class="phead"><h2>Local conditions</h2><span class="badge info" id="w-badge">LIVE FETCH</span><span class="src" id="w-src">Open-Meteo · Pembroke, VA</span></div>
         <div id="w-body"><div class="big">—</div><div class="note">Fetching current conditions…</div></div>
+        <div class="listctl">
+          <button class="xbtn" id="loc-precise" type="button">Use my precise location</button>
+          <button class="xbtn" id="loc-revert" type="button" hidden>Back to Pembroke default</button>
+          <span class="countline" id="loc-state">Showing Pembroke, VA (default)</span>
+        </div>
+        <div class="note" style="margin-top:8px">Precise coordinates live only in this browser (localStorage) and go nowhere except the weather lookup itself. The default on every panel is Pembroke, VA, town level.</div>
       </section>
 
       <section class="panel" id="p-sky">
-        <div class="phead"><h2>Sky now — Pembroke</h2><span class="badge info">COMPUTED</span><span class="src">Sun/moon from date math · computed in your browser, no feed</span></div>
+        <div class="phead"><h2>Sky now — <span id="sky-place">Pembroke</span></h2><span class="badge info">COMPUTED</span><span class="src">Sun/moon from date math · computed in your browser, no feed</span></div>
         <div id="sky-body"><div class="note">Computing today's sun and moon…</div></div>
         <div class="awaiting">Tracked stations (ISS, CSS, visiting vehicles) ride the satellites feed on TOTALITY LIVE — that feed carries CelesTrak element sets, not live positions or pass predictions, and no pass times are invented here.</div>
       </section>
@@ -401,9 +407,53 @@
     }
 
     const WMO = { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Depositing rime fog", 51: "Light drizzle", 53: "Drizzle", 55: "Dense drizzle", 61: "Slight rain", 63: "Rain", 65: "Heavy rain", 71: "Slight snow", 73: "Snow", 75: "Heavy snow", 80: "Slight showers", 81: "Showers", 82: "Violent showers", 95: "Thunderstorm" };
+
+    // ── LOCATION: Pembroke, VA is the default everywhere. Precise location is
+    // opt-in per browser, stored ONLY in this browser's localStorage, shown
+    // back only as an area label (never raw coordinates), and sent nowhere
+    // except the Open-Meteo lookup the panel already makes.
+    const PEMBROKE = { lat: 37.319, lon: -80.639, precise: false };
+    const LOC_KEY = "satwq-precise-loc";
+    let LOC = { ...PEMBROKE };
+    try {
+      const saved = JSON.parse(localStorage.getItem(LOC_KEY) || "null");
+      if (saved && isFinite(saved.lat) && isFinite(saved.lon)) LOC = { lat: saved.lat, lon: saved.lon, precise: true };
+    } catch { /* storage unavailable — stay on the Pembroke default */ }
+    function locLabel() { return LOC.precise ? "Precise · Pembroke area" : "Pembroke, VA"; }
+    function paintLocState(msg) {
+      const st = $("#loc-state"), rv = $("#loc-revert"), pr = $("#loc-precise"), sp = $("#sky-place");
+      if (st) st.textContent = msg || (LOC.precise ? "Precise · Pembroke area (this browser only)" : "Showing Pembroke, VA (default)");
+      if (rv) rv.hidden = !LOC.precise;
+      if (pr) pr.hidden = LOC.precise;
+      if (sp) sp.textContent = LOC.precise ? "Pembroke area" : "Pembroke";
+    }
+    function applyLoc() { paintLocState(); loadWeather(); renderSky(); }
+    function initLocControls() {
+      const pr = $("#loc-precise"), rv = $("#loc-revert");
+      if (pr) pr.addEventListener("click", () => {
+        if (!("geolocation" in navigator)) { paintLocState("Precise location is not available in this browser — showing the Pembroke, VA default."); return; }
+        paintLocState("Asking the browser for your location…");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            LOC = { lat: pos.coords.latitude, lon: pos.coords.longitude, precise: true };
+            try { localStorage.setItem(LOC_KEY, JSON.stringify({ lat: LOC.lat, lon: LOC.lon })); } catch { /* persistence unavailable; precise still applies to this visit */ }
+            applyLoc();
+          },
+          () => { LOC = { ...PEMBROKE }; paintLocState("Precise location unavailable or denied — showing the Pembroke, VA default."); },
+          { timeout: 10000, maximumAge: 600000 }
+        );
+      });
+      if (rv) rv.addEventListener("click", () => {
+        LOC = { ...PEMBROKE };
+        try { localStorage.removeItem(LOC_KEY); } catch { /* nothing to clear */ }
+        applyLoc();
+      });
+      paintLocState();
+    }
+
     async function loadWeather() {
       const body = $("#w-body"), badge = $("#w-badge"), src = $("#w-src");
-      const url = "https://api.open-meteo.com/v1/forecast?latitude=37.319&longitude=-80.639&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + LOC.lat + "&longitude=" + LOC.lon + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
       try {
         const r = await fetch(url);
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -411,9 +461,9 @@
         const c = j.current;
         if (!c) throw new Error("no current block");
         body.innerHTML = '<div class="big">' + Math.round(c.temperature_2m) + '°F</div>' +
-          '<div class="note" style="color:var(--text);font-size:14px">' + esc(WMO[c.weather_code] || "Code " + c.weather_code) + " · Pembroke, Virginia</div>" +
+          '<div class="note" style="color:var(--text);font-size:14px">' + esc(WMO[c.weather_code] || "Code " + c.weather_code) + " · " + esc(locLabel()) + "</div>" +
           '<div class="note">Wind ' + Math.round(c.wind_speed_10m) + " mph · gusts " + Math.round(c.wind_gusts_10m) + " mph · Feels like " + Math.round(c.apparent_temperature) + "°F · Humidity " + Math.round(c.relative_humidity_2m) + "% · " + Math.round(c.surface_pressure) + " hPa</div>";
-        src.textContent = "Open-Meteo · observed " + esc(c.time) + " · fetched " + new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" }) + " EST";
+        src.textContent = "Open-Meteo · " + locLabel() + " · observed " + esc(c.time) + " · fetched " + new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" }) + " EST";
       } catch (e) {
         badge.textContent = "UNAVAILABLE"; badge.className = "badge down";
         body.innerHTML = '<div class="big">—</div><div class="note err">Weather fetch failed (' + esc(e.message) + "). Showing nothing rather than old conditions dressed as current.</div>";
@@ -454,7 +504,7 @@
     function renderSky() {
       const body = $("#sky-body");
       const now = new Date();
-      const { rise, set } = sunTimes(now, 37.319, -80.639);
+      const { rise, set } = sunTimes(now, LOC.lat, LOC.lon);
       let dayLen = "—";
       if (rise && set) {
         const mins = Math.round((set - rise) / 60000);
@@ -468,15 +518,16 @@
       const phase = names[Math.floor(((age / synodic) * 8 + 0.5)) % 8];
       const cell = (lab, v, n) => '<div class="skycell"><div class="lab">' + lab + '</div><div class="v">' + v + '</div><div class="n">' + n + "</div></div>";
       body.innerHTML = '<div class="skygrid">' +
-        cell("Sunrise", fmtET(rise), "Pembroke, VA · 37.319, −80.639") +
+        cell("Sunrise", fmtET(rise), locLabel() + (LOC.precise ? " · your browser's location" : " · town-level default")) +
         cell("Sunset", fmtET(set), "Golden hour from " + fmtET(set ? new Date(set.getTime() - 3600000) : null)) +
         cell("Day length", dayLen, "Solar noon ≈ " + fmtET(rise && set ? new Date((rise.getTime() + set.getTime()) / 2) : null)) +
         cell("Moon", phase, illum + "% lit · " + (Math.round(age * 10) / 10) + " days into the cycle") +
         "</div>" +
-        '<div class="note" style="margin-top:10px">Computed in your browser from the date and Pembroke's coordinates — no feed, no staleness. Accuracy ± a few minutes.</div>';
+        '<div class="note" style="margin-top:10px">Computed in your browser from the date and ' + (LOC.precise ? "your precise location (kept in this browser only)" : "Pembroke's coordinates") + " — no feed, no staleness. Accuracy ± a few minutes.</div>";
     }
 
     loadBoard();
+    initLocControls();
     loadWeather();
     renderSky();
   </script>
