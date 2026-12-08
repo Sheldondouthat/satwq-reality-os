@@ -57,14 +57,36 @@
     nav.family a:hover { color: var(--cyan); border-color: var(--cyan); }
     nav.family a.self { color: var(--bg); background: var(--cyan); border-color: var(--cyan); font-weight: 600; }
     nav.family span.navitem { border-style: dashed; cursor: default; }
-    .tickerwrap { border-bottom: 1px solid var(--line); overflow: hidden; background: var(--panel-2); }
-    .ticker {
-      display: flex; gap: 34px; padding: 8px 20px; overflow-x: auto;
-      font-family: "JetBrains Mono", monospace; font-size: 12px; white-space: nowrap;
-      scrollbar-width: thin;
+    /* Wave 3 — five labeled ticker lanes, animated marquees (slow standard) */
+    .lanes { border-bottom: 1px solid var(--line); background: var(--panel-2); }
+    .lane { display: flex; align-items: stretch; border-top: 1px solid var(--line); overflow: hidden; }
+    .lane:first-child { border-top: none; }
+    .lane .lchip {
+      flex: 0 0 auto; display: flex; align-items: center; padding: 6px 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--bg); background: var(--cyan); white-space: nowrap; z-index: 2;
     }
-    .ticker .tk b { color: var(--cyan); font-weight: 600; letter-spacing: 0.06em; }
-    .ticker .tk span { color: var(--text); }
+    .lane[data-lane="news"] .lchip { background: var(--mint); }
+    .lane[data-lane="alerts"] .lchip { background: var(--amber); }
+    .lane[data-lane="pool"] .lchip { background: #a78bfa; }
+    .lane[data-lane="sky"] .lchip { background: var(--rose); }
+    .lane .lview { flex: 1 1 auto; overflow: hidden; position: relative; min-width: 0; }
+    .lane .ltrack {
+      display: inline-flex; gap: 0; white-space: nowrap; will-change: transform;
+      font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 7px 0;
+      animation: marquee linear infinite;
+    }
+    .lane .ltrack.static { animation: none; display: flex; overflow-x: auto; scrollbar-width: thin; }
+    .lane:hover .ltrack, .lane:focus-within .ltrack, .lane.paused .ltrack { animation-play-state: paused; }
+    .lane .tk { padding: 0 17px; }
+    .lane .tk b { color: var(--cyan); font-weight: 600; letter-spacing: 0.06em; }
+    .lane .tk span { color: var(--text); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .lane .ltrack { animation: none !important; }
+      .lane .lview { overflow-x: auto; }
+      * { transition: none !important; }
+    }
     main { max-width: 1440px; margin: 0 auto; padding: 22px 20px 48px; }
     .hero { margin: 6px 0 22px; }
     .kicker {
@@ -151,6 +173,34 @@
     .skycell .lab { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--faint); text-transform: uppercase; }
     .skycell .v { font-family: "Space Grotesk", sans-serif; font-size: 19px; font-weight: 600; margin-top: 3px; }
     .skycell .n { color: var(--muted); font-size: 11.5px; margin-top: 2px; line-height: 1.45; }
+    /* Wave 3 — panel polish + visualizations */
+    section.panel { transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+    section.panel:hover { border-color: rgba(34, 211, 238, 0.35); box-shadow: 0 4px 22px rgba(0, 0, 0, 0.45); }
+    .viz { margin: 2px 0 12px; }
+    .viz svg { display: block; width: 100%; height: auto; }
+    .bar-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+    .bar-row .blab { flex: 0 0 34%; min-width: 0; font-size: 13.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-row .btrack { flex: 1 1 auto; height: 12px; background: rgba(255,255,255,0.05); border-radius: 3px; position: relative; overflow: hidden; }
+    .bar-row .bfill { position: absolute; top: 0; bottom: 0; background: var(--cyan); border-radius: 3px; opacity: 0.85; }
+    .bar-row .bval { flex: 0 0 auto; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .ringwrap { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+    .flagline { border: 1px solid var(--amber); color: var(--amber); border-radius: 6px; padding: 7px 10px; font-size: 12.5px; margin: 8px 0; font-family: "JetBrains Mono", monospace; }
+    /* Wave 3 — THE MAP */
+    .mapctl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .mapstage { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #07070d; }
+    .mapstage svg { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; }
+    .mapstage svg:active { cursor: grabbing; }
+    .mapcols { display: grid; grid-template-columns: 1fr 340px; gap: 14px; align-items: start; }
+    @media (max-width: 900px) { .mapcols { grid-template-columns: 1fr; } }
+    .layerlist h3 { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin: 10px 0 4px; }
+    .layerlist .lrow { display: flex; justify-content: space-between; gap: 8px; padding: 5px 6px; border-top: 1px solid var(--line); font-size: 12.5px; cursor: pointer; border-radius: 4px; }
+    .layerlist .lrow:hover, .layerlist .lrow.hl { background: rgba(34, 211, 238, 0.1); }
+    .layerlist .lrow .lv { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .mapfoot { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); line-height: 1.7; margin-top: 8px; }
+    .mapdetail { border: 1px solid var(--cyan); border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13px; line-height: 1.55; }
+    .mapdetail .lab { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; color: var(--cyan); text-transform: uppercase; }
+    .river-ev { cursor: pointer; }
+    .river-ev.hl-row { background: rgba(34, 211, 238, 0.1); }
     footer.pagefoot {
       border-top: 1px solid var(--line); padding: 16px 20px 26px;
       color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px;
@@ -171,7 +221,13 @@
     </nav>
   </header>
 
-  <div class="tickerwrap"><div class="ticker mono" id="ticker">Loading the board…</div></div>
+  <div class="lanes" id="lanes" aria-label="Live ticker lanes">
+    <div class="lane" data-lane="board"><div class="lchip">THE BOARD</div><div class="lview"><div class="ltrack" data-track>Loading the board…</div></div></div>
+    <div class="lane" data-lane="news"><div class="lchip">NEWS</div><div class="lview"><div class="ltrack" data-track>Loading headlines…</div></div></div>
+    <div class="lane" data-lane="alerts"><div class="lchip">ALERTS</div><div class="lview"><div class="ltrack" data-track>Checking section freshness…</div></div></div>
+    <div class="lane" data-lane="pool"><div class="lchip">THE POOL</div><div class="lview"><div class="ltrack" data-track>Loading the contest pool…</div></div></div>
+    <div class="lane" data-lane="sky"><div class="lchip">SKY &amp; WORLD</div><div class="lview"><div class="ltrack" data-track>SKY — loading Pembroke conditions…</div></div></div>
+  </div>
 
   <main>
     <div class="hero">
@@ -183,9 +239,35 @@
     </div>
 
     <div class="grid">
+      <section class="panel wide" id="p-map">
+        <div class="phead"><h2>The Map — live layers</h2><span class="badge info" id="map-badge">LOADING</span><span class="src"><a href="/" style="color:var(--cyan)">Open in God's Eye globe ↗</a></span></div>
+        <div class="mapctl" id="map-chips">
+          <button type="button" class="chip on" data-layer="aircraft" style="color:var(--cyan)">AIRCRAFT</button>
+          <button type="button" class="chip on" data-layer="vessels" style="color:var(--mint)">VESSELS</button>
+          <button type="button" class="chip on" data-layer="hazards" style="color:var(--amber)">HAZARDS</button>
+          <span style="flex:1"></span>
+          <button type="button" class="xbtn" data-view="world">World</button>
+          <button type="button" class="xbtn" data-view="aircraft">Aircraft</button>
+          <button type="button" class="xbtn" data-view="vessels">Vessels</button>
+          <button type="button" class="xbtn" data-view="hazards">Hazards</button>
+          <button type="button" class="xbtn" data-view="pembroke">Pembroke</button>
+          <button type="button" class="xbtn" id="map-zin">＋ Zoom</button>
+          <button type="button" class="xbtn" id="map-zout">－ Zoom</button>
+        </div>
+        <div class="mapcols">
+          <div>
+            <div class="mapstage" id="map-stage"></div>
+            <div class="mapdetail" id="map-detail" hidden></div>
+            <div class="mapfoot" id="map-foot">Layers loading — each layer names the source and as-of it actually used.</div>
+          </div>
+          <div class="layerlist" id="map-lists"><div class="note">Layer lists loading…</div></div>
+        </div>
+      </section>
+
       <section class="panel" id="p-weather">
         <div class="phead"><h2>Local conditions</h2><span class="badge info" id="w-badge">LIVE FETCH</span><span class="src" id="w-src">Open-Meteo · Pembroke, VA</span></div>
         <div id="w-body"><div class="big">—</div><div class="note">Fetching current conditions…</div></div>
+        <div class="viz" id="w-curve"></div>
         <div class="listctl">
           <button class="xbtn" id="loc-precise" type="button">Use my precise location</button>
           <button class="xbtn" id="loc-revert" type="button" hidden>Back to Pembroke default</button>
@@ -196,6 +278,7 @@
 
       <section class="panel" id="p-sky">
         <div class="phead"><h2>Sky now — <span id="sky-place">Pembroke</span></h2><span class="badge info">COMPUTED</span><span class="src">Sun/moon from date math · computed in your browser, no feed</span></div>
+        <div class="viz" id="sky-viz"></div>
         <div id="sky-body"><div class="note">Computing today's sun and moon…</div></div>
         <div class="awaiting">Tracked stations (ISS, CSS, visiting vehicles) ride the satellites feed on TOTALITY LIVE — that feed carries CelesTrak element sets, not live positions or pass predictions, and no pass times are invented here.</div>
       </section>
@@ -225,6 +308,7 @@
 
       <section class="panel" id="p-oracle">
         <div class="phead"><h2>The Oracle Deck</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
+        <div class="viz" data-oracle-viz></div>
         <div class="scrollbox" data-body></div>
         <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
       </section>
@@ -232,6 +316,7 @@
       <section class="panel" id="p-proof">
         <div class="phead"><h2>The Proof Wall</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
         <div data-proof-head></div>
+        <div class="viz" data-proof-viz></div>
         <div class="chips" data-chips></div>
         <div class="scrollbox tall" data-body></div>
         <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
@@ -239,6 +324,7 @@
 
       <section class="panel" id="p-river">
         <div class="phead"><h2>The River</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
+        <div class="viz" data-river-viz></div>
         <div class="scrollbox tall" data-body></div>
         <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
       </section>
@@ -295,7 +381,7 @@
         badge.textContent = "NOT MIRRORED";
         badge.className = "badge down";
         $("[data-src]", panel).textContent = "section not in the backbone mirror yet";
-        body.innerHTML = '<div class="awaiting">This panel's section has not been generated yet. It will appear here — with its source and age — on the next mirror regeneration, and never as invented filler.</div>';
+        body.innerHTML = '<div class="awaiting">This section has not been generated yet. It will appear here — with its source and age — on the next mirror regeneration, and never as invented filler.</div>';
         return;
       }
       const info = ageInfo(section.asOf, section.staleAfterHours || 48);
@@ -317,6 +403,60 @@
       });
     });
 
+    // ── WAVE 3 TICKER LANES: five labeled marquees, slow standard ─────────
+    // Speeds (px/s): Board 45 · News 40 · Alerts 38 · Pool 42 · Sky 48.
+    // Duration is computed from the measured width of one content copy so
+    // the px/s figure is real; recomputed on resize and on content load.
+    const LANE_SPEEDS = { board: 45, news: 40, alerts: 38, pool: 42, sky: 48 };
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function setLane(name, itemsHtml) {
+      const lane = $('.lane[data-lane="' + name + '"]');
+      if (!lane) return;
+      const track = $("[data-track]", lane);
+      if (!itemsHtml) {
+        track.className = "ltrack static";
+        track.innerHTML = '<span class="tk"><span>Nothing to report in this lane right now.</span></span>';
+        return;
+      }
+      // Duplicate the content once: the keyframes translate -50% for a seamless loop.
+      track.innerHTML = itemsHtml + itemsHtml;
+      track.classList.remove("static");
+      sizeLane(lane);
+    }
+    function sizeLane(lane) {
+      const track = $("[data-track]", lane);
+      if (!track || track.classList.contains("static")) return;
+      const name = lane.getAttribute("data-lane");
+      const half = track.scrollWidth / 2;
+      if (half > 0) track.style.animationDuration = (half / (LANE_SPEEDS[name] || 42)) + "s";
+    }
+    function sizeAllLanes() { $$(".lane").forEach(sizeLane); }
+    window.addEventListener("resize", sizeAllLanes);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeAllLanes);
+    $$(".lane").forEach((lane) => {
+      lane.addEventListener("click", () => lane.classList.toggle("paused"));
+    });
+    function buildLanes(S) {
+      const tk = (k, v) => '<span class="tk"><b>' + esc(k) + "</b> <span>" + esc(v) + "</span></span>";
+      if (S.board) setLane("board", S.board.tickers.map((t) => tk(t.key, t.value)).join(""));
+      if (S.news && S.news.items.length) setLane("news", S.news.items.map((n) => tk(n.outlet, n.headline + " — " + n.grade)).join(""));
+      const alerts = [];
+      if (S.quantumAlert) alerts.push(tk("QUANTUM", S.quantumAlert.grade + " — " + S.quantumAlert.headline));
+      Object.keys(S).forEach((key) => {
+        const s = S[key];
+        if (!s || typeof s !== "object" || !s.asOf) return;
+        const info = ageInfo(s.asOf, s.staleAfterHours || 48);
+        if (info.stale) alerts.push(tk(key.toUpperCase(), (s.title || key) + " — STALE/unavailable (as of " + s.asOf + ")"));
+      });
+      setLane("alerts", alerts.length ? alerts.join("") : "");
+      if (S.contests) {
+        const pool = S.contests.lanes.map((l) => tk(l.name, (l.odds && l.odds !== "—" ? l.odds : l.state) + " · " + l.deadline)).join("");
+        const comb = tk("COMBINED", S.contests.combined);
+        setLane("pool", pool + comb);
+      }
+    }
+
+    let BOARD = null;
     async function loadBoard() {
       let data;
       try {
@@ -324,12 +464,14 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         data = await r.json();
       } catch (e) {
-        $("#ticker").innerHTML = '<span class="err">Backbone unavailable: ' + esc(e.message) + " — no numbers shown rather than stale ones dressed as fresh.</span>";
+        setLane("board", '<span class="tk"><span class="err">Backbone unavailable: ' + esc(e.message) + " — no numbers shown rather than stale ones dressed as fresh.</span></span>");
         return;
       }
       const S = data.sections;
+      BOARD = S;
       $("#pagefoot").textContent = "Backbone mirror generated " + data.generatedAt + " · " + data.generator;
-      $("#ticker").innerHTML = S.board.tickers.map((t) => '<span class="tk"><b>' + esc(t.key) + "</b> <span>" + esc(t.value) + "</span></span>").join("");
+      buildLanes(S);
+      initMap(S.feeds);
       fillPanel("#p-board", S.board, (s) => s.tickers.map((t) =>
         '<div class="row"><div class="lab">' + esc(t.key) + '</div><div class="val">' + esc(t.value) + '</div><div class="note">' + esc(t.note) + "</div></div>").join(""), S.board.tickers.length);
       fillPanel("#p-quantum", S.quantumAlert, (s) =>
@@ -340,19 +482,12 @@
       fillPanel("#p-contests", S.contests, (s) =>
         s.lanes.map((l) => '<div class="row"><div class="lab">' + esc(l.state) + '</div><div class="val">' + esc(l.name) + '</div><div class="note">' + esc(l.deadline) + (l.odds && l.odds !== "—" ? " · " + esc(l.odds) : "") + "</div></div>").join("") +
         '<div class="awaiting">Combined: ' + esc(s.combined) + "</div>", S.contests.lanes.length);
-      fillPanel("#p-oracle", S.oracle, (s) =>
-        s.predictions.map((p) => '<div class="row"><div class="lab">' + esc(p.odds || "") + '</div><div class="val">' + esc(p.name) + "</div>" +
-          (p.nextEvidence ? '<div class="note">Next evidence: ' + esc(p.nextEvidence) + "</div>" : "") +
-          (p.resolution ? '<div class="note">Resolution: ' + esc(p.resolution) + "</div>" : "") +
-          (p.note ? '<div class="note">' + esc(p.note) + "</div>" : "") + "</div>").join("") +
-        (s.fullDeckNote ? '<div class="awaiting">' + esc(s.fullDeckNote) + "</div>" : ""),
-        S.oracle ? S.oracle.predictions.length : 0);
-      fillPanel("#p-river", S.river, (s) =>
-        s.events.map((e) => '<div class="row"><span class="rdate">' + esc(e.date) + '</span> <span class="rsrc">' + esc(e.source) + '</span><div class="note" style="color:var(--text);font-size:13.5px">' + esc(e.label) + "</div></div>").join(""),
-        S.river ? S.river.events.length : 0);
-      fillPanel("#p-forge", S.forge, (s) => s.rows.map((r) =>
-        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""),
-        S.forge ? S.forge.rows.length : 0);
+      renderOracle(S.oracle, S.contests);
+      fillPanel("#p-river", S.river, (s) => {
+        renderRiverViz(s);
+        return s.events.map((e, i) => '<div class="row river-ev" data-idx="' + i + '"><span class="rdate">' + esc(e.date) + '</span> <span class="rsrc">' + esc(e.source) + '</span><div class="note" style="color:var(--text);font-size:13.5px">' + esc(e.label) + "</div></div>").join("");
+      }, S.river ? S.river.events.length : 0);
+      fillPanel("#p-forge", S.forge, (s) => renderForgeRows(s), S.forge ? S.forge.rows.length : 0);
       fillPanel("#p-collisions", S.collisions, (s) =>
         '<div class="awaiting" style="margin:0 0 8px">' + esc(s.note || "Mechanical pattern surfacing, not insight.") + "</div>" +
         (s.items.length
@@ -391,6 +526,26 @@
         '<span class="g-REFUTED"><b>' + (c.refuted || 0) + ' refuted</b></span> · ' +
         '<span class="g-PENDING"><b>' + (c.pending || 0) + ' pending</b></span> · ' +
         '<span class="g-SCOPE"><b>' + (c.scope || 0) + ' scope records</b></span></div>';
+      // Wave 3: grade distribution as a stacked bar, computed from the
+      // section's own entries (never hardcoded); segments filter the wall.
+      const gradeCount = {};
+      s.entries.forEach((e) => { gradeCount[e.grade] = (gradeCount[e.grade] || 0) + 1; });
+      const gOrder = [["REPRODUCED", "var(--mint)"], ["CORRECTED", "var(--cyan)"], ["REFUTED", "var(--rose)"], ["PENDING", "var(--amber)"], ["SCOPE", "#6b7390"]];
+      const tot = s.entries.length || 1;
+      let bx = 0;
+      const segs = gOrder.filter(([g]) => gradeCount[g]).map(([g, col]) => {
+        const w = (gradeCount[g] / tot) * 900;
+        const out = '<rect class="proof-seg" data-grade="' + g + '" x="' + bx.toFixed(1) + '" y="0" width="' + Math.max(2, w - 1.5).toFixed(1) + '" height="26" fill="' + col + '" style="cursor:pointer"><title>' + g + ": " + gradeCount[g] + " of " + tot + "</title></rect>";
+        bx += w;
+        return out;
+      }).join("");
+      const vizEl = $("[data-proof-viz]", panel);
+      if (vizEl) {
+        vizEl.innerHTML = '<svg viewBox="0 0 900 26" role="img" aria-label="Proof Wall grade distribution">' + segs + '</svg><div class="note">Grade distribution computed from the ' + tot + ' entries above — tap a segment to filter the wall.</div>';
+        $$(".proof-seg", vizEl).forEach((seg) => {
+          seg.addEventListener("click", () => { proofFilter = seg.getAttribute("data-grade"); renderProofWall(s); });
+        });
+      }
       const grades = ["ALL", "REPRODUCED", "CORRECTED", "REFUTED", "PENDING", "SCOPE"];
       $("[data-chips]", panel).innerHTML = grades.map((g) =>
         '<button type="button" class="chip' + (proofFilter === g ? " on" : "") + '" data-grade="' + g + '">' + g + "</button>").join("");
@@ -404,6 +559,146 @@
         btn.addEventListener("click", () => btn.closest(".row").classList.toggle("open"));
       });
       setCount(panel, shown.length, proofFilter === "ALL" ? "entries" : proofFilter.toLowerCase() + " entries");
+    }
+
+    // ── WAVE 3 GRAPHS ─────────────────────────────────────────────────────
+    // Parse a percentage range out of an odds string ("20–35%", "1–3%",
+    // "P(top 10) = 3–6%"). Returns {lo, hi} or null — never invents a number.
+    function parseOdds(str) {
+      if (!str) return null;
+      const m = String(str).match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*%/);
+      if (m) return { lo: parseFloat(m[1]), hi: parseFloat(m[2]) };
+      const s = String(str).match(/(\d+(?:\.\d+)?)\s*%/);
+      if (s) { const v = parseFloat(s[1]); return { lo: v, hi: v }; }
+      return null;
+    }
+    function renderOracle(s, contests) {
+      const panel = $("#p-oracle");
+      if (!panel) return;
+      const badge = $("[data-age-badge]", panel), body = $("[data-body]", panel), viz = $("[data-oracle-viz]", panel);
+      if (!s) {
+        badge.textContent = "NOT MIRRORED"; badge.className = "badge down";
+        $("[data-src]", panel).textContent = "section not in the backbone mirror yet";
+        body.innerHTML = '<div class="awaiting">The Oracle Deck has not been generated yet.</div>';
+        return;
+      }
+      const info = ageInfo(s.asOf, s.staleAfterHours || 48);
+      badge.textContent = info.label; badge.className = "badge " + info.cls;
+      $("[data-src]", panel).textContent = s.source + " · as of " + s.asOf;
+      // Odds bars on a 0–100 track; ranges render as low–high range bars.
+      viz.innerHTML = s.predictions.map((p) => {
+        const r = parseOdds(p.odds);
+        const fill = r ? '<div class="bfill" style="left:' + r.lo + "%;width:" + Math.max(1.5, r.hi - r.lo) + '%"></div>' : "";
+        return '<div class="bar-row"><div class="blab" title="' + esc(p.name) + '">' + esc(p.name) + '</div><div class="btrack">' + fill + '</div><div class="bval">' + esc(p.odds || "—") + "</div></div>";
+      }).join("");
+      // Combined gauge: the contests section's combined string carries both
+      // labelled figures (70–85% unconditional · 82–90% conditional).
+      const combStr = (contests && contests.combined) || "";
+      const ranges = [];
+      const re = /(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*%/g;
+      let mm;
+      while ((mm = re.exec(combStr)) && ranges.length < 2) ranges.push({ lo: parseFloat(mm[1]), hi: parseFloat(mm[2]) });
+      if (ranges.length) {
+        const W = 560, cx = W / 2, cy = 150, R = 120;
+        const pt = (pct, rr) => { const a = Math.PI * (1 - pct / 100); return [cx + rr * Math.cos(a), cy - rr * Math.sin(a)]; };
+        const arc = (lo, hi, rr, color, wdt) => {
+          const [x1, y1] = pt(lo, rr), [x2, y2] = pt(hi, rr);
+          return '<path d="M ' + x1.toFixed(1) + " " + y1.toFixed(1) + " A " + rr + " " + rr + " 0 0 1 " + x2.toFixed(1) + " " + y2.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="' + wdt + '"/>';
+        };
+        const [tx1, ty1] = pt(0, R), [tx2, ty2] = pt(100, R);
+        let g = '<svg viewBox="0 0 ' + W + ' 175" role="img" aria-label="Combined at-least-one odds gauge">';
+        g += '<path d="M ' + tx1 + " " + ty1 + " A " + R + " " + R + " 0 0 1 " + tx2 + " " + ty2 + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14"/>';
+        g += arc(ranges[0].lo, ranges[0].hi, R, "var(--cyan)", 14);
+        if (ranges[1]) {
+          g += arc(ranges[1].lo, ranges[1].hi, R - 22, "var(--mint)", 8);
+          const [mx, my] = pt((ranges[1].lo + ranges[1].hi) / 2, R - 22);
+          g += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="4" fill="var(--mint)"/>';
+        }
+        g += '<text x="' + cx + '" y="' + (cy - 34) + '" text-anchor="middle" fill="var(--text)" font-family="Space Grotesk" font-size="21" font-weight="700">' + ranges[0].lo + "–" + ranges[0].hi + "%</text>";
+        g += '<text x="' + cx + '" y="' + (cy - 12) + '" text-anchor="middle" fill="var(--muted)" font-size="11">at least one lane pays — unconditional</text>';
+        if (ranges[1]) g += '<text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" fill="var(--mint)" font-size="11">conditional ' + ranges[1].lo + "–" + ranges[1].hi + "% (inner band)</text>";
+        g += '<text x="' + (cx - R) + '" y="' + (cy + 18) + '" text-anchor="middle" fill="var(--faint)" font-size="10">0%</text><text x="' + (cx + R) + '" y="' + (cy + 18) + '" text-anchor="middle" fill="var(--faint)" font-size="10">100%</text></svg>';
+        viz.innerHTML += '<div style="margin-top:10px">' + g + '<div class="note">Combined figure from the Contest Pool section: ' + esc(combStr) + "</div></div>";
+      }
+      body.innerHTML = s.predictions.map((p) => '<div class="row"><div class="lab">' + esc(p.odds || "") + '</div><div class="val">' + esc(p.name) + "</div>" +
+        (p.nextEvidence ? '<div class="note">Next evidence: ' + esc(p.nextEvidence) + "</div>" : "") +
+        (p.resolution ? '<div class="note">Resolution: ' + esc(p.resolution) + "</div>" : "") +
+        (p.note ? '<div class="note">' + esc(p.note) + "</div>" : "") + "</div>").join("") +
+        (s.fullDeckNote ? '<div class="awaiting">' + esc(s.fullDeckNote) + "</div>" : "");
+      setCount(panel, s.predictions.length);
+    }
+
+    // ── THE RIVER: horizontal timeline above the list ─────────────────────
+    const RIVER_COLORS = { memory: "#22d3ee", registry: "#34d399", timeline: "#fbbf24", deployment: "#fb7185", board: "#a78bfa" };
+    function renderRiverViz(s) {
+      const viz = $("[data-river-viz]", $("#p-river"));
+      if (!viz || !s.events.length) return;
+      const times = s.events.map((e) => new Date(e.date).getTime()).filter((t) => !isNaN(t));
+      if (!times.length) { viz.innerHTML = ""; return; }
+      const t0 = Math.min(...times), t1 = Math.max(...times), span = Math.max(86400000, t1 - t0);
+      const W = 900, H = 92, pad = 34;
+      const X = (t) => pad + ((t - t0) / span) * (W - 2 * pad);
+      let out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="River event timeline">';
+      out += '<line x1="' + pad + '" y1="46" x2="' + (W - pad) + '" y2="46" stroke="rgba(255,255,255,0.18)"/>';
+      const ticks = 6;
+      for (let i = 0; i <= ticks; i++) {
+        const t = t0 + (span * i) / ticks, x = X(t);
+        const d = new Date(t);
+        out += '<line x1="' + x + '" y1="41" x2="' + x + '" y2="51" stroke="rgba(255,255,255,0.3)"/><text x="' + x + '" y="70" text-anchor="middle" fill="var(--faint)" font-size="10" font-family="JetBrains Mono">' + (d.getMonth() + 1) + "/" + d.getDate() + "</text>";
+      }
+      // Lane rows by source tag so dense same-day events stay readable.
+      const sources = [...new Set(s.events.map((e) => e.source))];
+      s.events.forEach((e, i) => {
+        const t = new Date(e.date).getTime();
+        if (isNaN(t)) return;
+        const lane = sources.indexOf(e.source) % 3;
+        const y = 30 + lane * 16;
+        out += '<circle class="river-dot" data-idx="' + i + '" cx="' + X(t).toFixed(1) + '" cy="' + y + '" r="4.5" fill="' + (RIVER_COLORS[e.source] || "#9aa3b8") + '" style="cursor:pointer"><title>' + esc(e.date + " — " + e.label) + "</title></circle>";
+      });
+      out += "</svg>";
+      viz.innerHTML = out;
+      $$(".river-dot", viz).forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = dot.getAttribute("data-idx");
+          const row = $('#p-river [data-body] .river-ev[data-idx="' + idx + '"]');
+          if (!row) return;
+          $$("#p-river .river-ev.hl-row").forEach((r) => r.classList.remove("hl-row"));
+          row.classList.add("hl-row");
+          row.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+        });
+      });
+    }
+
+    // ── THE FORGE: per-row visuals parsed from the row's own state text ───
+    function ringSVG(frac, color, label) {
+      const r = 13, c = 2 * Math.PI * r;
+      return '<span class="ringwrap"><svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3.5"/><circle cx="16" cy="16" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="3.5" stroke-dasharray="' + (frac * c).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 16 16)" stroke-linecap="round"/></svg><span class="countline">' + esc(label) + "</span></span>";
+    }
+    function renderForgeRows(s) {
+      const eng = {};
+      s.rows.forEach((r) => {
+        const m = r.name.match(/Engine Room — (.+)/);
+        if (m) { const v = parseFloat(r.state); if (!isNaN(v)) eng[m[1]] = v; }
+      });
+      const engMax = Math.max(1, ...Object.values(eng));
+      const engBars = Object.keys(eng).length
+        ? '<div class="row"><div class="lab">Engine Room — cycle visual</div>' + Object.entries(eng).map(([k, v]) =>
+            '<div class="bar-row"><div class="blab">' + esc(k) + '</div><div class="btrack"><div class="bfill" style="left:0;width:' + (v / engMax * 100) + '%"></div></div><div class="bval">' + v + "</div></div>").join("") + "</div>"
+        : "";
+      let engInserted = false;
+      const rowsHtml = s.rows.map((r) => {
+        let visual = "";
+        const vm = r.state.match(/verify (\d+)\/(\d+) passed/);
+        if (vm) visual = ringSVG(parseInt(vm[2]) ? parseInt(vm[1]) / parseInt(vm[2]) : 0, "var(--mint)", vm[1] + "/" + vm[2] + " verified");
+        if (/^God's Eye CI/.test(r.name)) visual = ringSVG(1, /GREEN/.test(r.state) ? "var(--mint)" : "var(--rose)", /GREEN/.test(r.state) ? "CI GREEN" : "CI — see state");
+        let flag = "";
+        const tm = r.state.match(/tamper check flagged [^.]*(\.|$)/i);
+        if (tm) flag = '<div class="flagline">⚠ TAMPER FLAG — ' + esc(tm[0].replace(/\.$/, "")) + "</div>";
+        let extra = "";
+        if (!engInserted && /Engine Room/.test(r.name)) { extra = engBars; engInserted = true; }
+        return extra + '<div class="row"><div class="lab">' + esc(r.name) + "</div>" + (visual ? '<div style="margin:4px 0">' + visual + "</div>" : "") + flag + '<div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>";
+      }).join("");
+      return engInserted ? rowsHtml : engBars + rowsHtml;
     }
 
     const WMO = { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Depositing rime fog", 51: "Light drizzle", 53: "Drizzle", 55: "Dense drizzle", 61: "Slight rain", 63: "Rain", 65: "Heavy rain", 71: "Slight snow", 73: "Snow", 75: "Heavy snow", 80: "Slight showers", 81: "Showers", 82: "Violent showers", 95: "Thunderstorm" };
@@ -453,7 +748,7 @@
 
     async function loadWeather() {
       const body = $("#w-body"), badge = $("#w-badge"), src = $("#w-src");
-      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + LOC.lat + "&longitude=" + LOC.lon + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + LOC.lat + "&longitude=" + LOC.lon + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure&hourly=temperature_2m&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
       try {
         const r = await fetch(url);
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -464,10 +759,54 @@
           '<div class="note" style="color:var(--text);font-size:14px">' + esc(WMO[c.weather_code] || "Code " + c.weather_code) + " · " + esc(locLabel()) + "</div>" +
           '<div class="note">Wind ' + Math.round(c.wind_speed_10m) + " mph · gusts " + Math.round(c.wind_gusts_10m) + " mph · Feels like " + Math.round(c.apparent_temperature) + "°F · Humidity " + Math.round(c.relative_humidity_2m) + "% · " + Math.round(c.surface_pressure) + " hPa</div>";
         src.textContent = "Open-Meteo · " + locLabel() + " · observed " + esc(c.time) + " · fetched " + new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" }) + " EST";
+        // SKY & WORLD ticker lane: view-time Pembroke conditions summary.
+        const skyTk = (k, v) => '<span class="tk"><b>' + esc(k) + "</b> <span>" + esc(v) + "</span></span>";
+        setLane("sky",
+          skyTk("PEMBROKE", Math.round(c.temperature_2m) + "°F · " + (WMO[c.weather_code] || "conditions") + " · " + locLabel()) +
+          skyTk("WIND", Math.round(c.wind_speed_10m) + " mph, gusts " + Math.round(c.wind_gusts_10m) + " mph") +
+          skyTk("FEELS LIKE", Math.round(c.apparent_temperature) + "°F") +
+          skyTk("SOURCE", "Open-Meteo · observed " + c.time + " · fetched at view time"));
+        drawTempCurve(j.hourly, c);
       } catch (e) {
         badge.textContent = "UNAVAILABLE"; badge.className = "badge down";
         body.innerHTML = '<div class="big">—</div><div class="note err">Weather fetch failed (' + esc(e.message) + "). Showing nothing rather than old conditions dressed as current.</div>";
+        const cv = $("#w-curve");
+        if (cv) cv.innerHTML = '<div class="awaiting">Hourly curve unavailable — the weather fetch failed, and no series is invented in its place.</div>';
+        setLane("sky", '<span class="tk"><span>SKY — Pembroke conditions unavailable at view time (fetch failed); no stale data shown.</span></span>');
       }
+    }
+
+    // Today's temperature curve from the same view-time Open-Meteo fetch.
+    function drawTempCurve(hourly, current) {
+      const el = $("#w-curve");
+      if (!el) return;
+      if (!hourly || !Array.isArray(hourly.time) || !Array.isArray(hourly.temperature_2m) || hourly.time.length < 2) {
+        el.innerHTML = '<div class="awaiting">Hourly curve unavailable — the fetch carried no hourly series, and none is invented.</div>';
+        return;
+      }
+      const pts = hourly.time.map((t, i) => ({ t, v: hourly.temperature_2m[i] })).filter((p) => isFinite(p.v));
+      const W = 560, H = 120, padL = 30, padR = 8, padT = 10, padB = 18;
+      const vs = pts.map((p) => p.v);
+      let lo = Math.min(...vs), hi = Math.max(...vs);
+      if (hi - lo < 4) { hi += 2; lo -= 2; }
+      const X = (i) => padL + (i / (pts.length - 1)) * (W - padL - padR);
+      const Y = (v) => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+      let out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Today\'s temperature curve">';
+      out += '<path d="' + pts.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.v).toFixed(1)).join(" ") + '" fill="none" stroke="var(--cyan)" stroke-width="2"/>';
+      const iMin = vs.indexOf(Math.min(...vs)), iMax = vs.indexOf(Math.max(...vs));
+      out += '<circle cx="' + X(iMin) + '" cy="' + Y(pts[iMin].v) + '" r="3.5" fill="var(--mint)"/><circle cx="' + X(iMax) + '" cy="' + Y(pts[iMax].v) + '" r="3.5" fill="var(--amber)"/>';
+      out += '<text x="' + X(iMin) + '" y="' + (Y(pts[iMin].v) - 6) + '" text-anchor="middle" fill="var(--mint)" font-size="10" font-family="JetBrains Mono">' + Math.round(pts[iMin].v) + "°</text>";
+      out += '<text x="' + X(iMax) + '" y="' + (Y(pts[iMax].v) - 6) + '" text-anchor="middle" fill="var(--amber)" font-size="10" font-family="JetBrains Mono">' + Math.round(pts[iMax].v) + "°</text>";
+      if (current && current.time) {
+        const ci = pts.findIndex((p) => p.t >= current.time);
+        if (ci > 0) out += '<line x1="' + X(ci) + '" y1="' + padT + '" x2="' + X(ci) + '" y2="' + (H - padB) + '" stroke="var(--rose)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="' + X(ci) + '" cy="' + Y(current.temperature_2m) + '" r="3.5" fill="var(--rose)"/>';
+      }
+      for (let hh = 0; hh <= 24; hh += 6) {
+        const x = padL + (hh / 24) * (W - padL - padR);
+        out += '<text x="' + x + '" y="' + (H - 4) + '" text-anchor="middle" fill="var(--faint)" font-size="9" font-family="JetBrains Mono">' + String(hh).padStart(2, "0") + ":00</text>";
+      }
+      out += "</svg>";
+      el.innerHTML = out + '<div class="note">Today\'s temperature — Open-Meteo hourly, America/New_York · min/max dots labelled · dashed line = now.</div>';
     }
 
     // ── SKY NOW: sun + moon from date math (NOAA solar approximation) ─────
@@ -516,6 +855,7 @@
       const illum = Math.round((1 - Math.cos(2 * Math.PI * age / synodic)) / 2 * 100);
       const names = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
       const phase = names[Math.floor(((age / synodic) * 8 + 0.5)) % 8];
+      renderSkyViz(rise, set, now, age, synodic, illum);
       const cell = (lab, v, n) => '<div class="skycell"><div class="lab">' + lab + '</div><div class="v">' + v + '</div><div class="n">' + n + "</div></div>";
       body.innerHTML = '<div class="skygrid">' +
         cell("Sunrise", fmtET(rise), locLabel() + (LOC.precise ? " · your browser's location" : " · town-level default")) +
@@ -524,6 +864,306 @@
         cell("Moon", phase, illum + "% lit · " + (Math.round(age * 10) / 10) + " days into the cycle") +
         "</div>" +
         '<div class="note" style="margin-top:10px">Computed in your browser from the date and ' + (LOC.precise ? "your precise location (kept in this browser only)" : "Pembroke's coordinates") + " — no feed, no staleness. Accuracy ± a few minutes.</div>";
+    }
+
+    // ── WAVE 3 — THE MAP: house-built SVG world plot (equirectangular) ────
+    // World space: 1000 × 500 units (lon −180..180 → 0..1000, lat 90..−90 → 0..500).
+    // Per-layer data strategy: view-time fetch first (labelled live); on any
+    // failure, the house-board.json feeds mirror with its own as-of. ADSB.lol
+    // sends no CORS header, so aircraft will usually land on the mirror —
+    // that is the designed path, not an error.
+    const MAP_COLORS = { aircraft: "#22d3ee", vessels: "#34d399", hazards: "#fbbf24" };
+    const MAP = {
+      view: { x: 0, y: 0, w: 1000 },
+      on: { aircraft: true, vessels: true, hazards: true },
+      layers: {},
+      coast: null,
+      hl: null,
+    };
+    const wx = (lon) => ((lon + 180) / 360) * 1000;
+    const wy = (lat) => ((90 - lat) / 180) * 500;
+    function clampView() {
+      const v = MAP.view;
+      v.w = Math.min(1000, Math.max(40, v.w));
+      v.x = Math.min(1000 - v.w, Math.max(0, v.x));
+      v.y = Math.min(500 - v.w / 2, Math.max(0, v.y));
+    }
+    function setView(cxLon, cyLat, w) {
+      MAP.view.w = w;
+      MAP.view.x = wx(cxLon) - w / 2;
+      MAP.view.y = wy(cyLat) - w / 4;
+      clampView();
+      drawMap();
+    }
+    async function fetchJsonT(url, ms) {
+      const r = await fetch(url, { signal: AbortSignal.timeout(ms || 12000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }
+    const parseAircraft = (j, stamp) => (Array.isArray(j.ac) ? j.ac : []).filter((a) => isFinite(a.lat) && isFinite(a.lon)).slice(0, 24).map((a) => ({
+      id: a.hex, label: (a.r || a.flight || a.hex || "").toString().trim() || a.hex, lat: a.lat, lon: a.lon,
+      value: a.alt_baro != null ? a.alt_baro + " ft" : "alt unknown", secondary: a.gs != null ? Math.round(a.gs) + " kt" : "", meta: a.t || "", timestamp: stamp,
+    }));
+    const parseVessels = (j, stamp) => (Array.isArray(j.features) ? j.features : []).filter((f) => Array.isArray(f.geometry && f.geometry.coordinates) && isFinite(f.geometry.coordinates[0]) && isFinite(f.geometry.coordinates[1])).slice(0, 24).map((f) => ({
+      id: String((f.properties && f.properties.mmsi) != null ? f.properties.mmsi : ""), label: "MMSI " + ((f.properties && f.properties.mmsi) != null ? f.properties.mmsi : "unknown"),
+      lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0],
+      value: f.properties && f.properties.sog != null ? f.properties.sog + " kt" : "sog unknown",
+      secondary: f.properties && f.properties.cog != null ? Math.round(f.properties.cog) + "° heading" : "", meta: "Finland/Baltic AIS", timestamp: stamp,
+    }));
+    const parseHazards = (j, stamp) => (Array.isArray(j.events) ? j.events : []).map((e) => {
+      const g = [...(e.geometry || [])].filter((p) => p.type === "Point" && Array.isArray(p.coordinates)).sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+      if (!g) return null;
+      return { id: e.id, label: e.title, lat: g.coordinates[1], lon: g.coordinates[0], value: (e.categories && e.categories[0] && e.categories[0].title) || "Event", secondary: g.magnitudeValue != null ? (g.magnitudeValue + " " + (g.magnitudeUnit || "")).trim() : "", meta: "", timestamp: g.date || stamp };
+    }).filter(Boolean).slice(0, 12);
+
+    async function initMap(feeds) {
+      const stage = $("#map-stage");
+      if (!stage) return;
+      stage.innerHTML = '<div class="note" style="padding:14px">Plotting the world…</div>';
+      // Coastline backdrop (bundled, generated at build time from world-atlas).
+      try {
+        const gj = await fetchJsonT("/world-coast.geojson", 20000);
+        MAP.coast = gj;
+      } catch { MAP.coast = null; /* graticule + axes fallback, noted in the footer */ }
+      const nowIso = new Date().toISOString();
+      const defs = [
+        { key: "aircraft", url: "https://api.adsb.lol/v2/point/37.319/-80.639/250", parse: (j) => parseAircraft(j, nowIso), liveLabel: "ADSB.lol" },
+        { key: "vessels", url: "https://meri.digitraffic.fi/api/ais/v1/locations", parse: (j) => parseVessels(j, nowIso), liveLabel: "Digitraffic AIS" },
+        { key: "hazards", url: "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=50", parse: (j) => parseHazards(j, nowIso), liveLabel: "NASA EONET" },
+      ];
+      for (const d of defs) {
+        const mirror = feeds && feeds.layers ? feeds.layers[d.key] : null;
+        try {
+          const j = await fetchJsonT(d.url, 12000);
+          const items = d.parse(j);
+          if (!items.length) throw new Error("live fetch returned no plottable items");
+          MAP.layers[d.key] = { items, source: d.liveLabel, asOf: nowIso, mode: "live at view time" };
+        } catch (e) {
+          if (mirror) {
+            MAP.layers[d.key] = { items: mirror.items || [], source: mirror.source, asOf: mirror.fetchedAt, mode: "mirror snapshot", error: mirror.error || null };
+          } else {
+            MAP.layers[d.key] = { items: [], source: d.liveLabel, asOf: null, mode: "unavailable", error: e.message };
+          }
+        }
+      }
+      $("#map-badge").textContent = "PLOTTED";
+      paintMapFoot();
+      paintMapLists();
+      drawMap();
+      bindMapControls();
+    }
+    function paintMapFoot() {
+      const lines = Object.keys(MAP.layers).map((k) => {
+        const L = MAP.layers[k];
+        return k.toUpperCase() + ": " + L.mode + " · " + L.source + (L.asOf ? " · as of " + L.asOf : "") + (L.error ? " · note: " + L.error : "") + " · " + L.items.length + " plotted";
+      });
+      lines.push(MAP.coast ? "Coastline: bundled world-atlas countries-110m (1-decimal rounding)." : "Coastline asset unavailable — graticule + labelled axes only.");
+      lines.push("Pembroke marker is town level (37.319, −80.639) — the only committed location.");
+      $("#map-foot").innerHTML = lines.map(esc).join("<br>");
+    }
+    function paintMapLists() {
+      const el = $("#map-lists");
+      if (!el) return;
+      el.innerHTML = Object.keys(MAP_COLORS).map((k) => {
+        const L = MAP.layers[k];
+        if (!L) return "";
+        return '<h3 style="color:' + MAP_COLORS[k] + '">' + k + " — " + L.items.length + '</h3>' +
+          (L.items.length
+            ? L.items.map((it) => '<div class="lrow" data-mid="' + k + ":" + esc(it.id) + '"><span>' + esc(it.label) + '</span><span class="lv">' + esc(it.value || "") + "</span></div>").join("")
+            : '<div class="note">No items — ' + esc(L.error || "the layer is empty") + "</div>");
+      }).join("");
+      $$(".lrow", el).forEach((row) => {
+        const mid = row.getAttribute("data-mid");
+        row.addEventListener("mouseenter", () => { MAP.hl = mid; drawMap(); });
+        row.addEventListener("mouseleave", () => { MAP.hl = null; drawMap(); });
+        row.addEventListener("click", () => {
+          const [k, id] = mid.split(":");
+          const it = (MAP.layers[k] || { items: [] }).items.find((x) => String(x.id) === id);
+          if (it) { setView(it.lon, it.lat, 220); showMapDetail(k, it); }
+        });
+      });
+    }
+    function showMapDetail(k, it) {
+      const d = $("#map-detail");
+      const L = MAP.layers[k];
+      d.hidden = false;
+      d.innerHTML = '<div class="lab">' + esc(k) + " · " + esc(it.label) + '</div>' +
+        '<div>Value: ' + esc(it.value || "—") + (it.secondary ? " · " + esc(it.secondary) : "") + (it.meta ? " · " + esc(it.meta) : "") + "</div>" +
+        '<div class="note">Position ' + it.lat.toFixed(3) + ", " + it.lon.toFixed(3) + (it.timestamp ? " · item time " + esc(it.timestamp) : "") + "<br>Layer: " + esc(L.mode) + " · " + esc(L.source) + (L.asOf ? " · as of " + esc(L.asOf) : "") + "</div>";
+    }
+    function coastPaths() {
+      if (!MAP.coast || !MAP.coast.features) return "";
+      const sw = (MAP.view.w / 1000) * 0.8;
+      let d = "";
+      const ring = (coords) => {
+        coords.forEach((c, i) => { d += (i ? "L" : "M") + wx(c[0]).toFixed(1) + " " + wy(c[1]).toFixed(1); });
+        d += "Z";
+      };
+      MAP.coast.features.forEach((f) => {
+        const g = f.geometry;
+        if (!g) return;
+        if (g.type === "Polygon") g.coordinates.forEach(ring);
+        else if (g.type === "MultiPolygon") g.coordinates.forEach((poly) => poly.forEach(ring));
+      });
+      return '<path d="' + d + '" fill="rgba(154,163,184,0.10)" stroke="rgba(154,163,184,0.45)" stroke-width="' + sw.toFixed(2) + '"/>';
+    }
+    function drawMap() {
+      const stage = $("#map-stage");
+      if (!stage) return;
+      clampView();
+      const v = MAP.view;
+      const u = v.w / 1000; // world-unit scale for marker sizing
+      let out = '<svg id="map-svg" viewBox="' + v.x.toFixed(1) + " " + v.y.toFixed(1) + " " + v.w.toFixed(1) + " " + (v.w / 2).toFixed(1) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map with live layers">';
+      // Graticule + axis labels every 30°.
+      for (let lon = -150; lon <= 150; lon += 30) {
+        out += '<line x1="' + wx(lon) + '" y1="0" x2="' + wx(lon) + '" y2="500" stroke="rgba(255,255,255,0.05)"/>';
+        out += '<text x="' + wx(lon) + '" y="' + (v.y + v.w / 2 - 4 * u) + '" fill="var(--faint)" font-size="' + (11 * u) + '" text-anchor="middle" font-family="JetBrains Mono">' + lon + "°</text>";
+      }
+      for (let lat = -60; lat <= 60; lat += 30) {
+        out += '<line x1="0" y1="' + wy(lat) + '" x2="1000" y2="' + wy(lat) + '" stroke="rgba(255,255,255,0.05)"/>';
+        out += '<text x="' + (v.x + 4 * u) + '" y="' + (wy(lat) - 3 * u) + '" fill="var(--faint)" font-size="' + (11 * u) + '" font-family="JetBrains Mono">' + lat + "°</text>";
+      }
+      out += coastPaths();
+      // Pembroke home marker (town level — the only committed location).
+      const hx = wx(-80.639), hy = wy(37.319), hs = 9 * u;
+      out += '<path d="M ' + hx + " " + (hy - hs) + " L " + (hx + hs * 0.32) + " " + (hy - hs * 0.32) + " L " + (hx + hs) + " " + (hy - hs * 0.1) + " L " + (hx + hs * 0.42) + " " + (hy + hs * 0.28) + " L " + (hx + hs * 0.55) + " " + (hy + hs) + " L " + hx + " " + (hy + hs * 0.55) + " L " + (hx - hs * 0.55) + " " + (hy + hs) + " L " + (hx - hs * 0.42) + " " + (hy + hs * 0.28) + " L " + (hx - hs) + " " + (hy - hs * 0.1) + " L " + (hx - hs * 0.32) + " " + (hy - hs * 0.32) + ' Z" fill="var(--rose)" stroke="#0a0a0f" stroke-width="' + (1.2 * u) + '"/>';
+      out += '<text x="' + (hx + 12 * u) + '" y="' + (hy + 4 * u) + '" fill="var(--rose)" font-size="' + (12 * u) + '" font-family="JetBrains Mono">Pembroke, VA — home</text>';
+      // Markers with grid-cell clustering in view-percent space.
+      const cellOf = (it) => {
+        const sx = ((wx(it.lon) - v.x) / v.w) * 100, sy = ((wy(it.lat) - v.y) / (v.w / 2)) * 100;
+        return Math.floor(sx / 7) + ":" + Math.floor(sy / 7);
+      };
+      Object.keys(MAP_COLORS).forEach((k) => {
+        if (!MAP.on[k] || !MAP.layers[k]) return;
+        const groups = {};
+        MAP.layers[k].items.forEach((it) => { const c = cellOf(it); (groups[c] = groups[c] || []).push(it); });
+        Object.values(groups).forEach((items) => {
+          const it = items[0];
+          const cxp = items.reduce((a, x) => a + wx(x.lon), 0) / items.length;
+          const cyp = items.reduce((a, x) => a + wy(x.lat), 0) / items.length;
+          const mid = k + ":" + it.id;
+          const isHl = MAP.hl === mid;
+          if (items.length > 1) {
+            out += '<g class="mk" data-cluster="' + k + '" data-lon="' + it.lon + '" data-lat="' + it.lat + '" style="cursor:pointer"><circle cx="' + cxp.toFixed(1) + '" cy="' + cyp.toFixed(1) + '" r="' + (10 * u) + '" fill="' + MAP_COLORS[k] + '" opacity="0.85"/><text x="' + cxp.toFixed(1) + '" y="' + (cyp + 4 * u).toFixed(1) + '" text-anchor="middle" fill="#0a0a0f" font-size="' + (11 * u) + '" font-weight="700" font-family="JetBrains Mono">' + items.length + "</text></g>";
+          } else {
+            out += '<circle class="mk" data-mid="' + mid + '" cx="' + cxp.toFixed(1) + '" cy="' + cyp.toFixed(1) + '" r="' + ((isHl ? 8 : 5) * u) + '" fill="' + MAP_COLORS[k] + '" stroke="' + (isHl ? "#fff" : "#0a0a0f") + '" stroke-width="' + (1.4 * u) + '" style="cursor:pointer"><title>' + esc(it.label + " — " + (it.value || "")) + "</title></circle>";
+          }
+        });
+      });
+      out += "</svg>";
+      stage.innerHTML = out;
+      const svg = $("#map-svg");
+      $$(".mk", svg).forEach((m) => {
+        m.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (m.hasAttribute("data-cluster")) {
+            setView(parseFloat(m.getAttribute("data-lon")), parseFloat(m.getAttribute("data-lat")), Math.max(60, MAP.view.w / 2.2));
+            return;
+          }
+          const [k, id] = m.getAttribute("data-mid").split(":");
+          const it = (MAP.layers[k] || { items: [] }).items.find((x) => String(x.id) === id);
+          if (it) showMapDetail(k, it);
+        });
+        m.addEventListener("mouseenter", () => {
+          const mid = m.getAttribute("data-mid");
+          if (mid) $$('#map-lists .lrow').forEach((r) => r.classList.toggle("hl", r.getAttribute("data-mid") === mid));
+        });
+        m.addEventListener("mouseleave", () => $$('#map-lists .lrow.hl').forEach((r) => r.classList.remove("hl")));
+      });
+      // Drag-pan + wheel zoom.
+      let drag = null;
+      svg.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, vx: MAP.view.x, vy: MAP.view.y }; svg.setPointerCapture(e.pointerId); });
+      svg.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const scale = MAP.view.w / svg.clientWidth;
+        MAP.view.x = drag.vx - (e.clientX - drag.x) * scale;
+        MAP.view.y = drag.vy - (e.clientY - drag.y) * scale;
+        clampView();
+        svg.setAttribute("viewBox", MAP.view.x + " " + MAP.view.y + " " + MAP.view.w + " " + MAP.view.w / 2);
+      });
+      svg.addEventListener("pointerup", () => { if (drag) { drag = null; drawMap(); } });
+      svg.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const f = e.deltaY > 0 ? 1.18 : 0.85;
+        const cx = MAP.view.x + MAP.view.w / 2, cy = MAP.view.y + MAP.view.w / 4;
+        MAP.view.w *= f;
+        MAP.view.x = cx - MAP.view.w / 2;
+        MAP.view.y = cy - MAP.view.w / 4;
+        clampView();
+        drawMap();
+      }, { passive: false });
+    }
+    function bindMapControls() {
+      $$("#map-chips [data-layer]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const k = chip.getAttribute("data-layer");
+          MAP.on[k] = !MAP.on[k];
+          chip.classList.toggle("on", MAP.on[k]);
+          drawMap();
+        });
+      });
+      $$("#map-chips [data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const name = btn.getAttribute("data-view");
+          if (name === "world") { MAP.view = { x: 0, y: 0, w: 1000 }; drawMap(); return; }
+          if (name === "pembroke") {
+            // May centre on the visitor's granted precise location client-side;
+            // raw coordinates are never labelled — the marker stays town-level.
+            setView(LOC.lon, LOC.lat, 110);
+            return;
+          }
+          const items = (MAP.layers[name] || { items: [] }).items;
+          if (!items.length) return;
+          const lons = items.map((i) => i.lon), lats = items.map((i) => i.lat);
+          const cx = (Math.min(...lons) + Math.max(...lons)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
+          const spanLon = Math.max(12, (Math.max(...lons) - Math.min(...lons)) * 1.5);
+          setView(cx, cy, Math.min(1000, (spanLon / 360) * 1000));
+        });
+      });
+      const zin = $("#map-zin"), zout = $("#map-zout");
+      if (zin) zin.addEventListener("click", () => { const cx = MAP.view.x + MAP.view.w / 2, cy = MAP.view.y + MAP.view.w / 4; setView((cx / 1000) * 360 - 180, 90 - (cy / 500) * 180, MAP.view.w / 1.5); });
+      if (zout) zout.addEventListener("click", () => { const cx = MAP.view.x + MAP.view.w / 2, cy = MAP.view.y + MAP.view.w / 4; setView((cx / 1000) * 360 - 180, 90 - (cy / 500) * 180, MAP.view.w * 1.5); });
+    }
+
+    // ── SKY NOW VISUAL: sun arc + a real moon ─────────────────────────────
+    function renderSkyViz(rise, set, now, age, synodic, illum) {
+      const el = $("#sky-viz");
+      if (!el) return;
+      const W = 560, H = 150, cx = W / 2, baseY = 118, Rx = 230, Ry = 88;
+      let out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Sun arc and moon phase">';
+      out += '<line x1="20" y1="' + baseY + '" x2="' + (W - 20) + '" y2="' + baseY + '" stroke="rgba(255,255,255,0.25)"/>';
+      out += '<path d="M ' + (cx - Rx) + " " + baseY + " A " + Rx + " " + Ry + " 0 0 1 " + (cx + Rx) + " " + baseY + '" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      if (rise && set && set > rise) {
+        const f = (now - rise) / (set - rise);
+        if (f >= 0 && f <= 1) {
+          const a = Math.PI * (1 - f);
+          const sx = cx + Rx * Math.cos(a), sy = baseY - Ry * Math.sin(a);
+          out += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="9" fill="var(--amber)"/><circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="14" fill="none" stroke="var(--amber)" opacity="0.4"/>';
+          out += '<text x="' + sx.toFixed(1) + '" y="' + (sy - 20) + '" text-anchor="middle" fill="var(--amber)" font-size="10" font-family="JetBrains Mono">now</text>';
+        } else {
+          out += '<text x="' + cx + '" y="' + (baseY + 22) + '" text-anchor="middle" fill="var(--muted)" font-size="11">The sun is below the horizon right now — the arc shows today\'s path; the dot returns at sunrise.</text>';
+        }
+      } else {
+        out += '<text x="' + cx + '" y="' + (baseY + 22) + '" text-anchor="middle" fill="var(--muted)" font-size="11">Sun times unavailable for this date at this location.</text>';
+      }
+      out += '<text x="' + (cx - Rx) + '" y="' + (baseY + 16) + '" text-anchor="middle" fill="var(--faint)" font-size="10" font-family="JetBrains Mono">' + fmtET(rise) + '</text>';
+      out += '<text x="' + (cx + Rx) + '" y="' + (baseY + 16) + '" text-anchor="middle" fill="var(--faint)" font-size="10" font-family="JetBrains Mono">' + fmtET(set) + "</text>";
+      // The moon, drawn as a moon: lit disc + shadow ellipse from the phase.
+      const mx = W - 52, my = 40, mr = 24;
+      const phaseFrac = age / synodic; // 0 new · 0.5 full
+      const k = Math.cos(2 * Math.PI * phaseFrac); // terminator ellipse scale
+      const waxing = phaseFrac <= 0.5;
+      const shadowRx = Math.abs(k) * mr;
+      const litIsDarkSide = (waxing && k < 0) || (!waxing && k > 0);
+      out += '<circle cx="' + mx + '" cy="' + my + '" r="' + mr + '" fill="#2a2f45"/>';
+      // Lit portion: half-disc on the lit side, terminator as ellipse path.
+      const litSide = waxing ? 1 : -1;
+      const sweepOuter = waxing ? 1 : 0;
+      const sweepTerm = litIsDarkSide ? (waxing ? 0 : 1) : (waxing ? 1 : 0);
+      out += '<path d="M ' + mx + " " + (my - mr) + " A " + mr + " " + mr + " 0 0 " + sweepOuter + " " + mx + " " + (my + mr) + " A " + Math.max(0.1, shadowRx).toFixed(1) + " " + mr + " 0 0 " + sweepTerm + " " + mx + " " + (my - mr) + ' Z" fill="#e8eaf2"/>';
+      out += '<text x="' + mx + '" y="' + (my + mr + 16) + '" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="JetBrains Mono">' + illum + "% lit</text>";
+      out += "</svg>";
+      el.innerHTML = out;
     }
 
     loadBoard();

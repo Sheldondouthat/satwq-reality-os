@@ -195,6 +195,116 @@ if (wave2) {
     ' Wave-2 sections regenerated from ~/workspace/chair/wave2-build/wave2-data.json with the public-disclosure filter applied (contest lanes only; sensitive-topic lines dropped).';
 }
 
+// ── Wave 3 feeds (aircraft / vessels / hazards) ─────────────────────────
+// Server-side mirror of the same public upstreams TOTALITY LIVE reads, so
+// /command's map can fall back to a labelled snapshot when a view-time
+// fetch is blocked (ADSB.lol sends no CORS header). Public world data
+// only — no house content. Failure discipline mirrors the shape-check law:
+// a failed layer carries {items: [], error}; a total feeds failure carries
+// the previous feeds section through unchanged. Items never invented.
+async function fetchJson(url, timeoutMs = 30000) {
+  const res = await fetch(url, {
+    headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function buildFeeds() {
+  const fetchedAt = new Date().toISOString();
+  const layers = {};
+  try {
+    const j = await fetchJson('https://api.adsb.lol/v2/point/37.319/-80.639/250');
+    const items = (Array.isArray(j.ac) ? j.ac : [])
+      .filter((a) => isFinite(a.lat) && isFinite(a.lon))
+      .slice(0, 24)
+      .map((a) => ({
+        id: a.hex,
+        label: (a.r || a.flight || a.hex || '').toString().trim() || a.hex,
+        lat: a.lat,
+        lon: a.lon,
+        value: a.alt_baro != null ? `${a.alt_baro} ft` : 'alt unknown',
+        secondary: a.gs != null ? `${Math.round(a.gs)} kt` : '',
+        meta: a.t || '',
+        timestamp: fetchedAt,
+      }));
+    layers.aircraft = { source: 'ADSB.lol', fetchedAt, error: null, items };
+  } catch (error) {
+    layers.aircraft = { source: 'ADSB.lol', fetchedAt, error: error.message, items: [] };
+  }
+  try {
+    const j = await fetchJson('https://meri.digitraffic.fi/api/ais/v1/locations');
+    const items = (Array.isArray(j.features) ? j.features : [])
+      .filter(
+        (f) =>
+          Array.isArray(f.geometry?.coordinates) &&
+          isFinite(f.geometry.coordinates[0]) &&
+          isFinite(f.geometry.coordinates[1]),
+      )
+      .slice(0, 24)
+      .map((f) => ({
+        id: String(f.properties?.mmsi ?? f.mmsi ?? ''),
+        label: `MMSI ${f.properties?.mmsi ?? f.mmsi ?? 'unknown'}`,
+        lat: f.geometry.coordinates[1],
+        lon: f.geometry.coordinates[0],
+        value: f.properties?.sog != null ? `${f.properties.sog} kt` : 'sog unknown',
+        secondary: f.properties?.cog != null ? `${Math.round(f.properties.cog)}° heading` : '',
+        meta: 'Finland/Baltic AIS',
+        timestamp: f.properties?.timestampExternal
+          ? new Date(f.properties.timestampExternal).toISOString()
+          : fetchedAt,
+      }));
+    layers.vessels = { source: 'Digitraffic AIS', fetchedAt, error: null, items };
+  } catch (error) {
+    layers.vessels = { source: 'Digitraffic AIS', fetchedAt, error: error.message, items: [] };
+  }
+  try {
+    const j = await fetchJson('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=50');
+    const items = (Array.isArray(j.events) ? j.events : [])
+      .map((e) => {
+        const g = [...(e.geometry || [])]
+          .filter((p) => p.type === 'Point' && Array.isArray(p.coordinates))
+          .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+        if (!g) return null;
+        return {
+          id: e.id,
+          label: e.title,
+          lat: g.coordinates[1],
+          lon: g.coordinates[0],
+          value: e.categories?.[0]?.title || 'Event',
+          secondary:
+            g.magnitudeValue != null ? `${g.magnitudeValue} ${g.magnitudeUnit || ''}`.trim() : '',
+          meta: '',
+          timestamp: g.date || fetchedAt,
+        };
+      })
+      .filter(Boolean)
+      .slice(0, 12);
+    layers.hazards = { source: 'NASA EONET', fetchedAt, error: null, items };
+  } catch (error) {
+    layers.hazards = { source: 'NASA EONET', fetchedAt, error: error.message, items: [] };
+  }
+  return {
+    title: 'Live feeds — map layers',
+    source: 'ADSB.lol · Digitraffic AIS · NASA EONET (public world data)',
+    asOf: fetchedAt,
+    staleAfterHours: 26,
+    layers,
+  };
+}
+
+try {
+  const feeds = await buildFeeds();
+  next.sections = { ...next.sections, feeds };
+  next.generator +=
+    ' Wave-3 feeds section fetched server-side at regen time from ADSB.lol, Digitraffic AIS and NASA EONET.';
+} catch (error) {
+  console.error(
+    `regen-house-board: feeds build failed (${error.message}); carrying previous feeds section through`,
+  );
+}
+
 // Shape check: every field public/command.html consumes must be present.
 const S = next.sections;
 const need = (cond, what) => {
@@ -234,6 +344,21 @@ if (S.oracle) need(Array.isArray(S.oracle.predictions), 'oracle.predictions');
 if (S.river) need(Array.isArray(S.river.events), 'river.events');
 if (S.forge) need(Array.isArray(S.forge.rows), 'forge.rows');
 if (S.collisions) need(Array.isArray(S.collisions.items), 'collisions.items');
+// Wave-3 feeds: optional, but when present every layer command.html consumes
+// must be whole — {source, fetchedAt, error, items[{id,label,lat,lon}]}.
+if (S.feeds) {
+  need(typeof S.feeds.asOf === 'string' && typeof S.feeds.source === 'string', 'feeds.asOf/source');
+  for (const layer of ['aircraft', 'vessels', 'hazards']) {
+    const L = S.feeds.layers?.[layer];
+    need(L && typeof L.source === 'string' && Array.isArray(L.items), `feeds.layers.${layer}`);
+    need(
+      L.items.every(
+        (i) => i.id != null && typeof i.label === 'string' && isFinite(i.lat) && isFinite(i.lon),
+      ),
+      `feeds.layers.${layer}.items[{id,label,lat,lon}]`,
+    );
+  }
+}
 
 writeFileSync(MIRROR_PATH, JSON.stringify(next));
 console.log(
