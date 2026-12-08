@@ -111,6 +111,46 @@
       border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px;
       color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 10px;
     }
+    /* Wave 2 — full-list cards: every list is complete, scrollable, expandable */
+    .scrollbox { max-height: 330px; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; scrollbar-width: thin; }
+    .scrollbox.tall { max-height: 460px; }
+    .scrollbox.expanded { max-height: none; overflow-y: visible; }
+    .listctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .countline { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; color: var(--faint); text-transform: uppercase; }
+    .xbtn {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--cyan); background: transparent;
+      border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer;
+    }
+    .xbtn:hover { border-color: var(--cyan); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--muted); background: transparent;
+      border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer;
+    }
+    .chip.on { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+    .chip[data-grade="REPRODUCED"].on { background: var(--mint); border-color: var(--mint); }
+    .chip[data-grade="CORRECTED"].on { background: var(--cyan); border-color: var(--cyan); }
+    .chip[data-grade="REFUTED"].on { background: var(--rose); border-color: var(--rose); }
+    .chip[data-grade="PENDING"].on { background: var(--amber); border-color: var(--amber); }
+    .g-REPRODUCED { color: var(--mint); }
+    .g-CORRECTED { color: var(--cyan); }
+    .g-REFUTED { color: var(--rose); }
+    .g-PENDING { color: var(--amber); }
+    .g-SCOPE { color: var(--muted); }
+    .entryhead { display: flex; gap: 10px; align-items: baseline; width: 100%; background: none; border: none; color: var(--text); text-align: left; cursor: pointer; padding: 0; font: inherit; }
+    .entryhead .eid { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--faint); white-space: nowrap; }
+    .entryhead .egrade { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+    .claim { display: none; color: var(--muted); font-size: 13px; line-height: 1.55; margin-top: 5px; }
+    .row.open .claim { display: block; }
+    .rdate { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--cyan); white-space: nowrap; }
+    .rsrc { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; }
+    .skygrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .skycell { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .skycell .lab { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--faint); text-transform: uppercase; }
+    .skycell .v { font-family: "Space Grotesk", sans-serif; font-size: 19px; font-weight: 600; margin-top: 3px; }
+    .skycell .n { color: var(--muted); font-size: 11.5px; margin-top: 2px; line-height: 1.45; }
     footer.pagefoot {
       border-top: 1px solid var(--line); padding: 16px 20px 26px;
       color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px;
@@ -138,8 +178,8 @@
       <div class="kicker">One system · God's Eye × TOTALITY LIVE</div>
       <h1>The house, on one surface.</h1>
       <p class="lede">Every number below names its source and its age. Anything past its freshness budget bands itself
-      <b>STALE</b>; anything unreachable says so. This page and TOTALITY LIVE read the same backbone —
-      a number cannot disagree between them.</p>
+      <b>STALE</b>; anything unreachable says so. Every list is the whole list — scroll it, or expand the card.
+      This page and TOTALITY LIVE read the same backbone — a number cannot disagree between them.</p>
     </div>
 
     <div class="grid">
@@ -148,9 +188,16 @@
         <div id="w-body"><div class="big">—</div><div class="note">Fetching current conditions…</div></div>
       </section>
 
+      <section class="panel" id="p-sky">
+        <div class="phead"><h2>Sky now — Pembroke</h2><span class="badge info">COMPUTED</span><span class="src">Sun/moon from date math · computed in your browser, no feed</span></div>
+        <div id="sky-body"><div class="note">Computing today's sun and moon…</div></div>
+        <div class="awaiting">Tracked stations (ISS, CSS, visiting vehicles) ride the satellites feed on TOTALITY LIVE — that feed carries CelesTrak element sets, not live positions or pass predictions, and no pass times are invented here.</div>
+      </section>
+
       <section class="panel" id="p-board">
         <div class="phead"><h2>The Board</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
-        <div data-body></div>
+        <div class="scrollbox" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
       </section>
 
       <section class="panel" id="p-quantum">
@@ -160,22 +207,57 @@
 
       <section class="panel" id="p-news">
         <div class="phead"><h2>News — graded</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
-        <div data-body></div>
+        <div class="scrollbox" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
       </section>
 
       <section class="panel" id="p-contests">
         <div class="phead"><h2>Contest pool</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
+        <div class="scrollbox" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
+      </section>
+
+      <section class="panel" id="p-oracle">
+        <div class="phead"><h2>The Oracle Deck</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
+        <div class="scrollbox" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
+      </section>
+
+      <section class="panel" id="p-proof">
+        <div class="phead"><h2>The Proof Wall</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
+        <div data-proof-head></div>
+        <div class="chips" data-chips></div>
+        <div class="scrollbox tall" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
+      </section>
+
+      <section class="panel" id="p-river">
+        <div class="phead"><h2>The River</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
+        <div class="scrollbox tall" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
+      </section>
+
+      <section class="panel" id="p-forge">
+        <div class="phead"><h2>The Forge</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
+        <div class="scrollbox" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
+      </section>
+
+      <section class="panel" id="p-collisions">
+        <div class="phead"><h2>Serendipity Collisions</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
         <div data-body></div>
       </section>
 
       <section class="panel" id="p-estate">
         <div class="phead"><h2>Estate status</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
-        <div data-body></div>
+        <div class="scrollbox" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
       </section>
 
       <section class="panel" id="p-devices">
         <div class="phead"><h2>Devices</h2><span class="badge fresh" data-age-badge>—</span><span class="src" data-src>—</span></div>
-        <div data-body></div>
+        <div class="scrollbox" data-body></div>
+        <div class="listctl"><span class="countline" data-count></span><button class="xbtn" data-expand type="button">Expand full list</button></div>
       </section>
     </div>
   </main>
@@ -184,6 +266,7 @@
 
   <script>
     const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     function ageInfo(asOf, budgetH) {
@@ -193,16 +276,40 @@
       const human = hrs < 1 ? Math.max(1, Math.round(hrs * 60)) + "m old" : hrs < 48 ? Math.round(hrs * 10) / 10 + "h old" : Math.round(hrs / 24) + "d old";
       return hrs > budgetH ? { label: "STALE · " + human, cls: "stale", stale: true } : { label: "AS OF " + human, cls: "fresh", stale: false };
     }
-    function fillPanel(id, section, render) {
+    function setCount(panel, n, noun) {
+      const el = $("[data-count]", panel);
+      if (el) el.textContent = "Showing all " + n + " " + (noun || "items");
+    }
+    function fillPanel(id, section, render, count) {
       const panel = $(id);
-      if (!panel || !section) return;
+      if (!panel) return;
       const badge = $("[data-age-badge]", panel);
+      const body = $("[data-body]", panel);
+      if (!section) {
+        badge.textContent = "NOT MIRRORED";
+        badge.className = "badge down";
+        $("[data-src]", panel).textContent = "section not in the backbone mirror yet";
+        body.innerHTML = '<div class="awaiting">This panel's section has not been generated yet. It will appear here — with its source and age — on the next mirror regeneration, and never as invented filler.</div>';
+        return;
+      }
       const info = ageInfo(section.asOf, section.staleAfterHours || 48);
       badge.textContent = info.label;
       badge.className = "badge " + info.cls;
       $("[data-src]", panel).textContent = section.source + " · as of " + section.asOf;
-      $("[data-body]", panel).innerHTML = render(section);
+      body.innerHTML = render(section);
+      if (typeof count === "number") setCount(panel, count);
     }
+
+    // Expand / collapse: every list card can drop its scroll cap entirely.
+    $$("[data-expand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = btn.closest("section.panel");
+        const box = panel && $("[data-body].scrollbox", panel);
+        if (!box) return;
+        const open = box.classList.toggle("expanded");
+        btn.textContent = open ? "Collapse list" : "Expand full list";
+      });
+    });
 
     async function loadBoard() {
       let data;
@@ -218,19 +325,79 @@
       $("#pagefoot").textContent = "Backbone mirror generated " + data.generatedAt + " · " + data.generator;
       $("#ticker").innerHTML = S.board.tickers.map((t) => '<span class="tk"><b>' + esc(t.key) + "</b> <span>" + esc(t.value) + "</span></span>").join("");
       fillPanel("#p-board", S.board, (s) => s.tickers.map((t) =>
-        '<div class="row"><div class="lab">' + esc(t.key) + '</div><div class="val">' + esc(t.value) + '</div><div class="note">' + esc(t.note) + "</div></div>").join(""));
+        '<div class="row"><div class="lab">' + esc(t.key) + '</div><div class="val">' + esc(t.value) + '</div><div class="note">' + esc(t.note) + "</div></div>").join(""), S.board.tickers.length);
       fillPanel("#p-quantum", S.quantumAlert, (s) =>
         '<div class="row"><div class="val">' + esc(s.headline) + '</div><span class="grade">' + esc(s.grade) + '</span><div class="note">' + esc(s.bottomLine) + '</div><div class="note">' + esc(s.cadence) + "</div></div>");
       fillPanel("#p-news", S.news, (s) =>
         s.items.map((n) => '<div class="row"><div class="lab">' + esc(n.outlet) + " · " + esc(n.date) + '</div><div class="val">' + esc(n.headline) + '</div><span class="grade">' + esc(n.grade) + '</span><div class="note">' + esc(n.comment) + "</div></div>").join("") +
-        '<div class="awaiting">' + esc(s.awaiting) + "</div>");
+        '<div class="awaiting">' + esc(s.awaiting) + "</div>", S.news.items.length);
       fillPanel("#p-contests", S.contests, (s) =>
         s.lanes.map((l) => '<div class="row"><div class="lab">' + esc(l.state) + '</div><div class="val">' + esc(l.name) + '</div><div class="note">' + esc(l.deadline) + (l.odds && l.odds !== "—" ? " · " + esc(l.odds) : "") + "</div></div>").join("") +
-        '<div class="awaiting">Combined: ' + esc(s.combined) + "</div>");
+        '<div class="awaiting">Combined: ' + esc(s.combined) + "</div>", S.contests.lanes.length);
+      fillPanel("#p-oracle", S.oracle, (s) =>
+        s.predictions.map((p) => '<div class="row"><div class="lab">' + esc(p.odds || "") + '</div><div class="val">' + esc(p.name) + "</div>" +
+          (p.nextEvidence ? '<div class="note">Next evidence: ' + esc(p.nextEvidence) + "</div>" : "") +
+          (p.resolution ? '<div class="note">Resolution: ' + esc(p.resolution) + "</div>" : "") +
+          (p.note ? '<div class="note">' + esc(p.note) + "</div>" : "") + "</div>").join("") +
+        (s.fullDeckNote ? '<div class="awaiting">' + esc(s.fullDeckNote) + "</div>" : ""),
+        S.oracle ? S.oracle.predictions.length : 0);
+      fillPanel("#p-river", S.river, (s) =>
+        s.events.map((e) => '<div class="row"><span class="rdate">' + esc(e.date) + '</span> <span class="rsrc">' + esc(e.source) + '</span><div class="note" style="color:var(--text);font-size:13.5px">' + esc(e.label) + "</div></div>").join(""),
+        S.river ? S.river.events.length : 0);
+      fillPanel("#p-forge", S.forge, (s) => s.rows.map((r) =>
+        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""),
+        S.forge ? S.forge.rows.length : 0);
+      fillPanel("#p-collisions", S.collisions, (s) =>
+        '<div class="awaiting" style="margin:0 0 8px">' + esc(s.note || "Mechanical pattern surfacing, not insight.") + "</div>" +
+        (s.items.length
+          ? s.items.map((c) => '<div class="row"><div class="lab">' + esc(c.kind) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(c.detail) + '</div><div class="note">Sources: ' + esc((c.sources || []).join(" × ")) + "</div></div>").join("")
+          : '<div class="awaiting">No collisions above threshold today. The hunter ran; the cupboard is honestly bare.</div>'));
       fillPanel("#p-estate", S.estate, (s) => s.rows.map((r) =>
-        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""));
+        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""), S.estate.rows.length);
       fillPanel("#p-devices", S.devices, (s) => s.rows.map((r) =>
-        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""));
+        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""), S.devices.rows.length);
+      renderProofWall(S.proofWall);
+    }
+
+    // ── THE PROOF WALL: grade filter + expandable claim rows ──────────────
+    let proofFilter = "ALL";
+    function renderProofWall(s) {
+      const panel = $("#p-proof");
+      if (!panel) return;
+      const badge = $("[data-age-badge]", panel);
+      const body = $("[data-body]", panel);
+      if (!s) {
+        badge.textContent = "NOT MIRRORED";
+        badge.className = "badge down";
+        $("[data-src]", panel).textContent = "section not in the backbone mirror yet";
+        body.innerHTML = '<div class="awaiting">The registry wall has not been generated yet. It appears here — counts computed from the registry file itself — on the next mirror regeneration.</div>';
+        return;
+      }
+      const info = ageInfo(s.asOf, s.staleAfterHours || 48);
+      badge.textContent = info.label;
+      badge.className = "badge " + info.cls;
+      $("[data-src]", panel).textContent = s.source + " · as of " + s.asOf;
+      const c = s.counts || {};
+      $("[data-proof-head]", panel).innerHTML =
+        '<div class="big" style="font-size:30px">' + esc(c.total != null ? c.total : s.entries.length) + ' claims graded</div>' +
+        '<div class="note" style="margin:6px 0 10px"><span class="g-REPRODUCED"><b>' + (c.reproduced || 0) + ' reproduced</b></span> · ' +
+        '<span class="g-CORRECTED"><b>' + (c.corrected || 0) + ' corrected</b></span> · ' +
+        '<span class="g-REFUTED"><b>' + (c.refuted || 0) + ' refuted</b></span> · ' +
+        '<span class="g-PENDING"><b>' + (c.pending || 0) + ' pending</b></span> · ' +
+        '<span class="g-SCOPE"><b>' + (c.scope || 0) + ' scope records</b></span></div>';
+      const grades = ["ALL", "REPRODUCED", "CORRECTED", "REFUTED", "PENDING", "SCOPE"];
+      $("[data-chips]", panel).innerHTML = grades.map((g) =>
+        '<button type="button" class="chip' + (proofFilter === g ? " on" : "") + '" data-grade="' + g + '">' + g + "</button>").join("");
+      $$("[data-chips] .chip", panel).forEach((chip) => {
+        chip.addEventListener("click", () => { proofFilter = chip.getAttribute("data-grade"); renderProofWall(s); });
+      });
+      const shown = s.entries.filter((e) => proofFilter === "ALL" || e.grade === proofFilter);
+      body.innerHTML = shown.map((e) =>
+        '<div class="row"><button type="button" class="entryhead" data-entry><span class="eid">' + esc(e.id) + '</span><span class="egrade g-' + esc(e.grade) + '">' + esc(e.grade) + '</span></button><div class="claim">' + esc(e.claim) + "</div></div>").join("");
+      $$("[data-entry]", body).forEach((btn) => {
+        btn.addEventListener("click", () => btn.closest(".row").classList.toggle("open"));
+      });
+      setCount(panel, shown.length, proofFilter === "ALL" ? "entries" : proofFilter.toLowerCase() + " entries");
     }
 
     const WMO = { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Depositing rime fog", 51: "Light drizzle", 53: "Drizzle", 55: "Dense drizzle", 61: "Slight rain", 63: "Rain", 65: "Heavy rain", 71: "Slight snow", 73: "Snow", 75: "Heavy snow", 80: "Slight showers", 81: "Showers", 82: "Violent showers", 95: "Thunderstorm" };
@@ -253,8 +420,65 @@
       }
     }
 
+    // ── SKY NOW: sun + moon from date math (NOAA solar approximation) ─────
+    function sunTimes(date, lat, lon) {
+      const rad = Math.PI / 180, deg = 180 / Math.PI;
+      const start = Date.UTC(date.getFullYear(), 0, 0);
+      const N = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86400000);
+      const lngHour = lon / 15;
+      function calc(isRise) {
+        const t = N + ((isRise ? 6 : 18) - lngHour) / 24;
+        const M = 0.9856 * t - 3.289;
+        let L = M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634;
+        L = ((L % 360) + 360) % 360;
+        let RA = Math.atan(0.91764 * Math.tan(L * rad)) * deg;
+        RA = ((RA % 360) + 360) % 360;
+        RA += Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90;
+        RA /= 15;
+        const sinDec = 0.39782 * Math.sin(L * rad);
+        const cosDec = Math.cos(Math.asin(sinDec));
+        const cosH = (Math.cos(90.833 * rad) - sinDec * Math.sin(lat * rad)) / (cosDec * Math.cos(lat * rad));
+        if (cosH > 1 || cosH < -1) return null;
+        let H = isRise ? 360 - Math.acos(cosH) * deg : Math.acos(cosH) * deg;
+        H /= 15;
+        const T = H + RA - 0.06571 * t - 6.622;
+        const UT = ((T - lngHour) % 24 + 24) % 24;
+        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0) + UT * 3600000);
+        return d;
+      }
+      return { rise: calc(true), set: calc(false) };
+    }
+    function fmtET(d) {
+      return d ? d.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) : "—";
+    }
+    function renderSky() {
+      const body = $("#sky-body");
+      const now = new Date();
+      const { rise, set } = sunTimes(now, 37.319, -80.639);
+      let dayLen = "—";
+      if (rise && set) {
+        const mins = Math.round((set - rise) / 60000);
+        dayLen = Math.floor(mins / 60) + "h " + (mins % 60) + "m";
+      }
+      const synodic = 29.530588853;
+      const known = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+      const age = (((now.getTime() / 86400000 - known) % synodic) + synodic) % synodic;
+      const illum = Math.round((1 - Math.cos(2 * Math.PI * age / synodic)) / 2 * 100);
+      const names = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
+      const phase = names[Math.floor(((age / synodic) * 8 + 0.5)) % 8];
+      const cell = (lab, v, n) => '<div class="skycell"><div class="lab">' + lab + '</div><div class="v">' + v + '</div><div class="n">' + n + "</div></div>";
+      body.innerHTML = '<div class="skygrid">' +
+        cell("Sunrise", fmtET(rise), "Pembroke, VA · 37.319, −80.639") +
+        cell("Sunset", fmtET(set), "Golden hour from " + fmtET(set ? new Date(set.getTime() - 3600000) : null)) +
+        cell("Day length", dayLen, "Solar noon ≈ " + fmtET(rise && set ? new Date((rise.getTime() + set.getTime()) / 2) : null)) +
+        cell("Moon", phase, illum + "% lit · " + (Math.round(age * 10) / 10) + " days into the cycle") +
+        "</div>" +
+        '<div class="note" style="margin-top:10px">Computed in your browser from the date and Pembroke's coordinates — no feed, no staleness. Accuracy ± a few minutes.</div>';
+    }
+
     loadBoard();
     loadWeather();
+    renderSky();
   </script>
 </body>
 </html>

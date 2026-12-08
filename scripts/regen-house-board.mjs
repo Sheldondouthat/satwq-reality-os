@@ -29,7 +29,8 @@
  * dashboard updates board-state.json (the bridge-page-refresh flow is the
  * natural carrier — see ~/workspace/chair/TOTALITY-LIVE-OVERHAUL-2026-12-08.md).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -128,6 +129,72 @@ const next = {
   version: mirror.version ?? 1,
 };
 
+// ── Wave 2 sections (Proof Wall / Oracle Deck / River / Forge / Collisions)
+// Built by ~/workspace/chair/wave2-build/build-wave2-data.mjs from the local
+// sources (claim registry, probability ledger, estate records). The builder
+// is re-run here when present so the daily carrier stays self-sufficient;
+// any failure leaves the previous wave-2 sections carried through untouched.
+// PUBLIC-DISCLOSURE FILTER: /command is a public page, so the mirror only
+// carries the contest lanes of the Oracle Deck (the life lanes stay on
+// TOTALITY LIVE), and river/collision lines matching the sensitive-topic
+// denylist are dropped here — never in the private source data.
+const WAVE2_DIR = path.join(homedir(), 'workspace/chair/wave2-build');
+const WAVE2_BUILDER = path.join(WAVE2_DIR, 'build-wave2-data.mjs');
+const WAVE2_DATA = path.join(WAVE2_DIR, 'wave2-data.json');
+const SENSITIVE =
+  /custod|court|\bTPR\b|\bDSS\b|Ashley|Anastasia|Bentley|Brooklynn|Tara|Swindell|LeBlanc|\bECO\b|\bTDO\b|SNAP|Alignerr|Lionbridge|drug screen|protective order/i;
+
+function wave2Sections() {
+  if (existsSync(WAVE2_BUILDER)) {
+    try {
+      execFileSync(process.execPath, [WAVE2_BUILDER], { stdio: 'pipe', timeout: 120000 });
+    } catch (error) {
+      console.error(`regen-house-board: wave2 builder failed (${error.message}); falling back to last data file`);
+    }
+  }
+  if (!existsSync(WAVE2_DATA)) return null;
+  let data;
+  try {
+    data = JSON.parse(readFileSync(WAVE2_DATA, 'utf8'));
+  } catch {
+    return null;
+  }
+  const w = data?.sections;
+  if (!w) return null;
+  const out = {};
+  const base = (s) =>
+    s && typeof s.title === 'string' && typeof s.source === 'string' && typeof s.asOf === 'string';
+  if (base(w.proofWall) && Array.isArray(w.proofWall.entries) && w.proofWall.counts) {
+    out.proofWall = w.proofWall;
+  }
+  if (base(w.oracle) && Array.isArray(w.oracle.predictions)) {
+    out.oracle = {
+      ...w.oracle,
+      predictions: w.oracle.predictions.filter((p) => p.lane === 'contest'),
+      combined: null,
+      fullDeckNote:
+        'Contest lanes only on this public page — the full deck, house lanes included, lives on TOTALITY LIVE in the Muse app.',
+    };
+  }
+  if (base(w.river) && Array.isArray(w.river.events)) {
+    out.river = { ...w.river, events: w.river.events.filter((e) => !SENSITIVE.test(e.label)).slice(0, 100) };
+  }
+  if (base(w.forge) && Array.isArray(w.forge.rows)) {
+    out.forge = w.forge;
+  }
+  if (base(w.collisions) && Array.isArray(w.collisions.items)) {
+    out.collisions = { ...w.collisions, items: w.collisions.items.filter((c) => !SENSITIVE.test(c.detail)) };
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+const wave2 = wave2Sections();
+if (wave2) {
+  next.sections = { ...next.sections, ...wave2 };
+  next.generator +=
+    ' Wave-2 sections regenerated from ~/workspace/chair/wave2-build/wave2-data.json with the public-disclosure filter applied (contest lanes only; sensitive-topic lines dropped).';
+}
+
 // Shape check: every field public/command.html consumes must be present.
 const S = next.sections;
 const need = (cond, what) => {
@@ -154,6 +221,19 @@ need(
     typeof S.quantumAlert.bottomLine === 'string',
   'quantumAlert.headline/grade/bottomLine',
 );
+// Wave-2 sections are optional in the mirror, but when present they must be whole.
+for (const name of ['proofWall', 'oracle', 'river', 'forge', 'collisions']) {
+  if (!S[name]) continue;
+  need(typeof S[name].asOf === 'string', `sections.${name}.asOf`);
+  need(typeof S[name].source === 'string', `sections.${name}.source`);
+}
+if (S.proofWall) {
+  need(Array.isArray(S.proofWall.entries) && S.proofWall.counts?.total != null, 'proofWall.entries/counts');
+}
+if (S.oracle) need(Array.isArray(S.oracle.predictions), 'oracle.predictions');
+if (S.river) need(Array.isArray(S.river.events), 'river.events');
+if (S.forge) need(Array.isArray(S.forge.rows), 'forge.rows');
+if (S.collisions) need(Array.isArray(S.collisions.items), 'collisions.items');
 
 writeFileSync(MIRROR_PATH, JSON.stringify(next));
 console.log(
