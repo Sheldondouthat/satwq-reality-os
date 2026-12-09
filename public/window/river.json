@@ -2,16 +2,16 @@
   "format": "gev-window-frame/1",
   "room": "river",
   "frame_file": "river.png",
-  "data_ts": "2026-12-09T16:30:00.000Z",
-  "data_epoch": 1796833800,
-  "data_ts_label": "16:30 UTC \u00b7 DEC 09, 2026",
-  "rendered_ts": "2026-12-09T17:32:30.000Z",
-  "rendered_epoch": 1796837550,
-  "age_at_render_seconds": 3750,
+  "data_ts": "2026-12-09T17:30:00.000Z",
+  "data_epoch": 1796837400,
+  "data_ts_label": "17:30 UTC \u00b7 DEC 09, 2026",
+  "rendered_ts": "2026-12-09T17:47:29.000Z",
+  "rendered_epoch": 1796838449,
+  "age_at_render_seconds": 1049,
   "max_age_seconds": 3600,
   "freshness": {
-    "verdict": "STALE",
-    "basis": "the record's own verdict: stale (its gauge leg crossed its max-age before this frame was rendered)"
+    "verdict": "CURRENT",
+    "basis": "record fresh at render: stale flag false and age inside the gauge leg's 3600 s max-age"
   },
   "renderer_epoch": "2026-11-15",
   "min_channel_format": 1,
@@ -23,10 +23,10 @@
   },
   "values": {
     "condition": "NORMAL",
-    "stage_ft": 5.41,
-    "discharge_cfs": 8870,
+    "stage_ft": 5.36,
+    "discharge_cfs": 8660,
     "trend_direction": "FALLING",
-    "trend_delta_ft": -0.08,
+    "trend_delta_ft": -0.12,
     "trend_over_hours": 3,
     "caution_ft": 13,
     "flood_stage_ft": 15
