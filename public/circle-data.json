@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T11:16:09.889Z",
-  "date_et": "2026-12-09",
+  "generated_at": "2026-12-10T11:16:18.111Z",
+  "date_et": "2026-12-10",
   "config": {
     "version": "1.0.0",
     "changelog": [
@@ -252,64 +252,64 @@
   },
   "weather": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:35.733Z",
+    "fetched_at": "2026-12-10T11:16:33.511Z",
     "source": "National Weather Service (api.weather.gov)",
     "place": "Pembroke, VA 24136",
     "periods": [
       {
         "name": "Today",
-        "temperature": 52,
+        "temperature": 51,
         "unit": "F",
-        "wind": "1 mph",
-        "short": "Mostly Cloudy",
-        "detailed": "Mostly cloudy, with a high near 52. South wind around 1 mph."
+        "wind": "0 to 3 mph",
+        "short": "Mostly Sunny",
+        "detailed": "Mostly sunny, with a high near 51. West wind 0 to 3 mph."
       },
       {
         "name": "Tonight",
-        "temperature": 38,
-        "unit": "F",
-        "wind": "1 mph",
-        "short": "Chance Light Rain",
-        "detailed": "A chance of rain between 7pm and 3am, then patchy fog. Cloudy, with a low around 38. South wind around 1 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible."
-      },
-      {
-        "name": "Thursday",
-        "temperature": 50,
-        "unit": "F",
-        "wind": "1 to 5 mph",
-        "short": "Patchy Fog then Mostly Sunny",
-        "detailed": "Patchy fog before 7am. Mostly sunny, with a high near 50. Southwest wind 1 to 5 mph. New rainfall amounts less than a tenth of an inch possible."
-      },
-      {
-        "name": "Thursday Night",
         "temperature": 33,
         "unit": "F",
-        "wind": "3 to 14 mph",
-        "short": "Chance Rain Showers then Chance Rain And Snow Showers",
-        "detailed": "A chance of rain showers between 7pm and 1am, then a chance of rain and snow showers. Mostly cloudy, with a low around 33. West wind 3 to 14 mph, with gusts as high as 23 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
+        "wind": "3 to 10 mph",
+        "short": "Partly Cloudy then Slight Chance Rain And Snow Showers",
+        "detailed": "A slight chance of rain showers between 3am and 4am, then a slight chance of rain and snow showers. Partly cloudy, with a low around 33. West wind 3 to 10 mph, with gusts as high as 21 mph. Chance of precipitation is 20%."
       },
       {
         "name": "Friday",
-        "temperature": 38,
+        "temperature": 41,
         "unit": "F",
-        "wind": "14 to 17 mph",
-        "short": "Chance Snow Showers",
-        "detailed": "A chance of snow showers before 11am, then a chance of rain and snow showers between 11am and 1pm. Mostly cloudy, with a high near 38. Northwest wind 14 to 17 mph, with gusts as high as 29 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
+        "wind": "12 to 18 mph",
+        "short": "Slight Chance Snow Showers then Partly Sunny",
+        "detailed": "A slight chance of snow showers before 7am, then a slight chance of rain and snow showers between 7am and noon. Partly sunny, with a high near 41. Northwest wind 12 to 18 mph, with gusts as high as 32 mph. Chance of precipitation is 20%."
       },
       {
         "name": "Friday Night",
         "temperature": 24,
         "unit": "F",
-        "wind": "2 to 14 mph",
+        "wind": "1 to 12 mph",
+        "short": "Mostly Clear",
+        "detailed": "Mostly clear, with a low around 24. Northwest wind 1 to 12 mph, with gusts as high as 23 mph."
+      },
+      {
+        "name": "Saturday",
+        "temperature": 52,
+        "unit": "F",
+        "wind": "2 mph",
+        "short": "Sunny",
+        "detailed": "Sunny, with a high near 52. South wind around 2 mph."
+      },
+      {
+        "name": "Saturday Night",
+        "temperature": 32,
+        "unit": "F",
+        "wind": "2 mph",
         "short": "Partly Cloudy",
-        "detailed": "Partly cloudy, with a low around 24."
+        "detailed": "Partly cloudy, with a low around 32."
       }
     ],
     "alerts": []
   },
   "local_news": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:43.601Z",
+    "fetched_at": "2026-12-10T11:16:41.310Z",
     "source": "Local news RSS (WVVA / WDBJ7 / Roanoke Times / Virginia Mercury)",
     "outlets": [
       {
@@ -327,24 +327,24 @@
         "ok": true,
         "items": [
           {
-            "title": "What the weather forecast looks like for this week's state championship football",
-            "link": "https://roanoke.com/sports/high-school/football/article_e6aee786-c5d0-440a-a554-4f1bf0f0ed25.html",
-            "date": "Wed, 09 Dec 2026 06:15:00 -0500"
+            "title": "After latest Fleming-PH barnburner, Jack Esworthy says coaching is 'still really fun'",
+            "link": "https://roanoke.com/sports/high-school/basketball/boys/article_30f82454-0d14-42c1-812c-15b9924550a5.html",
+            "date": "Thu, 10 Dec 2026 06:15:00 -0500"
           },
           {
-            "title": "These are the former Timesland football players competing in bowl games and playoffs",
-            "link": "https://roanoke.com/sports/high-school/football/article_ac46c658-6686-4567-b13e-31f1b896ae2e.html",
-            "date": "Wed, 09 Dec 2026 05:45:00 -0500"
+            "title": "Community continues tradition of assuring local children have a Merry Christmas",
+            "link": "https://roanoke.com/news/local/article_460c8de1-6b19-479d-b559-08cb8a119d75.html",
+            "date": "Thu, 10 Dec 2026 06:00:00 -0500"
           },
           {
-            "title": "Roanoke closer to making changes to 2024 zoning reform",
-            "link": "https://roanoke.com/news/local/government-politics/article_ea4d4cf3-510e-40bf-b1eb-aff4b179dce3.html",
-            "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+            "title": "Army maintaining focus on Navy before turning attention to Virginia Tech and Military Bowl",
+            "link": "https://roanoke.com/sports/college/football/virginia-tech-hokies/article_84ee7e17-ddbd-4437-ab33-0488ce284672.html",
+            "date": "Thu, 10 Dec 2026 05:47:00 -0500"
           },
           {
-            "title": "Kids and Money: A word of thanks",
-            "link": "https://roanoke.com/article_982fe70c-2dc0-5481-9100-e312b4b2924d.html",
-            "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+            "title": "High school football state championship picks. Vote for all 3 area games",
+            "link": "https://roanoke.com/sports/high-school/football/article_bd7f3201-7f62-4e88-98ce-fd7eaae96e24.html",
+            "date": "Thu, 10 Dec 2026 05:45:00 -0500"
           }
         ]
       },
@@ -353,24 +353,24 @@
         "ok": true,
         "items": [
           {
-            "title": "Three Richmond health clinics close amid funding shortfalls",
-            "link": "https://virginiamercury.com/2026/12/09/three-richmond-health-clinics-close-amid-funding-shortfalls/",
-            "date": "Wed, 09 Dec 2026 10:27:38 +0000"
+            "title": "Virginia opens screening for marijuana business licenses as small operators warn of tight timeline",
+            "link": "https://virginiamercury.com/2026/12/10/virginia-opens-screening-for-marijuana-business-licenses-as-small-operators-renew-warnings-of-tight-timeline/",
+            "date": "Thu, 10 Dec 2026 10:28:48 +0000"
           },
           {
-            "title": "Spanberger taps Amanda Baxter to lead Virginia transportation agency",
-            "link": "https://virginiamercury.com/2026/12/09/spanberger-taps-amanda-baxter-to-lead-virginia-transportation-agency/",
-            "date": "Wed, 09 Dec 2026 10:25:36 +0000"
+            "title": "Spanberger boosts legislative proposal to alleviate Virginians’ medical debt",
+            "link": "https://virginiamercury.com/2026/12/10/spanberger-boosts-legislative-proposal-to-alleviate-virginians-medical-debt/",
+            "date": "Thu, 10 Dec 2026 10:27:21 +0000"
           },
           {
-            "title": "Richmond’s clean energy efforts have improved, national scorecard finds, but room for growth remains",
-            "link": "https://virginiamercury.com/2026/12/09/richmonds-clean-energy-efforts-have-improved-national-scorecard-finds-but-room-for-growth-remains/",
-            "date": "Wed, 09 Dec 2026 10:25:29 +0000"
+            "title": "Virginia transportation board shifts $443.8 million annually from construction to road maintenance",
+            "link": "https://virginiamercury.com/2026/12/10/virginia-transportation-board-shifts-443-8-million-annually-from-construction-to-road-maintenance/",
+            "date": "Thu, 10 Dec 2026 10:26:38 +0000"
           },
           {
-            "title": "Virginia ends concealed-carry agreements with 14 states and more state headlines",
-            "link": "https://virginiamercury.com/2026/12/09/virginia-ends-concealed-carry-agreements-with-14-states-and-more-state-headlines/",
-            "date": "Wed, 09 Dec 2026 10:05:10 +0000"
+            "title": "Norfolk has second highest phone theft rates in Virginia and more headlines",
+            "link": "https://virginiamercury.com/2026/12/10/norfolk-has-second-highest-phone-theft-rates-in-virginia-and-more-headlines/",
+            "date": "Thu, 10 Dec 2026 10:05:22 +0000"
           }
         ]
       }
@@ -378,45 +378,45 @@
   },
   "world_news": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:37.481Z",
+    "fetched_at": "2026-12-10T11:16:36.294Z",
     "source": "NPR News RSS",
     "outlet": "NPR News",
     "items": [
       {
-        "title": "Are you shopping for ACA health insurance? Tell us about your experience",
-        "link": "https://www.npr.org/2026/12/09/g-s1-157512/aca-health-insurance-callout-27",
-        "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+        "title": "This California city already had a soda tax. Voters just agreed to double it",
+        "link": "https://www.npr.org/2026/12/10/nx-s1-6049119/this-california-city-already-had-a-soda-tax-voters-just-agreed-to-double-it",
+        "date": "Thu, 10 Dec 2026 05:00:00 -0500"
       },
       {
-        "title": "As prices for new drugs soar, patients face tough choices",
-        "link": "https://www.npr.org/2026/12/09/nx-s1-6068292/high-drug-prices",
-        "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+        "title": "Morning news brief",
+        "link": "https://www.npr.org/2026/12/10/nx-s1-6064818/morning-news-brief",
+        "date": "Thu, 10 Dec 2026 04:47:41 -0500"
       },
       {
-        "title": "'We are outside of society,' says deportee as U.S. Supreme Court weighs Trump policy",
-        "link": "https://www.npr.org/2026/12/09/nx-s1-6053937/supreme-court-third-country-deportation",
-        "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+        "title": "What to know about Israel's new government",
+        "link": "https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government",
+        "date": "Thu, 10 Dec 2026 04:44:44 -0500"
       },
       {
-        "title": "Thousands 'sleep out' in solidarity with homeless this year",
-        "link": "https://www.npr.org/2026/12/09/nx-s1-6049612/thousands-sleep-out-in-solidarity-with-homeless-this-year",
-        "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+        "title": "Napoleon's sword outlived his empire. Now it could fetch millions",
+        "link": "https://www.npr.org/2026/12/10/nx-s1-6071489/napoleon-sword-auction-paris",
+        "date": "Thu, 10 Dec 2026 02:13:14 -0500"
       },
       {
-        "title": "Syrians celebrate the anniversary of the fall of a dictator",
-        "link": "https://www.npr.org/2026/12/09/nx-s1-6069812/syria-revolution-war-anniversary",
-        "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+        "title": "House passes bill that would ban lawmakers from buying stocks",
+        "link": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
+        "date": "Wed, 09 Dec 2026 21:07:07 -0500"
       },
       {
-        "title": "Legal and media coalition urges courts for access to denaturalization records",
-        "link": "https://www.npr.org/2026/12/09/g-s1-158162/access-denaturalization-records-doj",
-        "date": "Wed, 09 Dec 2026 05:00:00 -0500"
+        "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+        "link": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
+        "date": "Wed, 09 Dec 2026 18:47:39 -0500"
       }
     ]
   },
   "traffic": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:17.929Z",
+    "fetched_at": "2026-12-10T11:16:26.139Z",
     "source": "Virginia 511 (VDOT)",
     "link": "https://511virginia.org",
     "note": "Live incident map for Giles County and the New River Valley. No keyless public incident feed is published, so this card links out instead of showing numbers we did not measure.",
@@ -424,104 +424,215 @@
   },
   "quakes": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:30.374Z",
+    "fetched_at": "2026-12-10T11:16:30.530Z",
     "source": "USGS Earthquake Hazards Program",
     "global": [
       {
-        "mag": 4.6,
-        "place": "154 km WSW of Tual, Indonesia",
-        "time": "2026-12-09T09:54:55.331Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh70",
-        "depth_km": 35,
-        "lon": 131.4254,
-        "lat": -6.0713
+        "mag": 4.9,
+        "place": "269 km ESE of Attu Station, Alaska",
+        "time": "2026-12-10T07:39:42.678Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhf7",
+        "depth_km": 10,
+        "lon": 176.5344,
+        "lat": 51.5729
+      },
+      {
+        "mag": 4.9,
+        "place": "227 km NW of Port-Olry, Vanuatu",
+        "time": "2026-12-10T05:09:48.093Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhet",
+        "depth_km": 10,
+        "lon": 165.3717,
+        "lat": -13.8232
       },
       {
         "mag": 5.1,
-        "place": "25 km SSW of Lae, Papua New Guinea",
-        "time": "2026-12-09T09:08:54.566Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh6v",
-        "depth_km": 24.326,
-        "lon": 146.9016,
-        "lat": -6.9292
-      },
-      {
-        "mag": 4.6,
-        "place": "42 km NNW of Güiria, Venezuela",
-        "time": "2026-12-09T04:04:00.801Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh5u",
-        "depth_km": 108.496,
-        "lon": -62.3746,
-        "lat": 10.954
-      },
-      {
-        "mag": 5.4,
-        "place": "270 km SE of Attu Station, Alaska",
-        "time": "2026-12-08T22:13:50.577Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2w",
-        "depth_km": 10,
-        "lon": 176.4545,
-        "lat": 51.4848
-      },
-      {
-        "mag": 4.7,
-        "place": "Carlsberg Ridge",
-        "time": "2026-12-08T20:51:16.124Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh2x",
-        "depth_km": 10,
-        "lon": 68.659,
-        "lat": -2.7085
-      },
-      {
-        "mag": 4.6,
-        "place": "82 km SE of Gorontalo, Indonesia",
-        "time": "2026-12-08T20:10:09.559Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh1e",
-        "depth_km": 159.498,
-        "lon": 123.6372,
-        "lat": 0.0628
+        "place": "121 km WNW of Hihifo, Tonga",
+        "time": "2026-12-10T02:07:37.210Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhe5",
+        "depth_km": 273.043,
+        "lon": -174.8281,
+        "lat": -15.4948
       },
       {
         "mag": 4.5,
-        "place": "148 km S of Severo-Kuril’sk, Russia",
-        "time": "2026-12-08T14:06:51.794Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugz7",
-        "depth_km": 51.084,
-        "lon": 155.95,
-        "lat": 49.342
+        "place": "12 km SE of Kíssamos, Greece",
+        "time": "2026-12-10T00:17:23.110Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdn",
+        "depth_km": 10,
+        "lon": 23.7425,
+        "lat": 35.4048
+      },
+      {
+        "mag": 5,
+        "place": "Kermadec Islands, New Zealand",
+        "time": "2026-12-09T23:45:49.493Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhdh",
+        "depth_km": 10,
+        "lon": -177.4924,
+        "lat": -30.1991
       },
       {
         "mag": 4.5,
-        "place": "11 km SW of Camargo, Bolivia",
-        "time": "2026-12-08T11:59:43.885Z",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugyx",
-        "depth_km": 325.13,
-        "lon": -65.2931,
-        "lat": -20.7143
+        "place": "60 km W of Pizarro, Colombia",
+        "time": "2026-12-09T22:28:35.760Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhd0",
+        "depth_km": 10,
+        "lon": -77.9126,
+        "lat": 4.995
+      },
+      {
+        "mag": 5.1,
+        "place": "30 km S of Kimbe, Papua New Guinea",
+        "time": "2026-12-09T21:41:44.919Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhct",
+        "depth_km": 99.076,
+        "lon": 150.0895,
+        "lat": -5.825
+      },
+      {
+        "mag": 4.6,
+        "place": "80 km SSW of Lakatoro, Vanuatu",
+        "time": "2026-12-09T20:21:12.165Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhc0",
+        "depth_km": 10,
+        "lon": 167.0577,
+        "lat": -16.7422
+      },
+      {
+        "mag": 5,
+        "place": "61 km SSW of Trenggalek, Indonesia",
+        "time": "2026-12-09T18:01:23.179Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhb3",
+        "depth_km": 64.449,
+        "lon": 111.4983,
+        "lat": -8.5909
+      },
+      {
+        "mag": 4.6,
+        "place": "Rat Islands, Aleutian Islands, Alaska",
+        "time": "2026-12-09T17:56:56.409Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhb2",
+        "depth_km": 16.998,
+        "lon": 177.0245,
+        "lat": 51.4695
+      },
+      {
+        "mag": 4.6,
+        "place": "79 km SE of Phek, India",
+        "time": "2026-12-09T17:32:00.651Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhau",
+        "depth_km": 106.585,
+        "lon": 95.0957,
+        "lat": 25.2015
+      },
+      {
+        "mag": 4.5,
+        "place": "southeast of the Loyalty Islands",
+        "time": "2026-12-09T16:47:26.248Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhaa",
+        "depth_km": 86.874,
+        "lon": 171.0758,
+        "lat": -22.3683
+      },
+      {
+        "mag": 4.5,
+        "place": "22 km ENE of Calingasta, Argentina",
+        "time": "2026-12-09T16:07:04.524Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh99",
+        "depth_km": 117.509,
+        "lon": -69.199,
+        "lat": -31.2547
+      },
+      {
+        "mag": 5.9,
+        "place": "western Indian-Antarctic Ridge",
+        "time": "2026-12-09T14:49:05.132Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7x",
+        "depth_km": 10,
+        "lon": 123.7123,
+        "lat": -48.8764
+      },
+      {
+        "mag": 4.5,
+        "place": "south of the Fiji Islands",
+        "time": "2026-12-09T14:26:08.713Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh9k",
+        "depth_km": 510.008,
+        "lon": 179.93,
+        "lat": -25.3327
+      },
+      {
+        "mag": 4.5,
+        "place": "133 km SW of Bandar Lampung, Indonesia",
+        "time": "2026-12-09T12:03:12.739Z",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh7f",
+        "depth_km": 38.138,
+        "lon": 104.5226,
+        "lat": -6.3793
       }
     ],
     "local": [],
     "localNote": "M1.0+ within 500 km of Pembroke, past 7 days",
-    "ring_of_fire_count": 6,
-    "deepest_km": 325.13,
+    "ring_of_fire_count": 12,
+    "deepest_km": 510.008,
     "swarm_flags": []
   },
   "schumann": {
-    "ok": false,
-    "fetched_at": "2026-12-09T11:16:19.935Z",
-    "error": "This operation was aborted"
+    "ok": true,
+    "fetched_at": "2026-12-10T11:16:27.058Z",
+    "source": "Tomsk State University — Space Observing System (sosrff.tsu.ru)",
+    "image": "https://sosrff.tsu.ru/new/shm.jpg",
+    "page": "http://sosrff.tsu.ru/?page_id=7",
+    "note": "Live Schumann resonance spectrogram from the Tomsk observatory. The chart updates at the source; the fundamental sits near 7.83 Hz."
   },
   "space_weather": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:35.734Z",
+    "fetched_at": "2026-12-10T11:16:35.449Z",
     "source": "NOAA Space Weather Prediction Center",
     "kp_latest": {
-      "t": "2026-12-09T06:00:00",
-      "kp": 1.33
+      "t": "2026-12-10T06:00:00",
+      "kp": 2
     },
-    "kp_max_today": 1.33,
+    "kp_max_today": 2.33,
     "solar_wind": null,
     "flares": [
+      {
+        "begin": "2026-12-10T09:37:00Z",
+        "max": "2026-12-10T09:42:00Z",
+        "cls": "C1.6",
+        "region": null
+      },
+      {
+        "begin": "2026-12-10T05:16:00Z",
+        "max": "2026-12-10T05:21:00Z",
+        "cls": "C1.4",
+        "region": null
+      },
+      {
+        "begin": "2026-12-10T01:42:00Z",
+        "max": "2026-12-10T01:48:00Z",
+        "cls": "B6.2",
+        "region": null
+      },
+      {
+        "begin": "2026-12-09T22:47:00Z",
+        "max": "2026-12-09T22:53:00Z",
+        "cls": "B6.7",
+        "region": null
+      },
+      {
+        "begin": "2026-12-09T16:12:00Z",
+        "max": "2026-12-09T16:16:00Z",
+        "cls": "B9.1",
+        "region": null
+      },
+      {
+        "begin": "2026-12-09T14:44:00Z",
+        "max": "2026-12-09T14:53:00Z",
+        "cls": "C1.0",
+        "region": null
+      },
       {
         "begin": "2026-12-09T05:14:00Z",
         "max": "2026-12-09T05:27:00Z",
@@ -533,77 +644,9 @@
         "max": "2026-12-09T02:00:00Z",
         "cls": "C1.2",
         "region": null
-      },
-      {
-        "begin": "2026-12-09T01:22:00Z",
-        "max": "2026-12-09T01:30:00Z",
-        "cls": "B7.0",
-        "region": null
-      },
-      {
-        "begin": "2026-12-08T14:52:00Z",
-        "max": "2026-12-08T15:05:00Z",
-        "cls": "C2.5",
-        "region": null
-      },
-      {
-        "begin": "2026-12-08T14:11:00Z",
-        "max": "2026-12-08T14:19:00Z",
-        "cls": "B8.0",
-        "region": null
-      },
-      {
-        "begin": "2026-12-08T09:06:00Z",
-        "max": "2026-12-08T09:15:00Z",
-        "cls": "B7.1",
-        "region": null
-      },
-      {
-        "begin": "2026-12-08T05:40:00Z",
-        "max": "2026-12-08T05:50:00Z",
-        "cls": "B8.0",
-        "region": null
-      },
-      {
-        "begin": "2026-12-08T03:01:00Z",
-        "max": "2026-12-08T03:10:00Z",
-        "cls": "C1.4",
-        "region": null
       }
     ],
     "kp_series": [
-      {
-        "t": "2026-12-06T09:00:00",
-        "kp": 0.67
-      },
-      {
-        "t": "2026-12-06T12:00:00",
-        "kp": 2
-      },
-      {
-        "t": "2026-12-06T15:00:00",
-        "kp": 1.67
-      },
-      {
-        "t": "2026-12-06T18:00:00",
-        "kp": 1.67
-      },
-      {
-        "t": "2026-12-06T21:00:00",
-        "kp": 1.33
-      },
-      {
-        "t": "2026-12-07T00:00:00",
-        "kp": 2.67
-      },
-      {
-        "t": "2026-12-07T03:00:00",
-        "kp": 3
-      },
-      {
-        "t": "2026-12-07T06:00:00",
-        "kp": 2.33
-      },
       {
         "t": "2026-12-07T09:00:00",
         "kp": 1.67
@@ -667,12 +710,44 @@
       {
         "t": "2026-12-09T06:00:00",
         "kp": 1.33
+      },
+      {
+        "t": "2026-12-09T09:00:00",
+        "kp": 1.67
+      },
+      {
+        "t": "2026-12-09T12:00:00",
+        "kp": 2
+      },
+      {
+        "t": "2026-12-09T15:00:00",
+        "kp": 2
+      },
+      {
+        "t": "2026-12-09T18:00:00",
+        "kp": 2.67
+      },
+      {
+        "t": "2026-12-09T21:00:00",
+        "kp": 2.33
+      },
+      {
+        "t": "2026-12-10T00:00:00",
+        "kp": 2
+      },
+      {
+        "t": "2026-12-10T03:00:00",
+        "kp": 2.33
+      },
+      {
+        "t": "2026-12-10T06:00:00",
+        "kp": 2
       }
     ]
   },
   "gw": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:23.042Z",
+    "fetched_at": "2026-12-10T11:16:27.260Z",
     "source": "LIGO/Virgo/KAGRA GraceDB — public alerts",
     "latest": null,
     "count_week": 0,
@@ -680,43 +755,43 @@
   },
   "space_news": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:35.652Z",
+    "fetched_at": "2026-12-10T11:16:40.140Z",
     "source": "Spaceflight News API + NASA APOD",
     "items": [
       {
-        "title": "ICEYE Moves Forward with Avio Takeover Bid, Submitting Key Regulatory Filing",
-        "url": "https://europeanspaceflight.com/iceye-moves-forward-with-avio-takeover-bid-submitting-key-regulatory-filing/",
+        "title": "ESA to Redesign Space Rider Recovery System Following Failed Drop Test",
+        "url": "https://europeanspaceflight.com/esa-to-redesign-space-rider-recovery-system-following-failed-drop-test/",
         "site": "European Spaceflight",
-        "published": "2026-12-09T07:16:54Z",
-        "summary": "Finnish satellite builder and operator ICEYE has officially submitted its €2.05 billion takeover offer for Italian rocket builder Avio to the country’s financial markets regulator. In a 7 December announcement, ICEYE con"
+        "published": "2026-12-10T06:00:28Z",
+        "summary": "The European Space Agency has identified shortcomings in the design of Space Rider’s recovery system as one of three factors likely to have contributed to a failed drop test. The test resulted in the loss of a full-scale"
       },
       {
-        "title": "APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
+        "title": "APOD: 2026 December 10 – Toward the Galactic Center Roman",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
         "site": "NASA",
-        "published": "2026-12-09T05:05:00Z",
-        "summary": "APOD Science APOD APOD: 2026 December 9 – Gaia… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or ph"
+        "published": "2026-12-10T05:05:00Z",
+        "summary": "APOD Science APOD APOD: 2026 December 10 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photog"
       },
       {
-        "title": "Hunting for Hidden Fires in the Amazon",
-        "url": "https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/",
+        "title": "A Wet Turnaround for the Four Corners",
+        "url": "https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/",
         "site": "NASA",
-        "published": "2026-12-09T05:01:00Z",
-        "summary": "NASA scientists are supplementing key fire-monitoring systems by digging deep into satellite data and finding fires that are smaller, cooler, and harder-to-spot."
+        "published": "2026-12-10T05:01:00Z",
+        "summary": "Satellite-based groundwater maps show how quickly fall rains reversed drought in much of the Southwest."
       },
       {
-        "title": "House and Senate Committees Release New NASA Authorization Bill",
-        "url": "https://spacepolicyonline.com/news/house-and-senate-committees-release-new-nasa-authorization-bill/",
-        "site": "SpacePolicyOnline.com",
-        "published": "2026-12-09T04:31:48Z",
-        "summary": "The House and Senate committees that oversee NASA released the final text of a new 2026 NASA authorization bill today. The bipartisan bill reaffirms support for the Artemis program to […]"
+        "title": "Live coverage: SpaceX to launch classified payload for the National Reconnaissance Office",
+        "url": "https://spaceflightnow.com/2026/12/10/live-coverage-spacex-to-launch-classified-payload-for-the-national-reconnaissance-office-2/",
+        "site": "Spaceflight Now",
+        "published": "2026-12-10T02:03:43Z",
+        "summary": "The NROL-53 mission will see a SpaceX Falcon 9 rocket launch the payload into a rarely used retrograde orbit. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled during a window that opens at 6 a.m. PST (9 a."
       },
       {
-        "title": "HASC Releases Final FY2027 NDAA",
-        "url": "https://spacepolicyonline.com/news/hasc-releases-final-fy2027-ndaa/",
-        "site": "SpacePolicyOnline.com",
-        "published": "2026-12-09T02:42:43Z",
-        "summary": "The House Armed Services Committee released the final version of the FY2027 National Defense Authorization Act (NDAA) today. The 4,110 page bill includes other legislation, but in terms of funding […]"
+        "title": "NASA Science Activation Program Supports Young Scientists from Kindergarten Through Life",
+        "url": "https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/",
+        "site": "NASA",
+        "published": "2026-12-09T23:16:19Z",
+        "summary": "In 2012, kindergartner Teslin Brannan, who grew up in a small rural community nestled against the boreal forest of interior Alaska, began her participation in a schoolwide 10-year environmental impact/water quality study"
       }
     ],
     "apod": {
@@ -726,7 +801,7 @@
   },
   "facebook": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:09.967Z",
+    "fetched_at": "2026-12-10T11:16:18.177Z",
     "source": "Facebook (link-out only — no scraping)",
     "linkOnly": true,
     "links": [
@@ -747,26 +822,26 @@
   },
   "moon_sky": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:24.934Z",
+    "fetched_at": "2026-12-10T11:16:44.690Z",
     "source": "Computed at build time (solar/lunar math + JPL approximate planetary elements); ISS via wheretheiss.at; showers & eclipses: IMO / NASA reference tables",
     "sunrise_et": "7:26 AM",
     "sunset_et": "5:06 PM",
     "moon": {
-      "phase_name": "New Moon",
-      "illum_pct": 0,
-      "cycle": 0.016,
-      "rise_et": "8:17 AM",
-      "set_et": "5:25 PM",
-      "sign": "Sagittarius"
+      "phase_name": "Waxing Crescent",
+      "illum_pct": 2,
+      "cycle": 0.045,
+      "rise_et": "9:05 AM",
+      "set_et": "6:21 PM",
+      "sign": "Capricorn"
     },
     "sky_chart": {
-      "start": "2026-12-09T22:00:00.000Z",
+      "start": "2026-12-10T22:00:00.000Z",
       "step_min": 30,
       "planets": {
         "Mercury": [
           -8,
-          -14,
-          -20,
+          -13,
+          -19,
           -25,
           -31,
           -37,
@@ -774,29 +849,29 @@
           -49,
           -55,
           -60,
-          -66,
+          -65,
           -70,
           -73,
-          -73,
+          -74,
           -72,
-          -68,
-          -63,
-          -58,
-          -52,
+          -69,
+          -64,
+          -59,
+          -53,
           -47,
           -41,
           -35,
           -29,
-          -23,
-          -17,
-          -11,
+          -24,
+          -18,
+          -12,
           -6,
-          0,
-          5
+          -1,
+          4
         ],
         "Venus": [
-          -26,
-          -32,
+          -27,
+          -33,
           -38,
           -44,
           -49,
@@ -811,7 +886,7 @@
           -50,
           -45,
           -39,
-          -34,
+          -33,
           -28,
           -22,
           -16,
@@ -827,104 +902,130 @@
         ],
         "Mars": [
           -40,
-          -40,
+          -41,
           -40,
           -39,
           -37,
           -34,
           -30,
           -26,
-          -22,
-          -17,
+          -21,
+          -16,
           -11,
-          -6,
+          -5,
           0,
           6,
           12,
-          17,
-          23,
-          29,
-          35,
-          41,
+          18,
+          24,
+          30,
+          36,
+          42,
           47,
           52,
           57,
           61,
-          63,
+          64,
           65,
           64,
           62,
-          59
+          58
         ],
         "Jupiter": [
           -39,
           -39,
           -38,
-          -36,
-          -33,
+          -35,
+          -32,
           -29,
-          -25,
+          -24,
           -20,
           -15,
-          -10,
-          -5,
-          1,
-          7,
-          13,
-          19,
-          25,
-          31,
+          -9,
+          -4,
+          2,
+          8,
+          14,
+          20,
+          26,
+          32,
           37,
-          42,
-          48,
-          53,
-          58,
-          62,
+          43,
+          49,
+          54,
+          59,
+          63,
           65,
           66,
           65,
           63,
           59,
-          55
+          54
         ],
         "Saturn": [
           38,
-          42,
+          43,
           47,
           50,
           52,
           53,
           53,
-          52,
+          51,
           49,
-          46,
+          45,
           41,
-          37,
+          36,
           31,
-          26,
-          20,
+          25,
+          19,
           14,
           8,
-          3,
-          -3,
-          -9,
-          -15,
-          -21,
+          2,
+          -4,
+          -10,
+          -16,
+          -22,
           -27,
-          -32,
-          -37,
+          -33,
+          -38,
           -42,
           -46,
           -49,
           -51
         ]
-      }
+      },
+      "iss_samples": [
+        {
+          "t": "2026-12-10T11:49:44.680Z",
+          "el": 16
+        },
+        {
+          "t": "2026-12-10T11:50:44.680Z",
+          "el": 24
+        },
+        {
+          "t": "2026-12-10T11:51:44.680Z",
+          "el": 28
+        },
+        {
+          "t": "2026-12-10T11:52:44.680Z",
+          "el": 24
+        },
+        {
+          "t": "2026-12-10T11:53:44.680Z",
+          "el": 16
+        },
+        {
+          "t": "2026-12-10T11:54:44.680Z",
+          "el": 10
+        }
+      ]
     },
     "visible_planets_tonight": [
       {
         "name": "Saturn",
         "alt_9pm_deg": 49,
-        "alt_dusk_deg": 47
+        "alt_dusk_deg": 48
       }
     ],
     "mercury_retrograde": false,
@@ -945,35 +1046,80 @@
       "kind": "Annular solar eclipse"
     },
     "iss": {
-      "error": "TLE fetch failed"
+      "now": {
+        "lat": -51.52,
+        "lon": 167.4,
+        "alt_km": 429,
+        "source": "TLE propagation (approximate)"
+      },
+      "tle": {
+        "name": "ISS (ZARYA)",
+        "line1": "1 25544U 98067A   26343.84114906  .00007229  00000+0  13536-3 0  9991",
+        "line2": "2 25544  51.6298 150.7633 0007239 112.8990 247.2764 15.49809537598981",
+        "fetched_at": "2026-12-10T11:16:29.679Z"
+      },
+      "next_visible_pass": {
+        "start": "2026-12-10T11:49:44.680Z",
+        "max_elev_deg": 28
+      },
+      "next_pass": {
+        "start": "2026-12-10T11:49:44.680Z",
+        "max_elev_deg": 28
+      },
+      "pass_samples": [
+        {
+          "t": "2026-12-10T11:49:44.680Z",
+          "el": 16
+        },
+        {
+          "t": "2026-12-10T11:50:44.680Z",
+          "el": 24
+        },
+        {
+          "t": "2026-12-10T11:51:44.680Z",
+          "el": 28
+        },
+        {
+          "t": "2026-12-10T11:52:44.680Z",
+          "el": 24
+        },
+        {
+          "t": "2026-12-10T11:53:44.680Z",
+          "el": 16
+        },
+        {
+          "t": "2026-12-10T11:54:44.680Z",
+          "el": 10
+        }
+      ]
     }
   },
   "cycles": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:09.967Z",
+    "fetched_at": "2026-12-10T11:16:18.177Z",
     "source": "Computed daily from the date and the moon’s position, by each system’s own rules",
     "zodiac_season": "Sagittarius",
-    "moon_sign": "Sagittarius",
-    "moon_phase_name": "New Moon",
-    "void_of_course": "Moon leaves Sagittarius and enters Capricorn at 10:16 PM ET. The void-of-course stretch is the window before that change (last-aspect timing varies by tradition; the sign change itself is computed).",
-    "universal_day": 4,
-    "tarot_card": "Queen of Wands"
+    "moon_sign": "Capricorn",
+    "moon_phase_name": "Waxing Crescent",
+    "void_of_course": "Moon leaves Capricorn and enters Aquarius at 11:16 AM ET. The void-of-course stretch is the window before that change (last-aspect timing varies by tradition; the sign change itself is computed).",
+    "universal_day": 5,
+    "tarot_card": "Seven of Swords"
   },
   "earth_extras": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:45.742Z",
+    "fetched_at": "2026-12-10T11:16:43.256Z",
     "source": "NOAA SWPC · Open-Meteo · NOAA Tides & Currents · NASA NEO · USGS",
     "aurora": {
-      "kp_forecast_max": 3.67,
+      "kp_forecast_max": 3.33,
       "image": "https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg",
       "note": "NOAA 3-day Kp outlook (max). Mid-latitude aurora generally needs Kp 5+; a horizon glow this far south usually takes Kp 7+. Oval map: NOAA OVATION model, northern hemisphere."
     },
     "air_quality": {
-      "aqi_now": 30,
-      "aqi_max_today": 36
+      "aqi_now": 21,
+      "aqi_max_today": 33
     },
     "uv": {
-      "uv_max_today": 2.05
+      "uv_max_today": 3
     },
     "pollen": {
       "ok": false,
@@ -983,35 +1129,35 @@
       "station": "Sewell’s Point, Norfolk VA (station 8638610) — nearest NOAA tide station; the New River itself has no tides",
       "events": [
         {
-          "time": "2026-12-09 02:41",
-          "height_ft": "-0.009",
+          "time": "2026-12-10 03:18",
+          "height_ft": "0.01",
           "type": "Low"
         },
         {
-          "time": "2026-12-09 09:07",
-          "height_ft": "2.624",
+          "time": "2026-12-10 09:43",
+          "height_ft": "2.577",
           "type": "High"
         },
         {
-          "time": "2026-12-09 15:35",
-          "height_ft": "0.043",
+          "time": "2026-12-10 16:10",
+          "height_ft": "0.055",
           "type": "Low"
         },
         {
-          "time": "2026-12-09 21:22",
-          "height_ft": "2.024",
+          "time": "2026-12-10 22:00",
+          "height_ft": "1.995",
           "type": "High"
         }
       ]
     },
     "neo": {
-      "count_today": 4,
+      "count_today": 6,
       "closest": {
-        "name": "494690 (2004 JQ1)",
-        "miss_km": 9040540,
-        "vel_kmh": 76555,
-        "size_m": 568,
-        "hazardous": true
+        "name": "871399 (2017 RD15)",
+        "miss_km": 21652180,
+        "vel_kmh": 32221,
+        "size_m": 711,
+        "hazardous": false
       }
     },
     "fireballs": {
@@ -1027,11 +1173,11 @@
   },
   "human_world": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:41.885Z",
+    "fetched_at": "2026-12-10T11:16:43.326Z",
     "source": "CoinGecko · Wikimedia · Virginia Lottery",
     "bitcoin": {
-      "price_usd": 48524,
-      "change_24h_pct": 1.55
+      "price_usd": 48199,
+      "change_24h_pct": -0.68
     },
     "lottery": {
       "linkOnly": true,
@@ -1041,44 +1187,49 @@
     "on_this_day": [
       {
         "year": 2021,
-        "text": "Fifty-five people are killed and more than 100 injured when a truck with 160 migrants from Central America overturned in Chiapas, Mexico."
+        "text": "A widespread, deadly, and violent tornado outbreak slams the Central, Midwestern, and Southern regions of the United States. Eighty-nine people are killed by the tornadoes, with most of the fatalities occurring in Kentucky, where a single tornado kills 57 people, and injures hundreds of others. Another tornado in Edwardsville, Illinois strikes an Amazon warehouse, killing six workers."
       },
       {
         "year": 2019,
-        "text": "A volcano on Whakaari / White Island, New Zealand, kills 22 people after it erupts."
+        "text": "The Ostrava hospital attack in the Czech Republic results in eight deaths, including the perpetrator."
       },
       {
         "year": 2017,
-        "text": "The Marriage Amendment Bill receives royal assent and comes into effect, making Australia the 26th country to legalize same-sex marriage."
+        "text": "ISIL is defeated in Iraq."
       },
       {
         "year": 2016,
-        "text": "President Park Geun-hye of South Korea is impeached by the country's National Assembly in response to a major political scandal."
+        "text": "Two explosions outside a football stadium in Istanbul, Turkey, kill 38 people and injure 166 others."
       },
       {
-        "year": 2016,
-        "text": "At least 57 people are killed and a further 177 injured when two schoolgirl suicide bombers attack a market area in Madagali, Adamawa, Nigeria in the Madagali suicide bombings."
+        "year": 2015,
+        "text": "Rojava conflict: The Syrian Democratic Council is established in Dêrik, forming the political wing of the Syrian Democratic Forces in northeast Syria."
       }
     ]
   },
   "findings": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:17:00.902Z",
+    "fetched_at": "2026-12-10T11:16:58.700Z",
     "source": "This page’s own measured record",
     "rule": "Outcomes and data only. Methods are never published here — that is the standing rule of this page.",
     "items": [
-      "River watch, New River at Glen Lyn (public USGS gauge data, fused into one verdict): condition NORMAL · stage 5.55 ft · flow 9470 ft³/s · trend falling · measured 2026-12-09T10:30:00.000Z.",
-      "Daily wire health at this build: 9 of 10 core feeds answered live; every failure is shown as UNAVAILABLE on the page rather than filled in.",
+      "River watch, New River at Glen Lyn (public USGS gauge data, fused into one verdict): condition NORMAL · stage 4.77 ft · flow 6330 ft³/s · trend falling · measured 2026-12-10T10:30:00.000Z.",
+      "Daily wire health at this build: 10 of 10 core feeds answered live; every failure is shown as UNAVAILABLE on the page rather than filled in.",
       "Anomaly archive: opened today, 2026-11-15. Quiet days are recorded as quiet — the log only claims what the feeds measured."
     ]
   },
   "earth2": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:59.259Z",
+    "fetched_at": "2026-12-10T11:16:57.365Z",
     "source": "USGS Water Services · NOAA Tsunami Program · US Drought Monitor · NOAA CPC · NOAA GML · NWS Storm Prediction Center · National Hurricane Center",
     "rivers": {
-      "ok": false,
-      "error": "This operation was aborted"
+      "lines": [
+        "LITTLE RIVER AT GRAYSONTOWN, VA — Streamflow, ft&#179;/s: 354 ft3/s (2026-12-10T05:30:00.000-05:00)",
+        "LITTLE RIVER AT GRAYSONTOWN, VA — Gage height, ft: 1.49 ft (2026-12-10T05:30:00.000-05:00)",
+        "NEW RIVER AT GLEN LYN, VA — Streamflow, ft&#179;/s: 6330 ft3/s (2026-12-10T05:30:00.000-05:00)",
+        "NEW RIVER AT GLEN LYN, VA — Gage height, ft: 4.77 ft (2026-12-10T05:30:00.000-05:00)"
+      ],
+      "note": "Giles County’s own New River gauge is Glen Lyn (03176500); Radford (03170000) is the next gauge downriver. No separate Pearisburg gauge exists in the USGS network."
     },
     "tsunami": {
       "entries": 1,
@@ -1101,7 +1252,7 @@
     },
     "co2": {
       "lines": [
-        "CO₂ at Mauna Loa: 429.39 ppm (daily mean, 2026-12-7)."
+        "CO₂ at Mauna Loa: 431.34 ppm (daily mean, 2026-12-8)."
       ]
     },
     "spc": {
@@ -1117,30 +1268,30 @@
   },
   "deep2": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:52.284Z",
+    "fetched_at": "2026-12-10T11:16:47.882Z",
     "source": "NOAA SWPC · NASA DONKI · NASA/JPL SSD (Sentry & CNEOS) · NASA DSN Now",
     "scales": {
       "lines": [
         "Today’s NOAA scales — geomagnetic G0 (none), radio blackout R0 (none), radiation S0 (none).",
-        "Dst index now: -3 nT (2026-12-09T10:00:00 UTC).",
+        "Dst index now: -6 nT (2026-12-10T10:00:00 UTC).",
         "IMF Bz: unavailable this build."
       ]
     },
     "sun": {
       "lines": [
-        "Solar flux F10.7: 120 sfu (latest report 2026-12-08T22:00:00).",
+        "Solar flux F10.7: 119 sfu (latest report 2026-12-09T22:00:00).",
         "Sunspot number (monthly observed, 2026-11): 67. Solar Cycle 25 began Dec 2019; at ~11 years long it is roughly 64% through its expected span (estimate from cycle length)."
       ]
     },
     "cme": {
       "lines": [
-        "Coronal mass ejections catalogued past 7 days (DONKI): 14.",
-        "Latest: 2026-12-06T18:38Z."
+        "Coronal mass ejections catalogued past 7 days (DONKI): 13.",
+        "Latest: 2026-12-09T01:48Z."
       ]
     },
     "sentry": {
       "lines": [
-        "Sentry risk list (JPL): 2265 objects with a computed future impact possibility, all at very low probability — the list existing is normal science, not an alarm."
+        "Sentry risk list (JPL): 2269 objects with a computed future impact possibility, all at very low probability — the list existing is normal science, not an alarm."
       ]
     },
     "fireball": {
@@ -1150,61 +1301,66 @@
     },
     "dsn": {
       "lines": [
-        "Deep Space Network right now: DSN via DSS14 · TESS via DSS26 · JNO via DSS25 · MRO via DSS24 · TGO via DSS23 · DSN via DSS55 · +9 more."
+        "Deep Space Network right now: DSN via DSS14 · MRO via DSS24 · TGO via DSS25 · CHDR via DSS26 · DSN via DSS55 · LUCY via DSS53 · +8 more."
       ]
     },
     "launches": {
-      "ok": false,
-      "error": "HTTP 429"
+      "lines": [
+        "Long March 4B | Yaogan 56-22 to 27 — 2026-12-09T23:27:00Z (China Aerospace Science and Technology Corporation)",
+        "Falcon 9 Block 5 | NROL-53 — 2026-12-10T14:00:00Z (SpaceX)",
+        "Long March 4B | Unknown Payload — 2026-12-11T03:10:00Z (China Aerospace Science and Technology Corporation)",
+        "Electron | BlackSky Gen-3 6 — 2026-12-11T13:15:00Z (Rocket Lab)",
+        "Falcon 9 Block 5 | USSF-321 — 2026-12-13T00:20:00Z (SpaceX)"
+      ]
     }
   },
   "sky_tonight": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:59.266Z",
+    "fetched_at": "2026-12-10T11:16:57.368Z",
     "source": "Computed at build time for 37.303° N, 80.602° W (solar/lunar math + JPL approximate planetary elements; Kp outlook by NOAA SWPC)",
     "lines": [
       "Twilight tonight: sunset 5:06 PM · civil dusk 5:35 PM · nautical dusk 6:07 PM · astronomical night from 6:39 PM to 5:53 AM · dawn 7:26 AM.",
       "Moonless dark-sky window tonight: about 11h 20m of astronomical night with the moon below the horizon (computed by sampling).",
-      "Aurora chance for Pembroke tonight: Kp outlook max 3.67: essentially nil — aurora at 37.3° N generally needs Kp 7+.",
+      "Aurora chance for Pembroke tonight: Kp outlook max 3.33: essentially nil — aurora at 37.3° N generally needs Kp 7+.",
       "Galactic core (Sagittarius A* direction): below the horizon tonight — core season has closed until spring.",
       "Meteor radiant tonight: Northern Taurids from Taurus · Geminids from Gemini.",
       "Pairings in tonight’s sky: no close planet–planet conjunctions or Moon pairings (by ecliptic longitude).",
-      "Planet rise/set (ET, computed): Mercury rises 6:32 AM · Venus rises 3:50 AM · Mars rises 11:01 PM · Jupiter rises 10:23 PM · Saturn rises 1:40 PM, sets 1:42 AM."
+      "Planet rise/set (ET, computed): Mercury rises 6:36 AM · Venus rises 3:49 AM · Mars rises 10:58 PM · Jupiter rises 10:19 PM · Saturn rises 1:36 PM, sets 1:38 AM."
     ]
   },
   "cycles_full": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:09.967Z",
+    "fetched_at": "2026-12-10T11:16:18.177Z",
     "source": "Computed exactly by each system’s own rules — ephemeris from JPL approximate elements, calendars from their standard arithmetic",
     "planets": [
       {
         "name": "Sun",
         "sign": "Sagittarius",
-        "degree": 16.9,
+        "degree": 17.9,
         "retro": false
       },
       {
         "name": "Moon",
-        "sign": "Sagittarius",
-        "degree": 22.5,
+        "sign": "Capricorn",
+        "degree": 4.3,
         "retro": false
       },
       {
         "name": "Mercury",
         "sign": "Sagittarius",
-        "degree": 4.4,
+        "degree": 5.9,
         "retro": false
       },
       {
         "name": "Venus",
         "sign": "Scorpio",
-        "degree": 3.1,
+        "degree": 3.9,
         "retro": false
       },
       {
         "name": "Mars",
         "sign": "Virgo",
-        "degree": 4.5,
+        "degree": 4.8,
         "retro": false
       },
       {
@@ -1239,62 +1395,62 @@
       }
     ],
     "aspects": [
-      "Mercury square Mars (orb 0.1°)",
-      "Venus square Pluto (orb 0.2°)",
-      "Mercury sextile Pluto (orb 1.0°)",
-      "Venus sextile Mars (orb 1.3°)",
-      "Sun square Uranus (orb 1.9°)",
-      "Mercury trine Saturn (orb 3.3°)",
-      "Moon square Uranus (orb 3.7°)",
-      "Saturn conjunction Neptune (orb 4.1°)"
+      "Moon sextile Venus (orb 0.4°)",
+      "Moon trine Mars (orb 0.5°)",
+      "Venus square Pluto (orb 0.5°)",
+      "Sun square Uranus (orb 0.8°)",
+      "Venus sextile Mars (orb 0.9°)",
+      "Mercury square Mars (orb 1.1°)",
+      "Mercury trine Saturn (orb 1.7°)",
+      "Mercury sextile Pluto (orb 2.5°)"
     ],
     "lines": [
       "Planetary positions (sign · degree · motion, computed from JPL approximate elements):",
-      "Sun: Sagittarius 16.9°",
-      "Moon: Sagittarius 22.5°",
-      "Mercury: Sagittarius 4.4°",
-      "Venus: Scorpio 3.1°",
-      "Mars: Virgo 4.5°",
+      "Sun: Sagittarius 17.9°",
+      "Moon: Capricorn 4.3°",
+      "Mercury: Sagittarius 5.9°",
+      "Venus: Scorpio 3.9°",
+      "Mars: Virgo 4.8°",
       "Jupiter: Leo 26.7°",
       "Saturn: Aries 7.6°",
       "Uranus: Pisces 18.8°",
       "Neptune: Aries 11.7° — retrograde",
       "Pluto: Aquarius 3.4°",
-      "Aspects in orb today: Mercury square Mars (orb 0.1°) · Venus square Pluto (orb 0.2°) · Mercury sextile Pluto (orb 1.0°) · Venus sextile Mars (orb 1.3°) · Sun square Uranus (orb 1.9°) · Mercury trine Saturn (orb 3.3°) · Moon square Uranus (orb 3.7°) · Saturn conjunction Neptune (orb 4.1°).",
-      "Void-of-course Moon: last exact major aspect was Moon–Uranus at 11:16 PM ET (30-minute scan); the window closes when the Moon enters Capricorn at 10:16 PM ET. Moon is in Sagittarius until then.",
+      "Aspects in orb today: Moon sextile Venus (orb 0.4°) · Moon trine Mars (orb 0.5°) · Venus square Pluto (orb 0.5°) · Sun square Uranus (orb 0.8°) · Venus sextile Mars (orb 0.9°) · Mercury square Mars (orb 1.1°) · Mercury trine Saturn (orb 1.7°) · Mercury sextile Pluto (orb 2.5°).",
+      "Void-of-course Moon: last exact major aspect was Moon–Venus at 5:46 AM ET (30-minute scan); the window closes when the Moon enters Aquarius at 11:16 AM ET. Moon is in Capricorn until then.",
       "Mercury: direct now · last station stations direct ~Nov 11 · next station stations retrograde ~Feb 7 (daily scan, ±1 day). Shadow periods run roughly two weeks either side of the stations.",
-      "Planetary hour now: Saturn (night hour -9 of 12; day ruler Mercury). Hours divide sunrise→sunset and sunset→sunrise into twelfths, sequenced by the Chaldean order.",
-      "Numerology: Universal Year 1 · Universal Month 4 · Universal Day 4 · master number present before reduction: 22.",
+      "Planetary hour now: Sun (night hour -9 of 12; day ruler Jupiter). Hours divide sunrise→sunset and sunset→sunrise into twelfths, sequenced by the Chaldean order.",
+      "Numerology: Universal Year 1 · Universal Month 4 · Universal Day 5 · master number present before reduction: 22.",
       "Next full moon: ~Dec 24 — the Cold Moon · distance ~364,221 km (±6 h scan).",
       "Next new moon: ~Jan 7 (±6 h scan).",
-      "Next solar station: December solstice in ~13 day(s).",
-      "Hebrew date: Wednesday, 29 Kislev 5787.",
-      "Islamic date: Wednesday, Jumada II 30, 1448 AH.",
-      "Chinese lunar date: Wednesday, Eleventh Month 1, 2026(bing-wu).",
+      "Next solar station: December solstice in ~12 day(s).",
+      "Hebrew date: Thursday, 30 Kislev 5787.",
+      "Islamic date: Thursday, Rajab 1, 1448 AH.",
+      "Chinese lunar date: Thursday, Eleventh Month 2, 2026(bing-wu).",
       "Chinese year pillar: Bing (Fire) Wu (Horse) (sexagenary cycle, year turns at Lunar New Year / Li Chun by school).",
-      "Chinese day pillar: Ding (Fire) Si (Snake) (continuous sexagenary count from the 1900-01-01 Jia-Xu anchor).",
-      "Mayan: Long Count 13.0.14.3.1 · Tzolkin 9 Imix · Haab 14 Keh (GMT correlation 584283).",
-      "I Ching hexagram of the day: Breakthrough (King Wen #43, drawn deterministically from the date).",
-      "Rune of the day: Jera (Elder Futhark, drawn deterministically from the date).",
+      "Chinese day pillar: Wu (Earth) Wu (Horse) (continuous sexagenary count from the 1900-01-01 Jia-Xu anchor).",
+      "Mayan: Long Count 13.0.14.3.2 · Tzolkin 10 Ik · Haab 15 Keh (GMT correlation 584283).",
+      "I Ching hexagram of the day: The Creative (King Wen #1, drawn deterministically from the date).",
+      "Rune of the day: Nauthiz (Elder Futhark, drawn deterministically from the date).",
       "Celtic tree calendar: Reed season (Graves’ tree calendar dates)."
     ]
   },
   "human2": {
     "ok": true,
-    "fetched_at": "2026-12-09T11:16:48.371Z",
+    "fetched_at": "2026-12-10T11:16:43.329Z",
     "source": "CoinGecko · data.ny.gov (NY Lottery results) · FEMA Open Data · openFDA",
     "eth": {
       "lines": [
-        "Ethereum: $1,446.52 (-0.71% / 24 h, CoinGecko)."
+        "Ethereum: $1,473.8 (+1.89% / 24 h, CoinGecko)."
       ]
     },
     "metals": {
       "ok": false,
-      "error": "This operation was aborted"
+      "error": "HTTP 404"
     },
     "powerball": {
       "lines": [
-        "Powerball latest draw (2026-12-07, via NY Lottery data): 03 06 19 60 69 19 · multiplier 3. Jackpot is not in the results feed — see the official site for the current figure."
+        "Powerball latest draw (2026-12-09, via NY Lottery data): 11 19 46 47 60 05 · multiplier 2. Jackpot is not in the results feed — see the official site for the current figure."
       ]
     },
     "fema": {
@@ -1361,7 +1517,7 @@
       "n": 9,
       "domain": "Earth Body",
       "name": "Schumann resonance (Tomsk)",
-      "status": "PENDING"
+      "status": "LIVE"
     },
     {
       "n": 10,
@@ -1403,7 +1559,7 @@
       "n": 16,
       "domain": "Earth Body",
       "name": "River gauges: New River Glen Lyn + Radford + temp",
-      "status": "PENDING"
+      "status": "LIVE"
     },
     {
       "n": 17,
@@ -2027,7 +2183,7 @@
       "n": 120,
       "domain": "Local Life",
       "name": "New River conditions: level, flow, temp",
-      "status": "PENDING"
+      "status": "LIVE"
     },
     {
       "n": 121,
@@ -2295,7 +2451,7 @@
       "n": 160,
       "domain": "Bane Dome & Local Anomalies",
       "name": "The New River — ancient, north-flowing, cuts the dome country",
-      "status": "PENDING",
+      "status": "LIVE",
       "desc": "One of the oldest rivers on Earth, flowing north through the dome country. Live gauges on the Earth card."
     },
     {
@@ -2454,21 +2610,21 @@
         "desc": "Ambient beats, fits the observatory",
         "url": "https://ice1.somafm.com/groovesalad-128-mp3",
         "ok": true,
-        "verified_at": "2026-12-09T11:16:09.889Z"
+        "verified_at": "2026-12-10T11:16:18.111Z"
       },
       {
         "name": "SomaFM — Deep Space One",
         "desc": "Deep space ambient",
         "url": "https://ice1.somafm.com/deepspaceone-128-mp3",
         "ok": true,
-        "verified_at": "2026-12-09T11:16:09.889Z"
+        "verified_at": "2026-12-10T11:16:18.111Z"
       },
       {
         "name": "SomaFM — Sonic Universe",
         "desc": "Avant-garde jazz transmissions",
         "url": "https://ice1.somafm.com/sonicuniverse-128-mp3",
         "ok": true,
-        "verified_at": "2026-12-09T11:16:09.889Z"
+        "verified_at": "2026-12-10T11:16:18.111Z"
       },
       {
         "name": "WVTF / Radio IQ",
@@ -2497,7 +2653,7 @@
         "id": "21X5lGlDOfg",
         "embeddable": true,
         "thumb": "https://i.ytimg.com/vi/21X5lGlDOfg/hqdefault.jpg",
-        "verified_at": "2026-12-09T11:16:09.889Z"
+        "verified_at": "2026-12-10T11:16:18.111Z"
       },
       {
         "title": "ISS — Earth from Space (live)",
@@ -2519,8 +2675,8 @@
   },
   "anomaly_registry": {
     "counters": {
-      "last_m7": "9 days ago — M7.4 295 km ESE of Attu Station, Alaska (2026-11-30)",
-      "last_m8": "497 days ago — M8.8 2025 Kamchatka Peninsula, Russia Earthquake (2025-07-29)",
+      "last_m7": "10 days ago — M7.4 295 km ESE of Attu Station, Alaska (2026-11-30)",
+      "last_m8": "498 days ago — M8.8 2025 Kamchatka Peninsula, Russia Earthquake (2025-07-29)",
       "last_x_flare": "none in the current 7-day SWPC flare window",
       "last_g5": "none in today’s Kp record; long-baseline counter starts with the archive",
       "naked_eye_comet": "none reported by the tracked feeds today"
@@ -2542,7 +2698,7 @@
         "month": 58,
         "year": 58
       },
-      "days_on_record": 25
+      "days_on_record": 26
     },
     "correlations": [
       "No cross-system co-occurrences met the logging thresholds today. The log records; it does not assert."
