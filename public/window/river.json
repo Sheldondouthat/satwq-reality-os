@@ -5,13 +5,13 @@
   "data_ts": "2026-12-11T07:30:00.000Z",
   "data_epoch": 1796974200,
   "data_ts_label": "07:30 UTC \u00b7 DEC 11, 2026",
-  "rendered_ts": "2026-12-11T08:02:30.000Z",
-  "rendered_epoch": 1796976150,
-  "age_at_render_seconds": 1950,
+  "rendered_ts": "2026-12-11T08:32:28.000Z",
+  "rendered_epoch": 1796977948,
+  "age_at_render_seconds": 3748,
   "max_age_seconds": 3600,
   "freshness": {
-    "verdict": "CURRENT",
-    "basis": "record fresh at render: stale flag false and age inside the gauge leg's 3600 s max-age"
+    "verdict": "STALE",
+    "basis": "the record's own verdict: stale (its gauge leg crossed its max-age before this frame was rendered)"
   },
   "renderer_epoch": "2026-11-15",
   "min_channel_format": 1,
