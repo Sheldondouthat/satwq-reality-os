@@ -5,9 +5,9 @@
   "data_ts": "2026-12-11T06:30:00.000Z",
   "data_epoch": 1796970600,
   "data_ts_label": "06:30 UTC \u00b7 DEC 11, 2026",
-  "rendered_ts": "2026-12-11T07:32:37.000Z",
-  "rendered_epoch": 1796974357,
-  "age_at_render_seconds": 3757,
+  "rendered_ts": "2026-12-11T07:47:29.000Z",
+  "rendered_epoch": 1796975249,
+  "age_at_render_seconds": 4649,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "STALE",
@@ -23,10 +23,10 @@
   },
   "values": {
     "condition": "NORMAL",
-    "stage_ft": 4.72,
+    "stage_ft": 4.63,
     "discharge_cfs": 6140,
     "trend_direction": "FALLING",
-    "trend_delta_ft": -0.15,
+    "trend_delta_ft": -0.23,
     "trend_over_hours": 3,
     "caution_ft": 13,
     "flood_stage_ft": 15
