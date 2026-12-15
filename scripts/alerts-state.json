@@ -483,6 +483,6 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d4be891a6655b41b385c85d4d3047b99cc817cbf.001.1": "2026-12-14T10:33:10.751Z",
     "mirova:332010:14-Dec-2026 02:00:00": "2026-12-14T10:33:10.751Z"
   },
-  "updatedAt": "2026-12-14T10:33:10.751Z",
+  "updatedAt": "2026-12-15T07:58:51.328Z",
   "topic": "satwq-alerts"
 }
