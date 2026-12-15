@@ -1,17 +1,19 @@
 {
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T11:16:05.991Z",
-  "flags": [],
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T11:16:30.557Z",
+  "flags": [
+    "Quake clustering — 4 M4.5+ events in 24 h around Russia (swarm/aftershock pattern, computed from the feed)"
+  ],
   "counts": {
-    "quakes_global_m45": 19,
+    "quakes_global_m45": 12,
     "quakes_local_m25": 2,
-    "biggest_quake_mag": 5.7,
+    "biggest_quake_mag": 5.3,
     "gw_alerts_week": 0,
-    "kp_latest": 2.33,
-    "kp_max_today": 2.67,
-    "aqi_max_today": 33,
-    "closest_neo_km": 28315834,
-    "moon_illum_pct": 25,
+    "kp_latest": 3.33,
+    "kp_max_today": 3.33,
+    "aqi_max_today": 26,
+    "closest_neo_km": 11464973,
+    "moon_illum_pct": 34,
     "space_headlines": 5,
     "local_outlets_live": 2
   }
