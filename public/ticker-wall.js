@@ -10,6 +10,14 @@
  * keyless sources — the site's own /api/* stack, same-origin house
  * snapshots, and CORS-open public feeds. A lane that cannot load says so
  * in plain words; no number is ever invented.
+ *
+ * Phase 3.1 (2026-12-15): items bold + larger with an at-rest gold
+ * underline (no hover on a TV), lane meta and item times raised to
+ * distance-legible size/weight/contrast, the wall bounded to a share of
+ * the viewport with its own internal scroll so host-page content stays
+ * reachable, unplayed sports fixtures show the bare matchup + start
+ * time instead of a placeholder 0 @ 0, and item time stamps dedupe
+ * against times already stated in the item text.
  */
 (function () {
   'use strict';
@@ -237,15 +245,18 @@
                 return (d.events || []).slice(0, 8).map(function (ev) {
                   var comp = (ev.competitions || [])[0] || {};
                   var cs = comp.competitors || [];
+                  var type = (ev.status && ev.status.type) || {};
+                  // Unplayed games carry a placeholder 0 score in the feed;
+                  // show the bare matchup and let the item's own start-time
+                  // stamp speak (ESPN's detail would just repeat it).
+                  var isPre = type.state === 'pre';
                   var parts = cs.map(function (c) {
                     var ab =
                       (c.team && (c.team.abbreviation || c.team.displayName)) ||
                       '?';
-                    return ab + ' ' + (c.score == null ? '' : c.score);
+                    return isPre || c.score == null ? ab : ab + ' ' + c.score;
                   });
-                  var state =
-                    (ev.status && ev.status.type && ev.status.type.detail) ||
-                    '';
+                  var state = isPre ? '' : type.detail || '';
                   return {
                     t:
                       lg.tag +
@@ -769,35 +780,39 @@
     '#tw-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;',
     'padding:7px 14px;border-bottom:1px solid #22344a}',
     '#tw-bar .tw-brand{font-weight:700;letter-spacing:.12em;color:#ffd97a;font-size:14px}',
-    '#tw-bar .tw-date{color:#9fb4c7;font-size:13px}',
+    '#tw-bar .tw-date{color:#c9d9e6;font-size:14.5px;font-weight:600}',
     '#tw-bar .tw-clock{font-size:19px;font-weight:700;color:#fff}',
-    '#tw-bar .tw-clock small{font-size:11px;color:#9fb4c7;font-weight:400;letter-spacing:.08em}',
+    '#tw-bar .tw-clock small{font-size:12.5px;color:#c9d9e6;font-weight:600;letter-spacing:.08em}',
     '#tw-bar .tw-spacer{flex:1}',
     '#tw-bar button{background:#12202e;color:#cfe3f2;border:1px solid #2c4256;',
-    'border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;cursor:pointer}',
+    'border-radius:999px;padding:5px 13px;font:inherit;font-size:13.5px;cursor:pointer}',
     '#tw-bar button:hover{border-color:#ffd97a;color:#ffd97a}',
     '#tw-settings{display:none;padding:10px 14px;border-bottom:1px solid #22344a;',
-    'background:#0d1620;font-size:13.5px}',
+    'background:#0d1620;font-size:14.5px}',
     '#tw-settings.open{display:block}',
     '#tw-settings label{display:inline-block;margin:3px 12px 3px 0;cursor:pointer}',
-    '#tw-settings .tw-note{color:#9fb4c7;font-size:12px;margin-top:6px}',
+    '#tw-settings .tw-note{color:#c9d9e6;font-size:13.5px;margin-top:6px}',
+    '#tw-wall{max-height:42vh;overflow-y:auto;overscroll-behavior:contain;',
+    'scrollbar-width:thin;scrollbar-color:#2c4256 transparent}',
+    '@media (max-height:760px){#tw-wall{max-height:36vh}}',
     '.tw-lane{border-bottom:1px solid #1b2a3a;padding:5px 0 7px}',
     '.tw-lane-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:0 14px}',
-    '.tw-lane-name{font-weight:700;font-size:14.5px;letter-spacing:.1em;color:#7dd3fc}',
-    '.tw-lane-meta{font-size:12px;color:#9fb4c7}',
+    '.tw-lane-name{font-weight:700;font-size:16px;letter-spacing:.1em;color:#7dd3fc}',
+    '.tw-lane-meta{font-size:15px;font-weight:600;color:#c9d9e6}',
     '.tw-stale{color:#0a0f16;background:#ffb454;border-radius:4px;padding:0 6px;',
-    'font-weight:700;font-size:11.5px}',
+    'font-weight:700;font-size:13px}',
     '.tw-view{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}',
     '.tw-track{display:inline-block;white-space:nowrap;padding:2px 0 0;',
     'animation:tw-scroll linear infinite}',
     '.tw-view:hover .tw-track{animation-play-state:paused}',
     '@keyframes tw-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}',
-    '.tw-item{display:inline-block;font-size:19px;line-height:1.45;color:#e8eef4;',
-    'text-decoration:none;padding:0 6px}',
-    '.tw-item:hover{color:#ffd97a;text-decoration:underline}',
-    '.tw-sep{display:inline-block;color:#ffd97a;font-size:15px;padding:0 8px}',
-    '.tw-item-time{font-size:13px;color:#9fb4c7}',
-    '@media (max-width:640px){.tw-item{font-size:16.5px}#tw-bar .tw-clock{font-size:16px}}',
+    '.tw-item{display:inline-block;font-size:21px;font-weight:700;line-height:1.45;color:#fff;',
+    'text-decoration:underline;text-decoration-color:#ffd97a;',
+    'text-decoration-thickness:2px;text-underline-offset:4px;padding:0 6px}',
+    '.tw-item:hover{color:#ffd97a}',
+    '.tw-sep{display:inline-block;color:#ffd97a;font-size:17px;padding:0 8px}',
+    '.tw-item-time{font-size:16px;font-weight:600;color:#c9d9e6}',
+    '@media (max-width:640px){.tw-item{font-size:18px}#tw-bar .tw-clock{font-size:16px}}',
   ].join('');
 
   var style = document.createElement('style');
@@ -890,12 +905,17 @@
           var sameDay =
             !isNaN(itd.getTime()) &&
             fmtDateET(itd) === fmtDateET(new Date());
-          var tm = $(
-            'span',
-            'tw-item-time',
-            ' · ' + fmtET(it.time, !sameDay),
-          );
-          a.appendChild(tm);
+          // Skip the stamp when the item text already states the same
+          // clock time (some feeds embed it, e.g. "8:00 PM EST").
+          var clockPart = fmtET(it.time, false).replace(/ ET$/, '');
+          if (it.t.indexOf(clockPart) < 0) {
+            var tm = $(
+              'span',
+              'tw-item-time',
+              ' · ' + fmtET(it.time, !sameDay),
+            );
+            a.appendChild(tm);
+          }
         }
         frag.appendChild(a);
         frag.appendChild($('span', 'tw-sep', '◆'));
