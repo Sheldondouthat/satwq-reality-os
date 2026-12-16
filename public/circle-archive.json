@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-16",
+    "anomalies": [],
+    "counts": {
+      "quakes_global_m45": 21,
+      "quakes_local_m25": 4,
+      "biggest_quake_mag": 5.7,
+      "gw_alerts_week": 0,
+      "kp_latest": 2,
+      "kp_max_today": 2.33,
+      "aqi_max_today": 33,
+      "closest_neo_km": 38373732,
+      "moon_illum_pct": 44,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 2,
+      "kp_max_today": 2.33,
+      "biggest_quake_mag": 5.7,
+      "closest_neo_km": 38373732,
+      "aqi_max_today": 33,
+      "moon_illum_pct": 44,
+      "gw_alerts_week": 0,
+      "btc_usd": 43766,
+      "co2_ppm": "430.54",
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "8f4253ad108ebc31160057b03a445768a3002c854e3dd73b69bd17069d0e65f6",
+    "hash": "69fe63bd20a0de40838ed3dd46bb1bc787badc4bb010a822f985fbb7e99ec590"
+  },
+  {
     "date": "2026-12-15",
     "anomalies": [
       "Quake clustering — 4 M4.5+ events in 24 h around Russia (swarm/aftershock pattern, computed from the feed)"
