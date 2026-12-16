@@ -18,6 +18,16 @@
  * reachable, unplayed sports fixtures show the bare matchup + start
  * time instead of a placeholder 0 @ 0, and item time stamps dedupe
  * against times already stated in the item text.
+ *
+ * Phase 3.2 (2026-12-15): lane rows are a fixed, pinned-line-height
+ * height and the wall's max-height is an exact multiple of it, so the
+ * resting view always shows whole lanes — never a half-cut row — and
+ * the pinned footprint shrinks (tighter bar, 6 whole lanes). Every
+ * fetch carries an 8s timeout so a slow source lands in its honest
+ * unavailable state instead of hanging a lane on "loading…". New SKY
+ * lane: Pembroke sunrise/sunset + day length from Open-Meteo and a
+ * computed moon phase (labelled computed, never observed). Keyboard
+ * focus outlines on items and bar buttons.
  */
 (function () {
   'use strict';
@@ -92,11 +102,41 @@
     if (h < 48) return h + 'h ' + (min % 60) + 'm old';
     return Math.floor(h / 24) + 'd old';
   }
+  // Every fetch is capped: a slow source resolves to the lane's honest
+  // unavailable state within FETCH_TIMEOUT_MS instead of hanging the
+  // lane on "loading…" (Phase 3.2 — Giles County took ~20s at first
+  // paint before this cap existed).
+  var FETCH_TIMEOUT_MS = 8000;
   function getJSON(url) {
-    return fetch(url, { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
+    var opts = { cache: 'no-store' };
+    var timer = null;
+    if (typeof AbortController !== 'undefined') {
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function () {
+        ctl.abort();
+      }, FETCH_TIMEOUT_MS);
+    }
+    return fetch(url, opts)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(
+        function (d) {
+          if (timer) clearTimeout(timer);
+          return d;
+        },
+        function (err) {
+          if (timer) clearTimeout(timer);
+          if (err && err.name === 'AbortError') {
+            throw new Error(
+              'no answer within ' + FETCH_TIMEOUT_MS / 1000 + 's',
+            );
+          }
+          throw err;
+        },
+      );
   }
   function arrow(pct) {
     if (pct == null || isNaN(pct)) return '';
@@ -429,6 +469,115 @@
             },
           ];
           return { asOf: cIso || new Date().toISOString(), items: items };
+        });
+      },
+    },
+    {
+      key: 'sky',
+      name: 'SKY · PEMBROKE',
+      source: 'Open-Meteo sun times · moon phase computed',
+      budgetMin: 12 * 60,
+      refreshMs: 30 * 60 * 1000,
+      load: function () {
+        return getJSON(
+          'https://api.open-meteo.com/v1/forecast?latitude=' +
+            PEMBROKE.lat +
+            '&longitude=' +
+            PEMBROKE.lon +
+            '&daily=sunrise,sunset&timezone=America%2FNew_York&forecast_days=2',
+        ).then(function (d) {
+          var dy = d.daily || {};
+          var rises = dy.sunrise || [];
+          var sets = dy.sunset || [];
+          if (!rises.length || !sets.length) {
+            throw new Error('no sun times in payload');
+          }
+          // Open-Meteo daily sun times are ET wall-clock strings
+          // ("2026-12-15T07:24") because the request pins the timezone;
+          // format the clock part directly instead of Date-parsing it
+          // in the viewer's own timezone.
+          function sunClock(iso) {
+            var m = /T(\d{2}):(\d{2})/.exec(iso || '');
+            if (!m) return String(iso);
+            var h = Number(m[1]);
+            var ap = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            return h + ':' + m[2] + ' ' + ap + ' ET';
+          }
+          function dayLen(riseIso, setIso) {
+            var rm = /T(\d{2}):(\d{2})/.exec(riseIso || '');
+            var sm = /T(\d{2}):(\d{2})/.exec(setIso || '');
+            if (!rm || !sm) return '';
+            var mins =
+              Number(sm[1]) * 60 +
+              Number(sm[2]) -
+              (Number(rm[1]) * 60 + Number(rm[2]));
+            if (mins <= 0) return '';
+            return (
+              ' · day length ' +
+              Math.floor(mins / 60) +
+              'h ' +
+              (mins % 60) +
+              'm'
+            );
+          }
+          // Moon phase is computed from the date (mean synodic month,
+          // anchored on the 2000-01-06 new moon) — labelled computed in
+          // the lane source line; it is an approximation, not an
+          // observation.
+          var synodic = 29.530588853;
+          var ageDays =
+            ((Date.now() / 86400000 - 10957.5) % synodic + synodic) %
+            synodic;
+          var illum = Math.round((1 - Math.cos((2 * Math.PI * ageDays) / synodic)) * 50);
+          var names = [
+            'New Moon',
+            'Waxing Crescent',
+            'First Quarter',
+            'Waxing Gibbous',
+            'Full Moon',
+            'Waning Gibbous',
+            'Last Quarter',
+            'Waning Crescent',
+          ];
+          var phaseName =
+            names[Math.floor(((ageDays / synodic) * 8 + 0.5)) % 8];
+          var items = [
+            {
+              t:
+                'Sunrise ' +
+                sunClock(rises[0]) +
+                ' · sunset ' +
+                sunClock(sets[0]) +
+                dayLen(rises[0], sets[0]),
+              href: 'https://open-meteo.com/',
+              ext: true,
+            },
+            {
+              t:
+                'Moon: ' +
+                phaseName +
+                ' · ' +
+                illum +
+                '% lit · day ' +
+                ageDays.toFixed(1) +
+                ' of the cycle (computed)',
+              href: 'https://www.timeanddate.com/moon/phases/',
+              ext: true,
+            },
+          ];
+          if (rises[1] && sets[1]) {
+            items.push({
+              t:
+                'Tomorrow — sunrise ' +
+                sunClock(rises[1]) +
+                ' · sunset ' +
+                sunClock(sets[1]),
+              href: 'https://open-meteo.com/',
+              ext: true,
+            });
+          }
+          return { asOf: new Date().toISOString(), items: items };
         });
       },
     },
@@ -774,29 +923,32 @@
 
   // ---------------------------------------------------------------- build
   var CSS = [
-    '#tw-root{position:sticky;top:0;z-index:9990;background:#0a0f16;color:#e8eef4;',
+    '#tw-root{--tw-lane-h:63px;position:sticky;top:0;z-index:9990;background:#0a0f16;color:#e8eef4;',
     'font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;',
     'border-bottom:2px solid #ffd97a;box-shadow:0 4px 18px rgba(0,0,0,.5)}',
     '#tw-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;',
-    'padding:7px 14px;border-bottom:1px solid #22344a}',
+    'padding:5px 14px;border-bottom:1px solid #22344a;line-height:24px}',
     '#tw-bar .tw-brand{font-weight:700;letter-spacing:.12em;color:#ffd97a;font-size:14px}',
     '#tw-bar .tw-date{color:#c9d9e6;font-size:14.5px;font-weight:600}',
     '#tw-bar .tw-clock{font-size:19px;font-weight:700;color:#fff}',
     '#tw-bar .tw-clock small{font-size:12.5px;color:#c9d9e6;font-weight:600;letter-spacing:.08em}',
     '#tw-bar .tw-spacer{flex:1}',
     '#tw-bar button{background:#12202e;color:#cfe3f2;border:1px solid #2c4256;',
-    'border-radius:999px;padding:5px 13px;font:inherit;font-size:13.5px;cursor:pointer}',
+    'border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;line-height:18px;cursor:pointer}',
     '#tw-bar button:hover{border-color:#ffd97a;color:#ffd97a}',
+    '#tw-bar button:focus-visible{outline:2px solid #ffd97a;outline-offset:2px}',
+    '#tw-settings input:focus-visible{outline:2px solid #ffd97a;outline-offset:2px}',
     '#tw-settings{display:none;padding:10px 14px;border-bottom:1px solid #22344a;',
     'background:#0d1620;font-size:14.5px}',
     '#tw-settings.open{display:block}',
     '#tw-settings label{display:inline-block;margin:3px 12px 3px 0;cursor:pointer}',
     '#tw-settings .tw-note{color:#c9d9e6;font-size:13.5px;margin-top:6px}',
-    '#tw-wall{max-height:42vh;overflow-y:auto;overscroll-behavior:contain;',
+    '#tw-wall{max-height:calc(var(--tw-lane-h) * 6);overflow-y:auto;overscroll-behavior:contain;',
     'scrollbar-width:thin;scrollbar-color:#2c4256 transparent}',
-    '@media (max-height:760px){#tw-wall{max-height:36vh}}',
-    '.tw-lane{border-bottom:1px solid #1b2a3a;padding:5px 0 7px}',
-    '.tw-lane-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:0 14px}',
+    '@media (max-height:760px){#tw-wall{max-height:calc(var(--tw-lane-h) * 5)}}',
+    '.tw-lane{height:var(--tw-lane-h);box-sizing:border-box;overflow:hidden;',
+    'border-bottom:1px solid #1b2a3a;padding:4px 0 5px}',
+    '.tw-lane-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:0 14px;line-height:20px}',
     '.tw-lane-name{font-weight:700;font-size:16px;letter-spacing:.1em;color:#7dd3fc}',
     '.tw-lane-meta{font-size:15px;font-weight:600;color:#c9d9e6}',
     '.tw-stale{color:#0a0f16;background:#ffb454;border-radius:4px;padding:0 6px;',
@@ -806,13 +958,17 @@
     'animation:tw-scroll linear infinite}',
     '.tw-view:hover .tw-track{animation-play-state:paused}',
     '@keyframes tw-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}',
-    '.tw-item{display:inline-block;font-size:21px;font-weight:700;line-height:1.45;color:#fff;',
+    '.tw-item{display:inline-block;font-size:21px;font-weight:700;line-height:31px;color:#fff;',
     'text-decoration:underline;text-decoration-color:#ffd97a;',
     'text-decoration-thickness:2px;text-underline-offset:4px;padding:0 6px}',
     '.tw-item:hover{color:#ffd97a}',
+    '.tw-item:focus-visible{outline:2px solid #ffd97a;outline-offset:2px;color:#ffd97a}',
     '.tw-sep{display:inline-block;color:#ffd97a;font-size:17px;padding:0 8px}',
     '.tw-item-time{font-size:16px;font-weight:600;color:#c9d9e6}',
-    '@media (max-width:640px){.tw-item{font-size:18px}#tw-bar .tw-clock{font-size:16px}}',
+    '@media (max-width:640px){#tw-root{--tw-lane-h:59px}.tw-item{font-size:18px;line-height:27px}',
+    '#tw-bar .tw-clock{font-size:16px}',
+    '.tw-lane-head{flex-wrap:nowrap}.tw-lane-name{flex:none}',
+    '.tw-lane-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}',
   ].join('');
 
   var style = document.createElement('style');
