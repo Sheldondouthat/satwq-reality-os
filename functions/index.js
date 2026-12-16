@@ -16,6 +16,7 @@ import {
   makeSession,
   setSessionHeaders,
   sessionFromRequest,
+  accountDisplayName,
 } from './_lib/auth.js';
 
 const KARST_URL =
@@ -86,7 +87,7 @@ function doorPage(error) {
 </html>`;
 }
 
-function hubPage() {
+function hubPage(displayName) {
   const rooms = [
     ['God&rsquo;s Eye', '/gods-eye', 'The world model — the globe, the layers, the whole sky in one instrument.'],
     ['Command Deck', '/command', 'The estate at a glance: boards, tickers, and the state of everything.'],
@@ -116,7 +117,7 @@ function hubPage() {
   <div class="wrap" style="margin-top:4vh">
     <div class="mark">SATWQ</div>
     <h1>The Front Door</h1>
-    <p class="sub">You are through the door. Every room of the estate is one tap
+    <p class="sub">Welcome, ${displayName || 'friend'}. You are through the door. Every room of the estate is one tap
     from here — and the menu at the top of every page leads back.</p>
     <div class="rooms">
       ${cards}
@@ -156,7 +157,7 @@ function html(body, status) {
 
 export async function onRequestGet(context) {
   const account = await sessionFromRequest(context.request);
-  return html(account ? hubPage() : doorPage(''));
+  return html(account ? hubPage(accountDisplayName(account)) : doorPage(''));
 }
 
 export async function onRequestPost(context) {

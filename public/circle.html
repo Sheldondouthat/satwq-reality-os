@@ -1796,6 +1796,7 @@
     return document.getElementById('tw-wall') || a;
   }
   function openAmbient() {
+    if (!$('ambient').classList.contains('hidden')) return; // already open (e.g. the bar button rides along inside ambient)
     applyAmbPrefs();
     $('ambient').classList.remove('hidden');
     moveWallIn();
@@ -1828,7 +1829,7 @@
     var b = $('ambient-btn');
     if (b && b.focus) b.focus({ preventScroll: true });
   }
-  document.addEventListener('click', function (ev) { if (ev.target && ev.target.id === 'ambient-btn') openAmbient(); });
+  document.addEventListener('click', function (ev) { if (ev.target && (ev.target.id === 'ambient-btn' || ev.target.id === 'tw-ambient-btn')) openAmbient(); });
   document.addEventListener('keydown', function (ev) {
     if ($('ambient').classList.contains('hidden')) return;
     if (ev.key === 'Escape') { closeAmbient(); return; }

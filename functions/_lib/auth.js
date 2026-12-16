@@ -58,6 +58,12 @@ export async function verifyLogin(username, password) {
   return null;
 }
 
+/** Display name for an account id (the hub greets by it), or null. */
+export function accountDisplayName(accountId) {
+  const acct = ACCOUNTS.find((a) => a.id === accountId);
+  return acct ? acct.name : null;
+}
+
 // ------------------------------------------------------------ sessions
 let hmacKey = null;
 async function getKey() {

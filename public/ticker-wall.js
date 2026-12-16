@@ -34,6 +34,15 @@
  * the top menu is reachable from anywhere. The marquee's second
  * (duplicate) item set is classed .tw-dup so the Circle's ambient
  * stacked layout can lay out one copy of each lane in full.
+ *
+ * Phase 3.3c (2026-12-15): the bar gains a labeled "Ambient" button on
+ * any page that provides an ambient overlay (an element with
+ * id="ambient" — today only the Circle). Phase 3.3 shipped the
+ * overlay but its only entry button lived in a QR card at the bottom
+ * of the Circle's gate-locked page body, so no ambient control was
+ * visible where anyone looks for it; the button now sits in the
+ * always-visible bar and fires the page's own open handler (the
+ * Circle's delegated click listener accepts id="tw-ambient-btn").
  */
 (function () {
   'use strict';
@@ -999,6 +1008,15 @@
   lanesBtn.type = 'button';
   var collapseBtn = $('button', null, 'Hide ▴');
   collapseBtn.type = 'button';
+  // Phase 3.3c: a labeled Ambient entry in the bar itself, but only on
+  // pages that actually provide an ambient overlay (#ambient). The
+  // page's own delegated click handler opens it (see circle.html).
+  var ambientBtn = null;
+  if (document.getElementById('ambient')) {
+    ambientBtn = $('button', null, '🌌 Ambient');
+    ambientBtn.type = 'button';
+    ambientBtn.id = 'tw-ambient-btn';
+  }
   bar.appendChild(brand);
   var nav = document.createElement('nav');
   nav.id = 'tw-nav';
@@ -1023,6 +1041,7 @@
   bar.appendChild(clockEt);
   bar.appendChild(clockUtc);
   bar.appendChild(lanesBtn);
+  if (ambientBtn) bar.appendChild(ambientBtn);
   bar.appendChild(collapseBtn);
   root.appendChild(bar);
 
