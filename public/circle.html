@@ -161,6 +161,10 @@
     background:linear-gradient(180deg, #f6d79b, #dfa94f); border:1px solid #9a742f; font-weight:bold;
     box-shadow:0 8px 26px rgba(223,169,79,.35); }
   #gate-enter:hover { background:linear-gradient(180deg, #ffe3ae, #eab95e); box-shadow:0 10px 30px rgba(223,169,79,.5); }
+  .gate-or { text-align:center; color:#7e97ad; font-size:13px; letter-spacing:.1em; margin:18px 0 4px; }
+  #gate-login-enter { width:100%; margin-top:10px; height:48px; font-size:16px; letter-spacing:.1em;
+    background:#12202e; color:#cfe3f2; border:1px solid #2c4256; border-radius:9px; cursor:pointer; font-family:inherit; }
+  #gate-login-enter:hover { border-color:var(--gold); color:var(--gold); }
   .gate-foot { margin-top:18px; color:#7e97ad; font-size:13px; letter-spacing:.05em; }
   @media (max-width:560px) { .gate-title { font-size:34px; } .emblem { width:132px; height:132px; } #headline { font-size:16.5px; } body { padding-bottom:132px; } }
   @media (prefers-reduced-motion: reduce) { .ticker .track { animation:none; } .card, button { transition:none; } .emblem { animation:none; } .shim { animation:none; } }
@@ -314,6 +318,19 @@
       </div>
       <div class="err" id="gate-err" role="alert"></div>
       <button type="submit" id="gate-enter">Enter</button>
+    </form>
+    <p class="gate-or">— or sign in with your house login —</p>
+    <form id="gate-login-form">
+      <input type="text" id="gate-user" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="Username">
+      <div class="pw-wrap">
+        <span class="pw-lock" aria-hidden="true">🔒</span>
+        <input type="password" id="gate-pass" placeholder="Password" autocomplete="current-password" aria-label="Password">
+      </div>
+      <div class="err" id="gate-login-err" role="alert"></div>
+      <button type="submit" id="gate-login-enter">Sign in</button>
+      <p class="gate-note" style="margin-top:10px">The house login is checked on the server, at the
+      Front Door — the same login that opens every room of the estate. Signing in
+      here signs you in there too.</p>
     </form>
   </div>
   <div class="gate-foot">For the circle · the wire refreshes daily · the sky refreshes itself</div>
@@ -644,10 +661,33 @@
   /* ---------- gate ---------- */
   function unlock() { $('gate').classList.add('hidden'); var gs = $('gate-stars'); if (gs) gs.classList.add('hidden'); $('shell').classList.remove('hidden'); load(); }
   if (sessionStorage.getItem(GATE_KEY) === '1') unlock();
+  /* Through the Front Door already? The door pass (marker cookie set by the
+     server-side login) waves a member through this gate too — one login
+     set, every door. The word gate below still stands on its own. */
+  else if (/(?:^|;\s*)satwq-door=1(?:;|$)/.test(document.cookie || '')) { sessionStorage.setItem(GATE_KEY, '1'); unlock(); }
   $('gate-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     if ($('gate-pw').value === 'abracadabra') { sessionStorage.setItem(GATE_KEY, '1'); unlock(); }
     else { $('gate-err').textContent = 'That is not the word. Nothing shown.'; $('gate-pw').value = ''; }
+  });
+  /* House username/password login beside the word gate — verified
+     server-side at POST /login (the Front Door's own check). */
+  $('gate-login-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn = $('gate-login-enter'); btn.disabled = true;
+    fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: $('gate-user').value, password: $('gate-pass').value })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('login failed');
+      sessionStorage.setItem(GATE_KEY, '1');
+      unlock();
+    }).catch(function () {
+      $('gate-login-err').textContent = 'That login did not match. Nothing shown.';
+      $('gate-pass').value = '';
+      btn.disabled = false;
+    });
   });
 
   /* ---------- card helpers ---------- */

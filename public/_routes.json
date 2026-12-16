@@ -1,1 +1,1 @@
-{"exclude":[],"include":["/api/*"],"version":1}
+{"exclude":[],"include":["/api/*","/","/index.html","/login","/logout","/gods-eye","/command","/command.html","/circle","/circle.html","/bridge","/bridge.html","/helm","/helm.html","/river","/river.html","/floor","/floor.html"],"version":1}
