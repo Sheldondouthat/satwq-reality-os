@@ -28,6 +28,12 @@
  * lane: Pembroke sunrise/sunset + day length from Open-Meteo and a
  * computed moon phase (labelled computed, never observed). Keyboard
  * focus outlines on items and bar buttons.
+ *
+ * Phase 3.3 (2026-12-15): the bar carries the same room menu on every
+ * page (Home / Command / Circle / Bridge / Helm / River / Floor), so
+ * the top menu is reachable from anywhere. The marquee's second
+ * (duplicate) item set is classed .tw-dup so the Circle's ambient
+ * stacked layout can lay out one copy of each lane in full.
  */
 (function () {
   'use strict';
@@ -937,6 +943,11 @@
     'border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;line-height:18px;cursor:pointer}',
     '#tw-bar button:hover{border-color:#ffd97a;color:#ffd97a}',
     '#tw-bar button:focus-visible{outline:2px solid #ffd97a;outline-offset:2px}',
+    '#tw-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}',
+    '#tw-nav a{color:#c9d9e6;text-decoration:none;font-size:13.5px;font-weight:600;',
+    'padding:2px 9px;border:1px solid #2c4256;border-radius:999px;line-height:20px}',
+    '#tw-nav a:hover{border-color:#ffd97a;color:#ffd97a}',
+    '#tw-nav a:focus-visible{outline:2px solid #ffd97a;outline-offset:2px}',
     '#tw-settings input:focus-visible{outline:2px solid #ffd97a;outline-offset:2px}',
     '#tw-settings{display:none;padding:10px 14px;border-bottom:1px solid #22344a;',
     'background:#0d1620;font-size:14.5px}',
@@ -989,6 +1000,24 @@
   var collapseBtn = $('button', null, 'Hide ▴');
   collapseBtn.type = 'button';
   bar.appendChild(brand);
+  var nav = document.createElement('nav');
+  nav.id = 'tw-nav';
+  nav.setAttribute('aria-label', 'Reality OS rooms');
+  [
+    ['⌂ Home', '/'],
+    ['Command', '/command'],
+    ['Circle', '/circle'],
+    ['Bridge', '/bridge'],
+    ['Helm', '/helm'],
+    ['River', '/river'],
+    ['Floor', '/floor'],
+  ].forEach(function (pair) {
+    var a = document.createElement('a');
+    a.href = pair[1];
+    a.textContent = pair[0];
+    nav.appendChild(a);
+  });
+  bar.appendChild(nav);
   bar.appendChild(dateEl);
   bar.appendChild(spacer);
   bar.appendChild(clockEt);
@@ -1079,7 +1108,11 @@
       return frag;
     };
     st.track.appendChild(buildSet());
-    st.track.appendChild(buildSet());
+    var dupSet = buildSet();
+    Array.prototype.forEach.call(dupSet.childNodes, function (n) {
+      if (n.classList) n.classList.add('tw-dup');
+    });
+    st.track.appendChild(dupSet);
     var secs = Math.max(24, data.items.length * 7);
     st.track.style.animationDuration = secs + 's';
     updateMeta(st);

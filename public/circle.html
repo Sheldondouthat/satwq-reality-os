@@ -183,14 +183,39 @@
   #radio-bar select { background:#0a1420; color:var(--txt); border:1px solid #2c4a68; border-radius:8px; padding:8px; font-family:inherit; font-size:14px; max-width:46vw; }
   #radio-bar .rb-label { color:var(--gold); letter-spacing:.06em; font-size:14px; }
   body { padding-bottom:64px; }
-  /* ===== ambient / TV mode ===== */
-  #ambient { position:fixed; inset:0; z-index:90; background:#02040a; overflow:hidden; }
-  #ambient-stars { position:absolute; inset:0; }
-  .amb-inner { position:relative; z-index:1; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:4vw; }
-  .amb-clock { font-size:min(11vw,110px); color:#f6ead2; letter-spacing:.04em; text-shadow:0 0 40px rgba(232,178,106,.35); line-height:1; }
-  .amb-head { font-size:min(4.6vw,44px); color:#e9dcc0; max-width:20em; margin-top:2.2vh; line-height:1.35; }
-  .amb-nums { font-size:min(3.4vw,30px); color:#9fd8e8; margin-top:3vh; letter-spacing:.05em; }
-  .amb-hint { color:#5f7a90; font-size:14px; margin-top:4vh; }
+  /* ===== ambient / TV mode (Phase 3.3: full live wall, customizable) ===== */
+  #ambient { position:fixed; inset:0; z-index:90; background:#02040a; overflow:hidden;
+    display:flex; flex-direction:column; outline:none; }
+  #ambient-stars { position:fixed; inset:0; z-index:0; }
+  .amb-top { position:relative; z-index:1; flex:none; text-align:center; padding:18px 4vw 8px; }
+  .amb-clock { font-size:min(8.5vw,88px); color:#f6ead2; letter-spacing:.04em; text-shadow:0 0 40px rgba(232,178,106,.35); line-height:1.05; }
+  .amb-date { font-size:min(3vw,22px); color:#c9d9e6; margin-top:4px; letter-spacing:.05em; }
+  .amb-head { font-size:min(3.6vw,32px); color:#e9dcc0; max-width:34em; margin:1.4vh auto 0; line-height:1.35; }
+  .amb-nums { font-size:min(2.8vw,24px); color:#9fd8e8; margin-top:1.2vh; letter-spacing:.05em; }
+  #ambient[data-clock="small"] .amb-clock { font-size:42px; }
+  #ambient[data-clock="small"] .amb-date { font-size:16px; }
+  #ambient[data-clock="off"] .amb-clock, #ambient[data-clock="off"] .amb-date { display:none; }
+  .amb-controls { position:relative; z-index:1; flex:none; display:flex; flex-wrap:wrap; gap:8px 16px;
+    align-items:center; justify-content:center; padding:6px 4vw 10px; color:#c9d9e6; font-size:14.5px; }
+  .amb-controls select { background:#0a1420; color:var(--txt); border:1px solid #2c4a68; border-radius:8px; padding:6px 8px; font-family:inherit; font-size:14px; }
+  .amb-controls button { background:#12202e; color:#cfe3f2; border:1px solid #2c4256; border-radius:999px; padding:6px 14px; font-family:inherit; font-size:14px; cursor:pointer; }
+  .amb-controls button:hover, .amb-controls select:focus-visible, .amb-controls button:focus-visible { border-color:var(--gold); color:var(--gold); outline:2px solid var(--gold); outline-offset:2px; }
+  .amb-note { color:#5f7a90; font-size:13px; }
+  #amb-wall-slot { position:relative; z-index:1; flex:1; min-height:0; display:flex; flex-direction:column; }
+  #ambient #tw-root { position:static; flex:1; min-height:0; display:flex; flex-direction:column; box-shadow:none; }
+  #ambient[data-layout="wall"] #tw-wall { flex:1; max-height:none; }
+  /* stacked layout: every lane laid out in full, page scrolls, no marquee */
+  #ambient[data-layout="stacked"] { overflow-y:auto; }
+  #ambient[data-layout="stacked"] .amb-top, #ambient[data-layout="stacked"] .amb-controls,
+  #ambient[data-layout="stacked"] #amb-wall-slot, #ambient[data-layout="stacked"] .amb-hint { flex:none; }
+  #ambient[data-layout="stacked"] #amb-wall-slot { display:block; }
+  #ambient[data-layout="stacked"] #tw-root { display:block; }
+  #ambient[data-layout="stacked"] #tw-wall { max-height:none; overflow:visible; }
+  #ambient[data-layout="stacked"] .tw-lane { height:auto; }
+  #ambient[data-layout="stacked"] .tw-view { overflow:visible; white-space:normal; -webkit-mask-image:none; mask-image:none; }
+  #ambient[data-layout="stacked"] .tw-track { animation:none; display:block; white-space:normal; }
+  #ambient[data-layout="stacked"] .tw-dup { display:none; }
+  .amb-hint { position:relative; z-index:1; flex:none; color:#5f7a90; font-size:14px; text-align:center; margin:0; padding:8px 4vw calc(10px + env(safe-area-inset-bottom)); }
   .card:focus { outline:2px solid var(--gold); outline-offset:2px; }
   body.instrument { --panel:rgba(7,13,21,.92); }
   body.instrument main { font-size:14.5px; }
@@ -552,14 +577,33 @@
   <button type="button" id="radio-close" class="rb-close" aria-label="Close the radio bar">×</button>
 </div>
 
-<div id="ambient" class="hidden" role="dialog" aria-label="Ambient TV mode">
+<div id="ambient" class="hidden" role="dialog" aria-label="Ambient TV mode" tabindex="-1" data-clock="big" data-layout="wall">
   <canvas id="ambient-stars"></canvas>
-  <div class="amb-inner">
+  <div class="amb-top">
     <div class="amb-clock" id="amb-clock">--:--</div>
+    <div class="amb-date" id="amb-date"></div>
     <div class="amb-head" id="amb-head">The Inner Circle</div>
     <div class="amb-nums" id="amb-nums"></div>
-    <p class="amb-hint">Arrow keys move · Esc leaves ambient mode</p>
   </div>
+  <div class="amb-controls">
+    <label>Clock
+      <select id="amb-set-clock" aria-label="Ambient clock size">
+        <option value="big">Big</option>
+        <option value="small">Small</option>
+        <option value="off">Off</option>
+      </select>
+    </label>
+    <label>Layout
+      <select id="amb-set-layout" aria-label="Ambient layout">
+        <option value="wall">Wall — lanes scroll</option>
+        <option value="stacked">Stacked — everything laid out</option>
+      </select>
+    </label>
+    <span class="amb-note">Which lanes show: the wall's “Lanes ⚙” button — saved on this device, applies everywhere.</span>
+    <button type="button" id="amb-exit">✕ Exit ambient</button>
+  </div>
+  <div id="amb-wall-slot"></div>
+  <p class="amb-hint">↑ ↓ scroll · ← → page · PgUp / PgDn jump · Home / End · Esc leaves ambient mode</p>
 </div>
 
 <script>
@@ -1494,6 +1538,11 @@
   document.querySelectorAll('.card').forEach(function (c) { c.setAttribute('tabindex', '-1'); });
   document.addEventListener('keydown', function (ev) {
     if (ev.target.matches('input, textarea, select') || ev.key.indexOf('Arrow') !== 0) return;
+    /* Phase 3.3: while ambient mode is open, arrows belong to the ambient
+       view (its own handler below) — card D-pad nav behind the overlay
+       stood down. This handler swallowing every arrow key was why arrow
+       keys appeared broken in ambient mode. */
+    if (!$('ambient').classList.contains('hidden')) return;
     var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
     var i = cards.indexOf(document.activeElement);
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); var n = cards[Math.min(i + 1, cards.length - 1)]; if (n) { n.focus(); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
@@ -1648,12 +1697,75 @@
     }
   });
 
-  /* ================= ambient / TV mode ================= */
+  /* ================= ambient / TV mode =================
+     Phase 3.3 (2026-12-15): ambient is a presentation of the SAME live
+     ticker wall, not a separate reduced feed. Opening ambient moves the
+     real #tw-root element into the overlay (no duplicate fetches, the
+     wall's own per-lane show/hide prefs apply as-is); closing moves it
+     back to the top of the page. Ambient's own choices — clock size and
+     layout — persist on this device. Arrow keys scroll the ambient
+     view; the page's card D-pad handler above stands down while
+     ambient is open (it previously swallowed every arrow key and
+     focused cards behind the overlay, which is why arrows "didn't
+     work" in ambient mode). */
   var ambTimer = null, ambRAF = null;
+  var AMB_KEY = 'satwq.ambient.v1';
+  var ambPrefs = { clock: 'big', layout: 'wall' };
+  try {
+    var ambRaw = window.localStorage.getItem(AMB_KEY);
+    if (ambRaw) {
+      var ambParsed = JSON.parse(ambRaw);
+      if (ambParsed) {
+        if (ambParsed.clock === 'small' || ambParsed.clock === 'off') ambPrefs.clock = ambParsed.clock;
+        if (ambParsed.layout === 'stacked') ambPrefs.layout = 'stacked';
+      }
+    }
+  } catch (e) { /* private mode — ambient prefs simply do not persist */ }
+  function saveAmbPrefs() { try { window.localStorage.setItem(AMB_KEY, JSON.stringify(ambPrefs)); } catch (e) {} }
+  function applyAmbPrefs() {
+    var a = $('ambient');
+    a.setAttribute('data-clock', ambPrefs.clock);
+    a.setAttribute('data-layout', ambPrefs.layout);
+    var cs = $('amb-set-clock'); if (cs) cs.value = ambPrefs.clock;
+    var ls = $('amb-set-layout'); if (ls) ls.value = ambPrefs.layout;
+  }
+  var ambClockSel = $('amb-set-clock');
+  if (ambClockSel) ambClockSel.addEventListener('change', function () { ambPrefs.clock = ambClockSel.value; saveAmbPrefs(); applyAmbPrefs(); });
+  var ambLayoutSel = $('amb-set-layout');
+  if (ambLayoutSel) ambLayoutSel.addEventListener('change', function () { ambPrefs.layout = ambLayoutSel.value; saveAmbPrefs(); applyAmbPrefs(); });
+  var ambExitBtn = $('amb-exit');
+  if (ambExitBtn) ambExitBtn.addEventListener('click', closeAmbient);
+
+  var twHome = null; // where the wall lived before ambient borrowed it
+  function moveWallIn() {
+    var tw = document.getElementById('tw-root'), slot = $('amb-wall-slot');
+    if (!tw || !slot || tw.parentNode === slot) return;
+    twHome = { parent: tw.parentNode, next: tw.nextSibling };
+    slot.appendChild(tw);
+  }
+  function moveWallBack() {
+    var tw = document.getElementById('tw-root');
+    if (!tw || !twHome) return;
+    if (twHome.next && twHome.next.parentNode === twHome.parent) twHome.parent.insertBefore(tw, twHome.next);
+    else if (twHome.parent) twHome.parent.insertBefore(tw, twHome.parent.firstChild);
+    twHome = null;
+  }
+  function ambScroller() {
+    var a = $('ambient');
+    if (a.getAttribute('data-layout') === 'stacked') return a;
+    return document.getElementById('tw-wall') || a;
+  }
   function openAmbient() {
+    applyAmbPrefs();
     $('ambient').classList.remove('hidden');
+    moveWallIn();
+    document.body.style.overflow = 'hidden';
     document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
-    function clock() { var n = new Date(); $('amb-clock').textContent = n.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '  ·  ' + String(n.getUTCHours()).padStart(2, '0') + ':' + String(n.getUTCMinutes()).padStart(2, '0') + ' UTC'; }
+    function clock() {
+      var n = new Date();
+      $('amb-clock').textContent = n.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '  ·  ' + String(n.getUTCHours()).padStart(2, '0') + ':' + String(n.getUTCMinutes()).padStart(2, '0') + ' UTC';
+      $('amb-date').textContent = n.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · Pembroke, Virginia';
+    }
     clock(); ambTimer = setInterval(clock, 1000);
     var cv = $('ambient-stars'), ctx = cv.getContext('2d'), stars = [];
     cv.width = innerWidth; cv.height = innerHeight;
@@ -1663,10 +1775,38 @@
       stars.forEach(function (s) { s.x -= 0.008 * s.r; if (s.x < 0) s.x = cv.width; var a = 0.3 + 0.6 * Math.abs(Math.sin(t / 2400 + s.p)); ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fillStyle = 'rgba(215,232,255,' + a.toFixed(2) + ')'; ctx.fill(); });
       ambRAF = requestAnimationFrame(drift);
     })(0);
+    var ambEl = $('ambient');
+    if (ambEl.focus) ambEl.focus({ preventScroll: true });
   }
-  function closeAmbient() { $('ambient').classList.add('hidden'); if (ambTimer) clearInterval(ambTimer); if (ambRAF) cancelAnimationFrame(ambRAF); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); }
+  function closeAmbient() {
+    $('ambient').classList.add('hidden');
+    moveWallBack();
+    document.body.style.overflow = '';
+    if (ambTimer) clearInterval(ambTimer);
+    if (ambRAF) cancelAnimationFrame(ambRAF);
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    var b = $('ambient-btn');
+    if (b && b.focus) b.focus({ preventScroll: true });
+  }
   document.addEventListener('click', function (ev) { if (ev.target && ev.target.id === 'ambient-btn') openAmbient(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('ambient').classList.contains('hidden')) closeAmbient(); });
+  document.addEventListener('keydown', function (ev) {
+    if ($('ambient').classList.contains('hidden')) return;
+    if (ev.key === 'Escape') { closeAmbient(); return; }
+    var ae = document.activeElement, tag = ae && ae.tagName;
+    if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return; // the settings controls keep their keys
+    if (ev.key === ' ' && tag === 'BUTTON') return; // space still presses a focused button
+    var sc = ambScroller(); if (!sc) return;
+    var page = Math.max(120, sc.clientHeight * 0.9), step = 90, used = true;
+    if (ev.key === 'ArrowDown') sc.scrollTop += step;
+    else if (ev.key === 'ArrowUp') sc.scrollTop -= step;
+    else if (ev.key === 'ArrowRight' || ev.key === 'PageDown') sc.scrollTop += page;
+    else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') sc.scrollTop -= page;
+    else if (ev.key === ' ') sc.scrollTop += page;
+    else if (ev.key === 'Home') sc.scrollTop = 0;
+    else if (ev.key === 'End') sc.scrollTop = sc.scrollHeight;
+    else used = false;
+    if (used) ev.preventDefault();
+  });
 })();
 </script>
 <!-- SATWQ // TICKER WALL (Phase 3, 2026-12-15): shared bigger-ticker wall + live ET/UTC clock on every page. -->
