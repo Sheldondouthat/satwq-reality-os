@@ -5,9 +5,9 @@
   "data_ts": "2026-12-16T22:53:53.000Z",
   "data_epoch": 1797461633,
   "data_ts_label": "22:53 UTC \u00b7 DEC 16, 2026",
-  "rendered_ts": "2026-12-16T22:53:57.000Z",
-  "rendered_epoch": 1797461637,
-  "age_at_render_seconds": 4,
+  "rendered_ts": "2026-12-16T23:08:59.000Z",
+  "rendered_epoch": 1797462539,
+  "age_at_render_seconds": 906,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -48,11 +48,11 @@
       },
       {
         "label": "WITNESS \u00b7 WSPR",
-        "value": "OK \u00b7 1,500 SPOTS \u00b7 21:56 UTC"
+        "value": "OK \u00b7 1,500 SPOTS \u00b7 22:56 UTC"
       },
       {
         "label": "WITNESS \u00b7 WP937",
-        "value": "NO READING \u2014 OPERATOR ENDPOINTS FAILING \u00b7 LAST ATTEMPT 21:56 UTC"
+        "value": "NO READING \u2014 OPERATOR ENDPOINTS FAILING \u00b7 LAST ATTEMPT 22:56 UTC"
       }
     ]
   }
