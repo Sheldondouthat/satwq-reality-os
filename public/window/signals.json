@@ -2,12 +2,12 @@
   "format": "gev-window-frame/1",
   "room": "signals",
   "frame_file": "signals.png",
-  "data_ts": "2026-12-17T06:08:00.000Z",
-  "data_epoch": 1797487680,
-  "data_ts_label": "06:08 UTC \u00b7 DEC 17, 2026",
-  "rendered_ts": "2026-12-17T06:09:00.000Z",
-  "rendered_epoch": 1797487740,
-  "age_at_render_seconds": 60,
+  "data_ts": "2026-12-17T06:22:00.000Z",
+  "data_epoch": 1797488520,
+  "data_ts_label": "06:22 UTC \u00b7 DEC 17, 2026",
+  "rendered_ts": "2026-12-17T06:23:59.000Z",
+  "rendered_epoch": 1797488639,
+  "age_at_render_seconds": 119,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -21,7 +21,7 @@
   },
   "values": {
     "wspr_count": 1500,
-    "wspr_newest_spot": "2026-12-17T06:08:00.000Z",
+    "wspr_newest_spot": "2026-12-17T06:22:00.000Z",
     "wspr_top_band": "40M",
     "dsn_dishes": 12,
     "dsn_tracking": 6,
@@ -31,11 +31,11 @@
     "lines": [
       {
         "label": "WSPR",
-        "value": "1,500 SPOTS \u00b7 NEWEST 06:08 UTC \u00b7 TOP BAND 40M"
+        "value": "1,500 SPOTS \u00b7 NEWEST 06:22 UTC \u00b7 TOP BAND 40M"
       },
       {
         "label": "DSN",
-        "value": "12 DISHES \u00b7 6 TRACKING \u00b7 06:08 UTC"
+        "value": "12 DISHES \u00b7 6 TRACKING \u00b7 06:23 UTC"
       },
       {
         "label": "PSK REPORTER",
