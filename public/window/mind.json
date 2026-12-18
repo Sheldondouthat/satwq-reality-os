@@ -2,12 +2,12 @@
   "format": "gev-window-frame/1",
   "room": "mind",
   "frame_file": "mind.png",
-  "data_ts": "2026-12-18T00:30:00.000Z",
-  "data_epoch": 1797553800,
-  "data_ts_label": "00:30 UTC \u00b7 DEC 18, 2026",
-  "rendered_ts": "2026-12-18T00:54:24.000Z",
-  "rendered_epoch": 1797555264,
-  "age_at_render_seconds": 1464,
+  "data_ts": "2026-12-18T01:30:00.000Z",
+  "data_epoch": 1797557400,
+  "data_ts_label": "01:30 UTC \u00b7 DEC 18, 2026",
+  "rendered_ts": "2026-12-18T01:53:58.000Z",
+  "rendered_epoch": 1797558838,
+  "age_at_render_seconds": 1438,
   "max_age_seconds": 3600,
   "freshness": {
     "verdict": "CURRENT",
@@ -20,32 +20,32 @@
     "detail": "sky-map-quest/home-node/journal, read on this node"
   },
   "values": {
-    "records_total": 944,
-    "feed_records": 942,
+    "records_total": 945,
+    "feed_records": 943,
     "verdict_records": 1,
     "coverage_from": "2026-11-15T07:30:00+00:00",
-    "coverage_to": "2026-12-18T00:30:00+00:00",
+    "coverage_to": "2026-12-18T01:30:00+00:00",
     "chain_ok": true,
-    "closing_hash": "865c591b79049494796b1f08fdaa44b85d9e67a2acfd4ea78b0fc0850a06f813",
+    "closing_hash": "e1d6cc83f50ae63ce2b342c0a9efa2067c974becada431651584dc6c95da630b",
     "latest_kind": "feed-record",
     "drill_verdict": "FAIL",
     "headline": "THE JOURNAL \u2014 CHAIN UNBROKEN",
     "lines": [
       {
         "label": "RECORDS",
-        "value": "944 ON CHAIN \u2014 942 FEED \u00b7 1 REGISTRY-CHANGE \u00b7 1 VERDICT (+34 SEGMENT HEADER)"
+        "value": "945 ON CHAIN \u2014 943 FEED \u00b7 1 REGISTRY-CHANGE \u00b7 1 VERDICT (+34 SEGMENT HEADER)"
       },
       {
         "label": "COVERAGE",
-        "value": "DATA 07:30 UTC \u2192 00:30 UTC \u00b7 2026-12-18"
+        "value": "DATA 07:30 UTC \u2192 01:30 UTC \u00b7 2026-12-18"
       },
       {
         "label": "CHAIN",
-        "value": "UNBROKEN \u2014 CLOSING HASH 865c591b7904\u2026"
+        "value": "UNBROKEN \u2014 CLOSING HASH e1d6cc83f50a\u2026"
       },
       {
         "label": "LATEST",
-        "value": "FEED-RECORD \u00b7 DATA 00:30 UTC \u00b7 JOURNALED 00:53 UTC"
+        "value": "FEED-RECORD \u00b7 DATA 01:30 UTC \u00b7 JOURNALED 01:53 UTC"
       },
       {
         "label": "DEATH DRILL",
