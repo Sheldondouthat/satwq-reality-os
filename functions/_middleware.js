@@ -24,6 +24,7 @@ import { sessionFromRequest } from './_lib/auth.js';
 
 const GUARDED = new Set([
   '/command',
+  '/reel',
   '/bridge',
   '/helm',
   '/river',

@@ -208,6 +208,23 @@
       line-height: 1.7; max-width: 1440px; margin: 0 auto;
     }
     .err { color: var(--rose); }
+    /* Dream Tier #16 — Every Number Confesses Its Age (2026-12-18):
+       every figure carries its as-of + age; stale figures gray themselves. */
+    .ageconf {
+      font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.06em;
+      display: inline-block; margin-top: 4px; padding: 1px 7px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted); text-transform: uppercase; white-space: nowrap;
+    }
+    .ageconf.fresh { color: var(--mint); border-color: rgba(52, 211, 153, 0.5); }
+    .ageconf.aging { color: var(--amber); border-color: rgba(251, 191, 36, 0.55); }
+    .ageconf.stale { color: #0a0a0f; background: #8a8fa3; border-color: #8a8fa3; font-weight: 700; }
+    .ageconf.unknown { color: var(--rose); border-color: var(--rose); border-style: dashed; }
+    .age-stale .val, .age-stale .v, .age-stale .big, .age-stale .bval, .age-stale .lv { opacity: 0.48; color: var(--faint) !important; filter: grayscale(0.7); }
+    .age-stale .bfill { opacity: 0.3; filter: grayscale(0.8); }
+    .age-aging .val, .age-aging .v { opacity: 0.78; }
+    .lane .tk .ageconf { margin: 0 0 0 6px; vertical-align: 1px; }
+    .lrow .ageconf { margin-top: 0; margin-left: 8px; }
+    .agelegend { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--faint); letter-spacing: 0.04em; margin-top: 10px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -216,6 +233,7 @@
     <nav class="family" aria-label="SATWQ family">
       <a href="/">God's Eye</a>
       <a href="/command" class="self">Command</a>
+      <a href="/reel">Overnight Reel</a>
       <a href="/bridge">Bridge</a>
       <a href="/circle">Circle</a>
       <span class="navitem" id="nav-totality-live" title="TOTALITY LIVE lives in the Muse app — it carries the same board from the same sources">TOTALITY LIVE · in the Muse app</span>
@@ -237,6 +255,8 @@
       <p class="lede">Every number below names its source and its age. Anything past its freshness budget bands itself
       <b>STALE</b>; anything unreachable says so. Every list is the whole list — scroll it, or expand the card.
       This page and TOTALITY LIVE read the same backbone — a number cannot disagree between them.</p>
+      <p class="agelegend">EVERY NUMBER CONFESSES ITS AGE — each figure carries its as-of time and its age, judged against its own source's freshness budget (the budget named in its data): fresh = under half the budget · aging = past half · <b>STALE</b> = past budget, and the figure grays itself. A figure with no real timestamp says AGE UNKNOWN — no number wears a timestamp it didn't earn.</p>
+      <p class="lede" style="margin-top:12px"><a href="/reel" style="color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.06em;text-decoration:none;border:1px solid var(--cyan);border-radius:999px;padding:7px 14px">▶ THE OVERNIGHT REEL — 60 seconds of everything the house built while you slept</a></p>
     </div>
 
     <div class="grid">
@@ -369,6 +389,52 @@
       const human = hrs < 1 ? Math.max(1, Math.round(hrs * 60)) + "m old" : hrs < 48 ? Math.round(hrs * 10) / 10 + "h old" : Math.round(hrs / 24) + "d old";
       return hrs > budgetH ? { label: "STALE · " + human, cls: "stale", stale: true } : { label: "AS OF " + human, cls: "fresh", stale: false };
     }
+    // Dream Tier #16: per-figure age confession. The timestamp always comes
+    // from the figure's own source data (section asOf, item timestamp,
+    // feed fetchedAt, weather observation time) — never invented.
+    function fmtAsOf(asOf) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(asOf)) return asOf + " (date only)";
+      const d = new Date(asOf);
+      if (isNaN(d.getTime())) return String(asOf);
+      try { return d.toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET"; }
+      catch { return d.toISOString(); }
+    }
+    function ageState(asOf, budgetH) {
+      const t = new Date(asOf).getTime();
+      if (!asOf || isNaN(t)) return { state: "unknown", label: "AGE UNKNOWN — no timestamp earned" };
+      const budget = budgetH || 48;
+      const hrs = (Date.now() - t) / 3600000;
+      const human = hrs < 1 ? Math.max(1, Math.round(hrs * 60)) + "m old" : hrs < 48 ? Math.round(hrs * 10) / 10 + "h old" : Math.round(hrs / 24) + "d old";
+      const base = "AS OF " + fmtAsOf(asOf) + " · " + human;
+      if (hrs > budget) return { state: "stale", label: base + " · STALE" };
+      if (hrs > budget * 0.5) return { state: "aging", label: base + " · AGING" };
+      return { state: "fresh", label: base };
+    }
+    function confess(asOf, budgetH) {
+      const s = ageState(asOf, budgetH);
+      return '<span class="ageconf ' + s.state + '" data-asof="' + esc(asOf || "") + '" data-budget="' + (budgetH || 48) + '">' + esc(s.label) + "</span>";
+    }
+    function ageCls(asOf, budgetH) { return "age-" + ageState(asOf, budgetH).state; }
+    // Historical records (River events): the date IS the confession — show
+    // how long ago it happened, never banded STALE (a record does not rot).
+    function confessHist(dateStr) {
+      const t = new Date(dateStr).getTime();
+      if (isNaN(t)) return '<span class="ageconf unknown">AGE UNKNOWN — no timestamp earned</span>';
+      const hrs = (Date.now() - t) / 3600000;
+      const human = hrs < 48 ? Math.round(hrs) + "h ago" : Math.round(hrs / 24) + "d ago";
+      return '<span class="ageconf aging">EVENT ' + esc(fmtAsOf(dateStr)) + " · " + human + "</span>";
+    }
+    // Ages keep confessing while the page sits open: recompute every minute.
+    function refreshConfessions() {
+      $$(".ageconf[data-asof]").forEach((el) => {
+        const s = ageState(el.getAttribute("data-asof"), parseFloat(el.getAttribute("data-budget")) || 48);
+        el.textContent = s.label;
+        el.className = "ageconf " + s.state;
+        const host = el.closest("[data-agehost]");
+        if (host) { host.classList.remove("age-fresh", "age-aging", "age-stale", "age-unknown"); host.classList.add("age-" + s.state); }
+      });
+    }
+    setInterval(refreshConfessions, 60000);
     function setCount(panel, n, noun) {
       const el = $("[data-count]", panel);
       if (el) el.textContent = "Showing all " + n + " " + (noun || "items");
@@ -438,9 +504,9 @@
       lane.addEventListener("click", () => lane.classList.toggle("paused"));
     });
     function buildLanes(S) {
-      const tk = (k, v) => '<span class="tk"><b>' + esc(k) + "</b> <span>" + esc(v) + "</span></span>";
-      if (S.board) setLane("board", S.board.tickers.map((t) => tk(t.key, t.value)).join(""));
-      if (S.news && S.news.items.length) setLane("news", S.news.items.map((n) => tk(n.outlet, n.headline + " — " + n.grade)).join(""));
+      const tk = (k, v, conf) => '<span class="tk"><b>' + esc(k) + "</b> <span>" + esc(v) + "</span>" + (conf || "") + "</span>";
+      if (S.board) setLane("board", S.board.tickers.map((t) => tk(t.key, t.value, confess(S.board.asOf, S.board.staleAfterHours))).join(""));
+      if (S.news && S.news.items.length) setLane("news", S.news.items.map((n) => tk(n.outlet, n.headline + " — " + n.grade, confess(S.news.asOf, S.news.staleAfterHours))).join(""));
       const alerts = [];
       if (S.quantumAlert) alerts.push(tk("QUANTUM", S.quantumAlert.grade + " — " + S.quantumAlert.headline));
       Object.keys(S).forEach((key) => {
@@ -451,8 +517,8 @@
       });
       setLane("alerts", alerts.length ? alerts.join("") : "");
       if (S.contests) {
-        const pool = S.contests.lanes.map((l) => tk(l.name, (l.odds && l.odds !== "—" ? l.odds : l.state) + " · " + l.deadline)).join("");
-        const comb = tk("COMBINED", S.contests.combined);
+        const pool = S.contests.lanes.map((l) => tk(l.name, (l.odds && l.odds !== "—" ? l.odds : l.state) + " · " + l.deadline, confess(S.contests.asOf, S.contests.staleAfterHours))).join("");
+        const comb = tk("COMBINED", S.contests.combined, confess(S.contests.asOf, S.contests.staleAfterHours));
         setLane("pool", pool + comb);
       }
     }
@@ -474,30 +540,30 @@
       buildLanes(S);
       initMap(S.feeds);
       fillPanel("#p-board", S.board, (s) => s.tickers.map((t) =>
-        '<div class="row"><div class="lab">' + esc(t.key) + '</div><div class="val">' + esc(t.value) + '</div><div class="note">' + esc(t.note) + "</div></div>").join(""), S.board.tickers.length);
+        '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(t.key) + '</div><div class="val">' + esc(t.value) + "</div>" + confess(s.asOf, s.staleAfterHours) + '<div class="note">' + esc(t.note) + "</div></div>").join(""), S.board.tickers.length);
       fillPanel("#p-quantum", S.quantumAlert, (s) =>
-        '<div class="row"><div class="val">' + esc(s.headline) + '</div><span class="grade">' + esc(s.grade) + '</span><div class="note">' + esc(s.bottomLine) + '</div><div class="note">' + esc(s.cadence) + "</div></div>");
+        '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="val">' + esc(s.headline) + '</div><span class="grade">' + esc(s.grade) + "</span>" + confess(s.asOf, s.staleAfterHours) + '<div class="note">' + esc(s.bottomLine) + '</div><div class="note">' + esc(s.cadence) + "</div></div>");
       fillPanel("#p-news", S.news, (s) =>
-        s.items.map((n) => '<div class="row"><div class="lab">' + esc(n.outlet) + " · " + esc(n.date) + '</div><div class="val">' + esc(n.headline) + '</div><span class="grade">' + esc(n.grade) + '</span><div class="note">' + esc(n.comment) + "</div></div>").join("") +
+        s.items.map((n) => '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(n.outlet) + " · " + esc(n.date) + '</div><div class="val">' + esc(n.headline) + '</div><span class="grade">' + esc(n.grade) + "</span>" + confess(s.asOf, s.staleAfterHours) + '<div class="note">' + esc(n.comment) + "</div></div>").join("") +
         '<div class="awaiting">' + esc(s.awaiting) + "</div>", S.news.items.length);
       fillPanel("#p-contests", S.contests, (s) =>
-        s.lanes.map((l) => '<div class="row"><div class="lab">' + esc(l.state) + '</div><div class="val">' + esc(l.name) + '</div><div class="note">' + esc(l.deadline) + (l.odds && l.odds !== "—" ? " · " + esc(l.odds) : "") + "</div></div>").join("") +
+        s.lanes.map((l) => '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(l.state) + '</div><div class="val">' + esc(l.name) + "</div>" + confess(s.asOf, s.staleAfterHours) + '<div class="note">' + esc(l.deadline) + (l.odds && l.odds !== "—" ? " · " + esc(l.odds) : "") + "</div></div>").join("") +
         '<div class="awaiting">Combined: ' + esc(s.combined) + "</div>", S.contests.lanes.length);
       renderOracle(S.oracle, S.contests);
       fillPanel("#p-river", S.river, (s) => {
         renderRiverViz(s);
-        return s.events.map((e, i) => '<div class="row river-ev" data-idx="' + i + '"><span class="rdate">' + esc(e.date) + '</span> <span class="rsrc">' + esc(e.source) + '</span><div class="note" style="color:var(--text);font-size:13.5px">' + esc(e.label) + "</div></div>").join("");
+        return s.events.map((e, i) => '<div class="row river-ev" data-idx="' + i + '"><span class="rdate">' + esc(e.date) + '</span> <span class="rsrc">' + esc(e.source) + "</span> " + confessHist(e.date) + '<div class="note" style="color:var(--text);font-size:13.5px">' + esc(e.label) + "</div></div>").join("");
       }, S.river ? S.river.events.length : 0);
       fillPanel("#p-forge", S.forge, (s) => renderForgeRows(s), S.forge ? S.forge.rows.length : 0);
       fillPanel("#p-collisions", S.collisions, (s) =>
         '<div class="awaiting" style="margin:0 0 8px">' + esc(s.note || "Mechanical pattern surfacing, not insight.") + "</div>" +
         (s.items.length
-          ? s.items.map((c) => '<div class="row"><div class="lab">' + esc(c.kind) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(c.detail) + '</div><div class="note">Sources: ' + esc((c.sources || []).join(" × ")) + "</div></div>").join("")
+          ? s.items.map((c) => '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(c.kind) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(c.detail) + "</div>" + confess(s.asOf, s.staleAfterHours) + '<div class="note">Sources: ' + esc((c.sources || []).join(" × ")) + "</div></div>").join("")
           : '<div class="awaiting">No collisions above threshold today. The hunter ran; the cupboard is honestly bare.</div>'));
       fillPanel("#p-estate", S.estate, (s) => s.rows.map((r) =>
-        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""), S.estate.rows.length);
+        '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div>" + confess(s.asOf, s.staleAfterHours) + "</div>").join(""), S.estate.rows.length);
       fillPanel("#p-devices", S.devices, (s) => s.rows.map((r) =>
-        '<div class="row"><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>").join(""), S.devices.rows.length);
+        '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(r.name) + '</div><div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div>" + confess(s.asOf, s.staleAfterHours) + "</div>").join(""), S.devices.rows.length);
       renderProofWall(S.proofWall);
     }
 
@@ -521,7 +587,7 @@
       $("[data-src]", panel).textContent = s.source + " · as of " + s.asOf;
       const c = s.counts || {};
       $("[data-proof-head]", panel).innerHTML =
-        '<div class="big" style="font-size:30px">' + esc(c.total != null ? c.total : s.entries.length) + ' claims graded</div>' +
+        '<div class="big" style="font-size:30px">' + esc(c.total != null ? c.total : s.entries.length) + ' claims graded</div>' + confess(s.asOf, s.staleAfterHours) +
         '<div class="note" style="margin:6px 0 10px"><span class="g-REPRODUCED"><b>' + (c.reproduced || 0) + ' reproduced</b></span> · ' +
         '<span class="g-CORRECTED"><b>' + (c.corrected || 0) + ' corrected</b></span> · ' +
         '<span class="g-REFUTED"><b>' + (c.refuted || 0) + ' refuted</b></span> · ' +
@@ -555,7 +621,7 @@
       });
       const shown = s.entries.filter((e) => proofFilter === "ALL" || e.grade === proofFilter);
       body.innerHTML = shown.map((e) =>
-        '<div class="row"><button type="button" class="entryhead" data-entry><span class="eid">' + esc(e.id) + '</span><span class="egrade g-' + esc(e.grade) + '">' + esc(e.grade) + '</span></button><div class="claim">' + esc(e.claim) + "</div></div>").join("");
+        '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><button type="button" class="entryhead" data-entry><span class="eid">' + esc(e.id) + '</span><span class="egrade g-' + esc(e.grade) + '">' + esc(e.grade) + '</span></button>' + confess(s.asOf, s.staleAfterHours) + '<div class="claim">' + esc(e.claim) + "</div></div>").join("");
       $$("[data-entry]", body).forEach((btn) => {
         btn.addEventListener("click", () => btn.closest(".row").classList.toggle("open"));
       });
@@ -590,7 +656,7 @@
       viz.innerHTML = s.predictions.map((p) => {
         const r = parseOdds(p.odds);
         const fill = r ? '<div class="bfill" style="left:' + r.lo + "%;width:" + Math.max(1.5, r.hi - r.lo) + '%"></div>' : "";
-        return '<div class="bar-row"><div class="blab" title="' + esc(p.name) + '">' + esc(p.name) + '</div><div class="btrack">' + fill + '</div><div class="bval">' + esc(p.odds || "—") + "</div></div>";
+        return '<div class="bar-row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="blab" title="' + esc(p.name) + '">' + esc(p.name) + '</div><div class="btrack">' + fill + '</div><div class="bval">' + esc(p.odds || "—") + "</div>" + confess(s.asOf, s.staleAfterHours) + "</div>";
       }).join("");
       // Combined gauge: the contests section's combined string carries both
       // labelled figures (70–85% unconditional · 82–90% conditional).
@@ -621,7 +687,7 @@
         g += '<text x="' + (cx - R) + '" y="' + (cy + 18) + '" text-anchor="middle" fill="var(--faint)" font-size="10">0%</text><text x="' + (cx + R) + '" y="' + (cy + 18) + '" text-anchor="middle" fill="var(--faint)" font-size="10">100%</text></svg>';
         viz.innerHTML += '<div style="margin-top:10px">' + g + '<div class="note">Combined figure from the Contest Pool section: ' + esc(combStr) + "</div></div>";
       }
-      body.innerHTML = s.predictions.map((p) => '<div class="row"><div class="lab">' + esc(p.odds || "") + '</div><div class="val">' + esc(p.name) + "</div>" +
+      body.innerHTML = s.predictions.map((p) => '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(p.odds || "") + '</div><div class="val">' + esc(p.name) + "</div>" + confess(s.asOf, s.staleAfterHours) +
         (p.nextEvidence ? '<div class="note">Next evidence: ' + esc(p.nextEvidence) + "</div>" : "") +
         (p.resolution ? '<div class="note">Resolution: ' + esc(p.resolution) + "</div>" : "") +
         (p.note ? '<div class="note">' + esc(p.note) + "</div>" : "") + "</div>").join("") +
@@ -683,8 +749,8 @@
       });
       const engMax = Math.max(1, ...Object.values(eng));
       const engBars = Object.keys(eng).length
-        ? '<div class="row"><div class="lab">Engine Room — cycle visual</div>' + Object.entries(eng).map(([k, v]) =>
-            '<div class="bar-row"><div class="blab">' + esc(k) + '</div><div class="btrack"><div class="bfill" style="left:0;width:' + (v / engMax * 100) + '%"></div></div><div class="bval">' + v + "</div></div>").join("") + "</div>"
+        ? '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">Engine Room — cycle visual</div>' + Object.entries(eng).map(([k, v]) =>
+            '<div class="bar-row"><div class="blab">' + esc(k) + '</div><div class="btrack"><div class="bfill" style="left:0;width:' + (v / engMax * 100) + '%"></div></div><div class="bval">' + v + "</div></div>").join("") + confess(s.asOf, s.staleAfterHours) + "</div>"
         : "";
       let engInserted = false;
       const rowsHtml = s.rows.map((r) => {
@@ -697,7 +763,7 @@
         if (tm) flag = '<div class="flagline">⚠ TAMPER FLAG — ' + esc(tm[0].replace(/\.$/, "")) + "</div>";
         let extra = "";
         if (!engInserted && /Engine Room/.test(r.name)) { extra = engBars; engInserted = true; }
-        return extra + '<div class="row"><div class="lab">' + esc(r.name) + "</div>" + (visual ? '<div style="margin:4px 0">' + visual + "</div>" : "") + flag + '<div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div></div>";
+        return extra + '<div class="row ' + ageCls(s.asOf, s.staleAfterHours) + '" data-agehost><div class="lab">' + esc(r.name) + "</div>" + (visual ? '<div style="margin:4px 0">' + visual + "</div>" : "") + flag + '<div class="note" style="color:var(--text);font-size:13.5px">' + esc(r.state) + "</div>" + confess(s.asOf, s.staleAfterHours) + "</div>";
       }).join("");
       return engInserted ? rowsHtml : engBars + rowsHtml;
     }
@@ -756,7 +822,10 @@
         const j = await r.json();
         const c = j.current;
         if (!c) throw new Error("no current block");
-        body.innerHTML = '<div class="big">' + Math.round(c.temperature_2m) + '°F</div>' +
+        const cOff = j.utc_offset_seconds || 0;
+        const cSign = cOff < 0 ? "-" : "+";
+        const cIso = c.time ? c.time + cSign + String(Math.floor(Math.abs(cOff) / 3600)).padStart(2, "0") + ":" + String(Math.floor((Math.abs(cOff) % 3600) / 60)).padStart(2, "0") : null;
+        body.innerHTML = '<div class="big">' + Math.round(c.temperature_2m) + '°F</div>' + (cIso ? confess(cIso, 1) : confess(null, 1)) +
           '<div class="note" style="color:var(--text);font-size:14px">' + esc(WMO[c.weather_code] || "Code " + c.weather_code) + " · " + esc(locLabel()) + "</div>" +
           '<div class="note">Wind ' + Math.round(c.wind_speed_10m) + " mph · gusts " + Math.round(c.wind_gusts_10m) + " mph · Feels like " + Math.round(c.apparent_temperature) + "°F · Humidity " + Math.round(c.relative_humidity_2m) + "% · " + Math.round(c.surface_pressure) + " hPa</div>";
         src.textContent = "Open-Meteo · " + locLabel() + " · observed " + esc(c.time) + " · fetched " + new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" }) + " EST";
@@ -863,7 +932,7 @@
         cell("Sunset", fmtET(set), "Golden hour from " + fmtET(set ? new Date(set.getTime() - 3600000) : null)) +
         cell("Day length", dayLen, "Solar noon ≈ " + fmtET(rise && set ? new Date((rise.getTime() + set.getTime()) / 2) : null)) +
         cell("Moon", phase, illum + "% lit · " + (Math.round(age * 10) / 10) + " days into the cycle") +
-        "</div>" +
+        "</div>" + '<div style="margin-top:8px">' + confess(new Date().toISOString(), 24) + ' <span class="note">computed at view time</span></div>' +
         '<div class="note" style="margin-top:10px">Computed in your browser from the date and ' + (LOC.precise ? "your precise location (kept in this browser only)" : "Pembroke's coordinates") + " — no feed, no staleness. Accuracy ± a few minutes.</div>";
     }
 
@@ -928,9 +997,9 @@
       } catch { MAP.coast = null; /* graticule + axes fallback, noted in the footer */ }
       const nowIso = new Date().toISOString();
       const defs = [
-        { key: "aircraft", url: "https://api.adsb.lol/v2/point/37.319/-80.639/250", parse: (j) => parseAircraft(j, nowIso), liveLabel: "ADSB.lol" },
-        { key: "vessels", url: "https://meri.digitraffic.fi/api/ais/v1/locations", parse: (j) => parseVessels(j, nowIso), liveLabel: "Digitraffic AIS" },
-        { key: "hazards", url: "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=50", parse: (j) => parseHazards(j, nowIso), liveLabel: "NASA EONET" },
+        { key: "aircraft", url: "https://api.adsb.lol/v2/point/37.319/-80.639/250", parse: (j) => parseAircraft(j, nowIso), liveLabel: "ADSB.lol", budgetH: 1 },
+        { key: "vessels", url: "https://meri.digitraffic.fi/api/ais/v1/locations", parse: (j) => parseVessels(j, nowIso), liveLabel: "Digitraffic AIS", budgetH: 1 },
+        { key: "hazards", url: "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=50", parse: (j) => parseHazards(j, nowIso), liveLabel: "NASA EONET", budgetH: 168 },
       ];
       for (const d of defs) {
         const mirror = feeds && feeds.layers ? feeds.layers[d.key] : null;
@@ -938,12 +1007,12 @@
           const j = await fetchJsonT(d.url, 12000);
           const items = d.parse(j);
           if (!items.length) throw new Error("live fetch returned no plottable items");
-          MAP.layers[d.key] = { items, source: d.liveLabel, asOf: nowIso, mode: "live at view time" };
+          MAP.layers[d.key] = { items, source: d.liveLabel, asOf: nowIso, mode: "live at view time", budgetH: d.budgetH };
         } catch (e) {
           if (mirror) {
-            MAP.layers[d.key] = { items: mirror.items || [], source: mirror.source, asOf: mirror.fetchedAt, mode: "mirror snapshot", error: mirror.error || null };
+            MAP.layers[d.key] = { items: mirror.items || [], source: mirror.source, asOf: mirror.fetchedAt, mode: "mirror snapshot", error: mirror.error || null, budgetH: d.budgetH };
           } else {
-            MAP.layers[d.key] = { items: [], source: d.liveLabel, asOf: null, mode: "unavailable", error: e.message };
+            MAP.layers[d.key] = { items: [], source: d.liveLabel, asOf: null, mode: "unavailable", error: e.message, budgetH: d.budgetH };
           }
         }
       }
@@ -970,7 +1039,7 @@
         if (!L) return "";
         return '<h3 style="color:' + MAP_COLORS[k] + '">' + k + " — " + L.items.length + '</h3>' +
           (L.items.length
-            ? L.items.map((it) => '<div class="lrow" data-mid="' + k + ":" + esc(it.id) + '"><span>' + esc(it.label) + '</span><span class="lv">' + esc(it.value || "") + "</span></div>").join("")
+            ? L.items.map((it) => '<div class="lrow ' + ageCls(it.timestamp, L.budgetH) + '" data-agehost data-mid="' + k + ":" + esc(it.id) + '"><span>' + esc(it.label) + '</span><span><span class="lv">' + esc(it.value || "") + "</span>" + confess(it.timestamp, L.budgetH) + "</span></div>").join("")
             : '<div class="note">No items — ' + esc(L.error || "the layer is empty") + "</div>");
       }).join("");
       $$(".lrow", el).forEach((row) => {

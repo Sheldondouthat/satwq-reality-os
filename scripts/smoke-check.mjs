@@ -32,7 +32,7 @@ const BASE = (process.argv[2] || 'https://satwq-reality-os.pages.dev').replace(/
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 // Keep in sync with GUARDED in functions/_middleware.js.
-const GUARDED = ['/command', '/bridge', '/helm', '/river', '/floor', '/gods-eye', '/index'];
+const GUARDED = ['/command', '/reel', '/bridge', '/helm', '/river', '/floor', '/gods-eye', '/index'];
 
 let failures = 0;
 function report(ok, label, detail) {

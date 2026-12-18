@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "title": "THE OVERNIGHT REEL",
+  "generatedAt": "2026-12-18T08:20:53.668Z",
+  "windowHours": 24,
+  "windowLabel": "last ~24 hours",
+  "totalSeconds": 60,
+  "titleCard": {
+    "seconds": 5,
+    "kicker": "SATWQ // TOTALITY",
+    "title": "While you slept, the house worked.",
+    "body": "Everything in the next 60 seconds is assembled from the estate's own records — git history, the board, the paper desk ledger, the meme lab. Real numbers, sources named, paper money labelled PAPER."
+  },
+  "scenes": [
+    {
+      "kicker": "BUILT WHILE YOU SLEPT",
+      "title": "Quantumalex grew 118 → 537 entries overnight",
+      "body": "479 → 537 entries, Master Index stubs 10,146 → 10,088, Feature Index 47 flipped LIVE (401 working features), Dream Tier first four builds (Ask Quantumalex, Scale Ladder, Earth on Any Date, Unknowns Wall) + 8 new instruments · 429 → 479 entries, Master Index stubs 10,196 → 10,146, Feature Index 35 flipped LIVE (389 working features), seven new instruments (Breathing Pacer, Reaction Timer, Typing Speed Test, Date Calculator, Percentage Lab, Passphrase Maker, Decision Spinner) · 369 → 429 entries, Master Index stubs 10,254 → 10,196, Feature Index 28 flipped LIVE (382 working features), six new features (Read-aloud, Offline edition, Charts of the Long Run, Turning Earth globe, Stopwatch with splits, Probability Bench), grade-F entries Batcomputer + Iron Man armour",
+      "source": "git log — satwq-reality-os",
+      "asOf": "2026-12-18T08:05:03+00:00",
+      "hash": "c758308c",
+      "seconds": 5
+    },
+    {
+      "kicker": "THE CASCADE, CONTINUED",
+      "title": "8 more Quantumalex passes in the same run",
+      "body": "Quantumalex cascade pass 4: 318 → 369 entries, Master Index stubs 10,307 → 10,254, Feature Index 22 flipped LIVE (376 working features), seven new tools (Sky Tonight, Moon Almanac, Sun Almanac, Number Lab, Text Analyser, Colour Lab, List Importer), grade-F Plumbus entry · Quantumalex cascade pass 3 + Fiction-Tech modes: 254 → 318 entries, Master Index stubs 10,365 → 10,307, Feature Index 2,886 indexed / 15 flipped LIVE (369 working features), six MODES (JARVIS, Batcave, Stark HUD, Sanctum, Garage, Q Lab) · Quantumalex cascade pass 2 + Feature Index: 206 → 254 entries, Master Index stubs 10,413 → 10,365, Missing Register 1,024, Feature Index 2,432 indexed features, Slow Radio + Metronome + Focus Timer LIVE",
+      "source": "git log — satwq-reality-os",
+      "asOf": "2026-12-18T05:15:05+00:00",
+      "hash": "12661374",
+      "seconds": 5
+    },
+    {
+      "kicker": "ALSO SHIPPED",
+      "title": "Deploy-safety law: DEPLOY-SAFETY.md protocol + scripts/smoke-check.mjs live smoke checks",
+      "body": "Commit 93ca4b86 · 2026-12-18T05:32:39+00:00",
+      "source": "git log — satwq-reality-os",
+      "asOf": "2026-12-18T05:32:39+00:00",
+      "hash": "93ca4b86",
+      "seconds": 5
+    },
+    {
+      "kicker": "ALSO SHIPPED",
+      "title": "Bridge page refresh 2026-12-17",
+      "body": "Commit 928d1ba3 · 2026-12-17T08:43:57-05:00",
+      "source": "git log — satwq-reality-os",
+      "asOf": "2026-12-17T08:43:57-05:00",
+      "hash": "928d1ba3",
+      "seconds": 5
+    },
+    {
+      "kicker": "MONEY — REAL DOLLARS ONLY",
+      "title": "$0.00 real received; Payhip 12 products live ($273 tools catalog + 5 MIDAS fixed)",
+      "body": "Up on storefront, flat on dollars. Gumroad gated only on payout connect. Alignerr approved, onboarding his hands. micro1 tax-return $70 offer parked by his ruling. Paper-desk money is never counted here — it gets its own scene, labelled PAPER.",
+      "source": "house-board.json · The Board · as of 2026-12-16",
+      "asOf": "2026-12-16",
+      "seconds": 5
+    },
+    {
+      "kicker": "PRODUCTS",
+      "title": "18 today",
+      "body": "Up vs Dec 15's 4. 7 tools live, 5 MIDAS fixed, TRANCE-01/02, Hub/Key, Atlas gate+GIS, Claims Atlas, bot catalogue/Wave 1, Witness Mesh, S17 overhaul, Voice Vault, Quickfire Board, Brain v3, sheet-servers live, VOIDSTRIKE, T2B24.",
+      "source": "house-board.json · The Board · as of 2026-12-16",
+      "asOf": "2026-12-16",
+      "seconds": 5
+    },
+    {
+      "kicker": "THE JOB",
+      "title": "CLEARED TO START — Volvo assembler, $21.64/hr, start Mon Jan 11, 2027, 1st shift",
+      "body": "Up from step 4 of 5. Confirmation reply sent Dec 16 2:34 PM; arrival time + what to bring pending from Javier.",
+      "source": "house-board.json · The Board · as of 2026-12-16",
+      "asOf": "2026-12-16",
+      "seconds": 5
+    },
+    {
+      "kicker": "THE FORGE — ESTATE VAULT",
+      "title": "669 files · verify 669/669 passed · failed 0 · ok true · tamper check flagged 1 file (records/claim-registry.md, hash/size mismatch)",
+      "body": "Seed-vault verification rows from the Forge section of the board. A tamper flag, when present, is shown — never hidden.",
+      "source": "house-board.json · The Forge · as of 2026-12-08",
+      "asOf": "2026-12-08",
+      "seconds": 5
+    },
+    {
+      "kicker": "THE DESK — PAPER MONEY",
+      "title": "PAPER equity $129,915.27 across 13 strategies",
+      "body": "PAPER — started at $130,000.00 paper on 2026-12-13T22:41:22Z. Net paper P&L so far: -$84.73. Closed paper trades: 8, realised $43.68. In the last 24h the ledger logged 87 events, 5 closes for -$117.23 paper. Every dollar in this scene is PAPER — simulated, not real money.",
+      "source": "live_paper_state.json + live_paper_ledger.jsonl · desk goal workspace",
+      "asOf": "2026-12-18T08:04:35.492Z",
+      "seconds": 5
+    },
+    {
+      "kicker": "MEME LAB",
+      "title": "Meme Lab quiet in the last 24h — 52 meme files on the shelf",
+      "body": "No new meme files in the window. The lab holds 52 image files; the daily loop refills judging stock, and nothing is ever posted without Sheldon's go-ahead.",
+      "source": "~/workspace/meme-lab (file mtimes)",
+      "asOf": "2026-12-18T08:20:53.668Z",
+      "seconds": 5
+    }
+  ],
+  "credits": {
+    "seconds": 5,
+    "kicker": "SOURCES",
+    "title": "Every number above came from these records.",
+    "body": "Used: git log of this repo (satwq-reality-os), last 24h · public/house-board.json (backbone mirror, generated 2026-12-17T08:41:46-05:00) · paper desk ledger + state (live_paper_ledger.jsonl, 1702 entries) · ~/workspace/meme-lab file timestamps Contributed nothing this window: The River (latest entry 2026-12-16 — outside the window, not dressed up as overnight news). Regenerated by scripts/build-reel.mjs — rerun it and the reel rebuilds from the same records."
+  },
+  "sourcesUsed": [
+    "git log of this repo (satwq-reality-os), last 24h",
+    "public/house-board.json (backbone mirror, generated 2026-12-17T08:41:46-05:00)",
+    "paper desk ledger + state (live_paper_ledger.jsonl, 1702 entries)",
+    "~/workspace/meme-lab file timestamps"
+  ],
+  "sourcesEmpty": [
+    "The River (latest entry 2026-12-16 — outside the window, not dressed up as overnight news)"
+  ]
+}

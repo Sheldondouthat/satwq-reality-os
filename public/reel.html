@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* SATWQ // door-guard — courtesy layer: the real check is server-side at the edge. No through-the-door pass, back to the Front Door. */(function(){try{if(!/(?:^|;\s*)satwq-door=1(?:;|$)/.test(document.cookie||"")){location.replace("/");}}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SATWQ // TOTALITY — The Overnight Reel</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f; --panel: #10101a; --panel-2: #0d0d15;
+      --line: rgba(255,255,255,0.09); --text: #e8eaf2; --muted: #9aa3b8; --faint: #6b7390;
+      --cyan: #22d3ee; --mint: #34d399; --amber: #fbbf24; --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-weight: 300; min-height: 100vh; display: flex; flex-direction: column; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    header.topbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 12px 20px; background: rgba(10,10,15,0.92); border-bottom: 1px solid var(--line); }
+    .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.14em; font-size: 15px; white-space: nowrap; }
+    .brand .dim { color: var(--muted); font-weight: 500; }
+    nav.family { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+    nav.family a { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+    nav.family a:hover { color: var(--cyan); border-color: var(--cyan); }
+    nav.family a.self { color: var(--bg); background: var(--cyan); border-color: var(--cyan); font-weight: 600; }
+    main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 22px 20px 40px; display: flex; flex-direction: column; }
+    .stamp { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
+    .stamp b { color: var(--cyan); font-weight: 600; }
+    .stage { position: relative; flex: 1; min-height: 46vh; background: radial-gradient(1200px 500px at 20% -10%, rgba(34,211,238,0.10), transparent 60%), var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 44px 34px; }
+    .scene { max-width: 78ch; text-align: left; opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; position: absolute; inset: 0; padding: 44px 34px; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+    .scene.on { opacity: 1; transform: none; pointer-events: auto; position: relative; padding: 0; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); }
+    .kicker.paper { color: var(--amber); }
+    .scene h1 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(26px, 4.2vw, 46px); line-height: 1.12; margin-top: 12px; }
+    .scene .body { color: var(--muted); font-size: clamp(14px, 1.6vw, 17px); line-height: 1.6; margin-top: 14px; }
+    .scene .src { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--faint); margin-top: 20px; letter-spacing: 0.04em; }
+    .paperflag { display: inline-block; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.14em; color: #0a0a0f; background: var(--amber); border-radius: 4px; padding: 3px 9px; margin-top: 14px; }
+    .progress { height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; margin-top: 16px; }
+    .progress .fill { height: 100%; width: 0%; background: var(--cyan); border-radius: 3px; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .cbtn { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+    .cbtn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .cbtn.primary { color: var(--bg); background: var(--cyan); border-color: var(--cyan); font-weight: 700; min-width: 118px; }
+    .cbtn.primary:hover { color: var(--bg); }
+    .clock { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); margin-left: auto; }
+    .dots { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+    .dot { width: 26px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.14); border: none; cursor: pointer; padding: 0; }
+    .dot.on { background: var(--cyan); }
+    .dot.done { background: rgba(34,211,238,0.45); }
+    .err { color: var(--rose); }
+    footer.pagefoot { border-top: 1px solid var(--line); padding: 14px 20px 22px; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px; line-height: 1.7; max-width: 1100px; margin: 0 auto; width: 100%; }
+    @media (prefers-reduced-motion: reduce) { .scene { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SATWQ <span class="dim">//</span> TOTALITY <span class="dim">— THE OVERNIGHT REEL</span></div>
+    <nav class="family" aria-label="SATWQ family">
+      <a href="/">God's Eye</a>
+      <a href="/command">Command</a>
+      <a href="/reel" class="self">Overnight Reel</a>
+      <a href="/bridge">Bridge</a>
+      <a href="/circle">Circle</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stamp">
+      <span>REEL <b id="stamp-window">last ~24 hours</b></span>
+      <span>LAST UPDATED <b id="stamp-updated">loading…</b></span>
+      <span>RUNTIME <b id="stamp-runtime">60s</b></span>
+      <span>SCENES <b id="stamp-scenes">—</b></span>
+    </div>
+
+    <div class="stage" id="stage" aria-live="polite">
+      <div class="scene on" id="scene-slot">
+        <div class="kicker">SATWQ // TOTALITY</div>
+        <h1>Loading the reel…</h1>
+        <div class="body">Assembling last night's record from the estate's own files.</div>
+      </div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><div class="fill" id="progress-fill"></div></div>
+
+    <div class="controls">
+      <button class="cbtn primary" id="btn-play" type="button">❚❚ Pause</button>
+      <button class="cbtn" id="btn-prev" type="button">← Prev</button>
+      <button class="cbtn" id="btn-next" type="button">Next →</button>
+      <button class="cbtn" id="btn-restart" type="button">↺ Restart</button>
+      <span class="clock" id="clock">0:00 / 1:00</span>
+    </div>
+    <div class="dots" id="dots" aria-label="Scenes"></div>
+  </main>
+
+  <footer class="pagefoot" id="pagefoot">The Overnight Reel is assembled by <span class="mono">scripts/build-reel.mjs</span> from the estate's own records — git history, the house board, the paper desk ledger, the Meme Lab. Paper money is labelled PAPER wherever it appears. A source with nothing in the window contributes no scene — the reel shows the gap in its credits rather than inventing a highlight.</footer>
+
+  <script>
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let cards = [];       // title card + scenes + credits, each {kicker,title,body,source,asOf,seconds,paper}
+    let idx = 0, playing = false, elapsedInScene = 0, totalElapsed = 0, totalSeconds = 60, lastTick = null, raf = null;
+
+    function isPaper(c) { return /PAPER/i.test(c.kicker || "") || /PAPER/i.test(c.title || ""); }
+    function renderCard(c) {
+      const slot = $("#scene-slot");
+      slot.classList.remove("on");
+      void slot.offsetWidth; // restart the transition
+      slot.innerHTML =
+        '<div class="kicker' + (isPaper(c) ? " paper" : "") + '">' + esc(c.kicker) + "</div>" +
+        "<h1>" + esc(c.title) + "</h1>" +
+        (isPaper(c) ? '<div><span class="paperflag">PAPER MONEY — SIMULATED</span></div>' : "") +
+        '<div class="body">' + esc(c.body) + "</div>" +
+        (c.source ? '<div class="src">SOURCE — ' + esc(c.source) + (c.asOf ? " · as of " + esc(c.asOf) : "") + "</div>" : "");
+      slot.classList.add("on");
+      $$("#dots .dot").forEach((d, i) => {
+        d.className = "dot" + (i === idx ? " on" : i < idx ? " done" : "");
+      });
+    }
+    function goTo(i, resetElapsed) {
+      idx = Math.max(0, Math.min(cards.length - 1, i));
+      if (resetElapsed) {
+        elapsedInScene = 0;
+        totalElapsed = cards.slice(0, idx).reduce((a, c) => a + c.seconds, 0);
+      }
+      renderCard(cards[idx]);
+      paintClock();
+    }
+    function fmtT(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+    function paintClock() {
+      $("#clock").textContent = fmtT(totalElapsed) + " / " + fmtT(totalSeconds);
+      $("#progress-fill").style.width = (totalSeconds ? (totalElapsed / totalSeconds) * 100 : 0) + "%";
+    }
+    function tick(ts) {
+      if (!playing) return;
+      if (lastTick == null) lastTick = ts;
+      const dt = Math.min(0.25, (ts - lastTick) / 1000);
+      lastTick = ts;
+      elapsedInScene += dt; totalElapsed += dt;
+      if (elapsedInScene >= cards[idx].seconds) {
+        if (idx >= cards.length - 1) { setPlaying(false); totalElapsed = totalSeconds; paintClock(); return; }
+        idx++; elapsedInScene = 0; renderCard(cards[idx]);
+      }
+      paintClock();
+      raf = requestAnimationFrame(tick);
+    }
+    function setPlaying(p) {
+      playing = p;
+      $("#btn-play").textContent = p ? "❚❚ Pause" : "▶ Play";
+      if (p) { lastTick = null; raf = requestAnimationFrame(tick); }
+      else if (raf) cancelAnimationFrame(raf);
+    }
+
+    async function load() {
+      let reel;
+      try {
+        const r = await fetch("/reel.json", { cache: "no-store" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        reel = await r.json();
+      } catch (e) {
+        $("#scene-slot").innerHTML = '<div class="kicker">REEL UNAVAILABLE</div><h1>No reel on the shelf.</h1><div class="body err">The reel data file could not be loaded (' + esc(e.message) + '). Nothing is shown rather than a stale reel dressed as fresh — rerun scripts/build-reel.mjs to regenerate it.</div>';
+        $("#stamp-updated").textContent = "unavailable";
+        return;
+      }
+      cards = [reel.titleCard, ...(reel.scenes || []), reel.credits].filter(Boolean);
+      totalSeconds = cards.reduce((a, c) => a + (c.seconds || 5), 0);
+      $("#stamp-updated").textContent = new Date(reel.generatedAt).toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }) + " ET";
+      $("#stamp-window").textContent = reel.windowLabel || "last ~24 hours";
+      $("#stamp-runtime").textContent = totalSeconds + "s";
+      $("#stamp-scenes").textContent = cards.length + " (" + (reel.scenes || []).length + " story scenes)";
+      $("#dots").innerHTML = cards.map((c, i) => '<button type="button" class="dot" data-i="' + i + '" aria-label="Scene ' + (i + 1) + ": " + esc(c.kicker) + '"></button>').join("");
+      $$("#dots .dot").forEach((d) => d.addEventListener("click", () => { goTo(parseInt(d.getAttribute("data-i"), 10), true); }));
+      goTo(0, true);
+      if (!reduced) setPlaying(true); else setPlaying(false);
+    }
+
+    $("#btn-play").addEventListener("click", () => {
+      if (!playing && idx >= cards.length - 1 && totalElapsed >= totalSeconds) goTo(0, true);
+      setPlaying(!playing);
+    });
+    $("#btn-prev").addEventListener("click", () => goTo(idx - 1, true));
+    $("#btn-next").addEventListener("click", () => goTo(idx + 1, true));
+    $("#btn-restart").addEventListener("click", () => { goTo(0, true); setPlaying(true); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === " ") { e.preventDefault(); $("#btn-play").click(); }
+      if (e.key === "ArrowRight") goTo(idx + 1, true);
+      if (e.key === "ArrowLeft") goTo(idx - 1, true);
+    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && playing) setPlaying(false); });
+    load();
+  </script>
+</body>
+</html>
