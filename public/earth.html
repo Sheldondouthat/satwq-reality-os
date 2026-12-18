@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>The Whole Earth, Live, One Screen — God's Eye / Reality OS</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { background:#070b10; color:#e8eef4; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+         margin:0; padding:20px 16px 56px; line-height:1.45; }
+  header { max-width:1240px; margin:0 auto 16px; display:flex; flex-wrap:wrap; gap:12px; align-items:end; justify-content:space-between; }
+  h1 { font-size:26px; margin:0; letter-spacing:.01em; }
+  .sub { color:#9fb4c7; font-size:14px; margin-top:4px; max-width:720px; }
+  .clockbox { text-align:right; font-variant-numeric:tabular-nums; }
+  .clockbox .et { font-size:22px; font-weight:700; }
+  .clockbox .utc { color:#9fb4c7; font-size:13px; }
+  .bar { max-width:1240px; margin:0 auto 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .bar button { background:#12202e; color:#e8eef4; border:1px solid #274b63; border-radius:8px;
+                padding:8px 14px; font-size:14px; font-weight:600; cursor:pointer; }
+  .bar button:hover { background:#18334a; }
+  #summary { color:#9fb4c7; font-size:14px; }
+  .wall { max-width:1240px; margin:0 auto; display:grid; gap:14px;
+          grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .panel { background:#10161d; border:1px solid #22303d; border-radius:12px; padding:16px 18px; min-height:180px;
+           display:flex; flex-direction:column; }
+  .panel.wide { grid-column: span 2; }
+  @media (max-width: 760px) { .panel.wide { grid-column: span 1; } }
+  .p-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .p-head h2 { font-size:17px; margin:0; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#5a6b7a; flex:none; }
+  .dot.on { background:#3ddc84; box-shadow:0 0 6px #3ddc84; }
+  .dot.err { background:#ff6b57; box-shadow:0 0 6px #ff6b57; }
+  .dot.busy { background:#ffd97a; }
+  .p-body { flex:1; font-size:15px; }
+  .p-body ul { margin:6px 0; padding-left:18px; }
+  .p-body li { margin:3px 0; }
+  .big { font-size:34px; font-weight:700; line-height:1.1; }
+  .big small, .small { font-size:13px; color:#9fb4c7; font-weight:400; }
+  .kv { margin:4px 0; }
+  .warn { color:#ffd97a; }
+  .bad { color:#ff9d8a; }
+  .good { color:#9fe8bb; }
+  .chip { display:inline-block; margin-top:8px; padding:5px 11px; border-radius:999px; font-size:13px;
+          border:1px solid #274b63; background:#12202e; font-weight:600; }
+  .chip.caution { border-color:#8a6d2f; background:#241c0d; color:#ffd97a; }
+  .chip.flood { border-color:#a03a2a; background:#330f0a; color:#ffb4a3; }
+  .meta { border-top:1px solid #22303d; margin-top:12px; padding-top:8px; font-size:12.5px; color:#7d93a8;
+          display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+  .meta button { background:none; border:1px solid #274b63; color:#8ecbff; border-radius:6px;
+                 padding:2px 8px; font-size:12px; cursor:pointer; }
+  a { color:#8ecbff; }
+  .mosaic { position:relative; width:100%; aspect-ratio: 3 / 2.4; background:#0a0f16; border-radius:8px; overflow:hidden; }
+  .mosaic .cell { position:absolute; width:33.333%; height:33.333%; }
+  .mosaic img { position:absolute; inset:0; width:100%; height:100%; }
+  .mosaic .pin { position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%;
+                 background:#ffd97a; border:2px solid #0a0f16; box-shadow:0 0 8px #ffd97a; z-index:3; }
+  .mosaic .pinlab { position:absolute; z-index:3; color:#ffd97a; font-size:11px; font-weight:700;
+                    text-shadow:0 1px 3px #000; transform: translate(10px,-6px); }
+  .apodimg { max-width:100%; border-radius:8px; margin-top:8px; }
+  .foot { max-width:1240px; margin:26px auto 0; color:#7d93a8; font-size:13px; }
+  .unavail { color:#ffb4a3; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🌍 The Whole Earth, Live, One Screen</h1>
+    <div class="sub">God's Eye / Reality OS — satellite radar, earthquakes, the space station, the New River,
+      the sky and the sea, all from real public feeds on one wall. Every panel names its source and its fetch time.
+      A feed that fails says so — nothing here is ever simulated.</div>
+  </div>
+  <div class="clockbox">
+    <div class="et" id="clockET">—</div>
+    <div class="utc" id="clockUTC">—</div>
+  </div>
+</header>
+
+<div class="bar">
+  <button id="refreshAll" type="button">↻ Refresh all panels</button>
+  <span id="summary">Loading the Earth…</span>
+</div>
+
+<main class="wall" id="wall">
+
+  <!-- SATELLITE RADAR -->
+  <section class="panel wide" data-panel="radar">
+    <div class="p-head"><span class="dot" data-dot></span><h2>Satellite Weather — Live Radar, US East</h2></div>
+    <div class="p-body">
+      <div class="mosaic" id="radarMosaic" aria-label="Live precipitation radar mosaic centered on Pembroke, Virginia"></div>
+      <p class="kv small" id="radarTime">Fetching the latest radar frame…</p>
+    </div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://www.rainviewer.com/api.html" target="_blank" rel="noopener">Source: RainViewer (NOAA / national radar composite) · basemap © CARTO / OpenStreetMap</a></div>
+  </section>
+
+  <!-- ISS -->
+  <section class="panel" data-panel="iss">
+    <div class="p-head"><span class="dot" data-dot></span><h2>ISS — Where the Station Is Now</h2></div>
+    <div class="p-body" id="body-iss"><p>Fetching…</p></div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://wheretheiss.at/w/developer" target="_blank" rel="noopener">Source: Where the ISS At API</a></div>
+  </section>
+
+  <!-- EARTHQUAKES -->
+  <section class="panel" data-panel="quake">
+    <div class="p-head"><span class="dot" data-dot></span><h2>Earthquakes — M2.5+, Last 24 Hours</h2></div>
+    <div class="p-body" id="body-quake"><p>Fetching…</p></div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php" target="_blank" rel="noopener">Source: USGS Earthquake Hazards</a></div>
+  </section>
+
+  <!-- PEMBROKE WEATHER -->
+  <section class="panel" data-panel="wx">
+    <div class="p-head"><span class="dot" data-dot></span><h2>Weather — Pembroke, Virginia</h2></div>
+    <div class="p-body" id="body-wx"><p>Fetching…</p></div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Source: Open-Meteo</a></div>
+  </section>
+
+  <!-- NEW RIVER -->
+  <section class="panel" data-panel="river">
+    <div class="p-head"><span class="dot" data-dot></span><h2>New River at Glen Lyn, VA — Gauge 03176500</h2></div>
+    <div class="p-body" id="body-river"><p>Fetching…</p></div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://waterdata.usgs.gov/monitoring-location/03176500/" target="_blank" rel="noopener">Source: USGS WDFN via God's Eye /api/usgs-water-glen-lyn</a></div>
+  </section>
+
+  <!-- SKY -->
+  <section class="panel" data-panel="sky">
+    <div class="p-head"><span class="dot" data-dot></span><h2>The Sky over Pembroke — Sun &amp; NASA's Picture</h2></div>
+    <div class="p-body" id="body-sky"><p>Fetching…</p></div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://sunrise-sunset.org/api" target="_blank" rel="noopener">Source: sunrise-sunset.org</a> ·
+      <a href="https://api.nasa.gov/" target="_blank" rel="noopener">NASA APOD</a></div>
+  </section>
+
+  <!-- SEA STATE -->
+  <section class="panel" data-panel="sea">
+    <div class="p-head"><span class="dot" data-dot></span><h2>Sea State — Virginia Coast</h2></div>
+    <div class="p-body" id="body-sea"><p>Fetching…</p></div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Source: Open-Meteo Marine</a> ·
+      <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8638610" target="_blank" rel="noopener">NOAA CO-OPS Sewell's Point 8638610</a></div>
+  </section>
+
+  <!-- NWS ALERTS -->
+  <section class="panel" data-panel="alerts">
+    <div class="p-head"><span class="dot" data-dot></span><h2>Virginia Weather Alerts — NWS</h2></div>
+    <div class="p-body" id="body-alerts"><p>Fetching…</p></div>
+    <div class="meta"><button type="button" data-refresh>Refresh</button><span data-meta></span>
+      <a href="https://api.weather.gov/alerts/active?area=VA" target="_blank" rel="noopener">Source: National Weather Service (api.weather.gov)</a></div>
+  </section>
+
+</main>
+
+<p class="foot">
+  The Whole Earth wall — Dream Tier FIRST BUILD #1 for God's Eye / Reality OS, built Dec 18, 2026.
+  Every number above arrived from the named public feed at the named time; stale or failed feeds are labeled, never filled in.
+  River freshness law: the reading's own timestamp is the only clock that counts — past 1 h the Glen Lyn reading renders STALE.
+  Flood stage 15 ft is the official NWS stage for gauge 03176500; the 13 ft caution band is a local rule and is labeled as such.
+  · <a href="/river">The river floor</a> · <a href="/quantumalex">Quantumalex</a> · <a href="/">Front Door</a>
+</p>
+
+<script src="/ticker-wall.js" defer></script>
+<script>
+(function(){
+"use strict";
+var HOME = { lat: 37.3215, lon: -80.7678, name: "Pembroke, VA" };
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nowStamp(){ return new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
+function fmtET(d){ return new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",dateStyle:"medium",timeStyle:"short"}).format(d); }
+
+/* ---------- clock ---------- */
+function tickClock(){
+  var now = new Date();
+  $("clockET").textContent = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now) + " ET";
+  $("clockUTC").textContent = now.toISOString().replace("T"," ").slice(0,19) + " UTC";
+}
+tickClock(); setInterval(tickClock, 1000);
+
+/* ---------- panel plumbing ---------- */
+var panels = {};
+document.querySelectorAll("[data-panel]").forEach(function(sec){
+  var name = sec.getAttribute("data-panel");
+  panels[name] = { sec: sec, dot: sec.querySelector("[data-dot]"), meta: sec.querySelector("[data-meta]"), ok: null };
+  sec.querySelector("[data-refresh]").addEventListener("click", function(){ LOADERS[name](); });
+});
+function setState(name, ok, metaText){
+  var p = panels[name]; if(!p) return;
+  p.ok = ok;
+  p.dot.className = "dot " + (ok === true ? "on" : ok === false ? "err" : "busy");
+  if (metaText != null) p.meta.textContent = metaText;
+  updateSummary();
+}
+function updateSummary(){
+  var on=0, err=0, total=0;
+  Object.keys(panels).forEach(function(k){ total++; if(panels[k].ok===true)on++; if(panels[k].ok===false)err++; });
+  $("summary").textContent = "Right now: " + on + " of " + total + " panels showing live fetched data" +
+    (err ? ", " + err + " unavailable (labeled in place, never faked)" : "") + ".";
+}
+function failBody(bodyId, name){
+  setState(name, false, "Fetch failed " + nowStamp() + " — feed unavailable");
+  $(bodyId).innerHTML = '<p class="unavail">⚠ Feed unavailable — this panel could not be fetched from your network just now. ' +
+    'Nothing is simulated in its place; open the source link below to see it directly, or hit Refresh.</p>';
+}
+function getJSON(url){
+  return fetch(url).then(function(r){ if(!r.ok) throw new Error("http_"+r.status); return r.json(); });
+}
+
+/* ---------- radar mosaic (RainViewer) ---------- */
+function tileXY(lat, lon, z){
+  var n = Math.pow(2, z);
+  var x = Math.floor((lon + 180) / 360 * n);
+  var latRad = lat * Math.PI / 180;
+  var y = Math.floor((1 - Math.log(Math.tan(latRad) + 1/Math.cos(latRad)) / Math.PI) / 2 * n);
+  return { x: x, y: y };
+}
+function loadRadar(){
+  setState("radar", null, "Fetching…");
+  getJSON("https://api.rainviewer.com/public/weather-maps.json").then(function(wm){
+    var past = (wm.radar && wm.radar.past) || [];
+    if(!past.length) throw new Error("no_frames");
+    var frame = past[past.length - 1];
+    var z = 5, c = tileXY(HOME.lat, HOME.lon, z), host = wm.host, box = $("radarMosaic");
+    var html = "";
+    for (var dy=-1; dy<=1; dy++) for (var dx=-1; dx<=1; dx++){
+      var tx = c.x+dx, ty = c.y+dy, left = (dx+1)*33.333, top = (dy+1)*33.333;
+      html += '<div class="cell" style="left:'+left+'%;top:'+top+'%">' +
+        '<img alt="" loading="lazy" src="https://basemaps.cartocdn.com/dark_all/'+z+'/'+tx+'/'+ty+'.png">' +
+        '<img alt="" loading="lazy" src="'+host+frame.path+'/256/'+z+'/'+tx+'/'+ty+'/2/1_1.png">' +
+      '</div>';
+    }
+    // Home marker: fractional position of Pembroke inside the center tile.
+    var n = Math.pow(2, z);
+    var fx = ((HOME.lon + 180) / 360 * n) - c.x, fy = ((1 - Math.log(Math.tan(HOME.lat*Math.PI/180) + 1/Math.cos(HOME.lat*Math.PI/180)) / Math.PI) / 2 * n) - c.y;
+    html += '<span class="pin" style="left:'+((1+fx)*33.333)+'%;top:'+((1+fy)*33.333)+'%"></span>' +
+            '<span class="pinlab" style="left:'+((1+fx)*33.333)+'%;top:'+((1+fy)*33.333)+'%">'+esc(HOME.name)+'</span>';
+    box.innerHTML = html;
+    var when = new Date(frame.time * 1000);
+    $("radarTime").textContent = "Radar frame: " + fmtET(when) + " ET (" + when.toISOString().slice(11,16) + " UTC) — the newest composite RainViewer holds. Yellow pin: Pembroke, VA.";
+    setState("radar", true, "Fetched " + nowStamp() + " · frame " + when.toISOString().slice(11,16) + " UTC");
+  }).catch(function(){ setState("radar", false, "Fetch failed " + nowStamp() + " — feed unavailable");
+    $("radarTime").innerHTML = '<span class="unavail">⚠ Feed unavailable — radar could not be fetched just now. Nothing is simulated in its place.</span>'; });
+}
+
+/* ---------- ISS ---------- */
+function loadISS(){
+  setState("iss", null, "Fetching…");
+  getJSON("https://api.wheretheiss.at/v1/satellites/25544").then(function(j){
+    $("body-iss").innerHTML =
+      '<p class="kv"><span class="big">'+Number(j.latitude).toFixed(2)+'°</span> lat &nbsp; <span class="big">'+Number(j.longitude).toFixed(2)+'°</span> lon</p>' +
+      '<p class="kv"><b>Altitude:</b> '+Number(j.altitude).toFixed(0)+' km &nbsp; <b>Velocity:</b> '+Math.round(Number(j.velocity)).toLocaleString()+' km/h</p>' +
+      '<p class="kv small">Visibility: '+esc(j.visibility)+' · footprint diameter '+Number(j.footprint).toFixed(0)+' km. The station circles Earth about every 93 minutes; this panel re-fetches every 30 s.</p>';
+    setState("iss", true, "Fetched " + nowStamp());
+  }).catch(function(){ failBody("body-iss", "iss"); });
+}
+
+/* ---------- Earthquakes ---------- */
+function loadQuake(){
+  setState("quake", null, "Fetching…");
+  getJSON("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson").then(function(j){
+    var feats = (j.features || []).slice(0, 8);
+    if(!feats.length) throw new Error("empty");
+    var when = new Date(j.metadata.generated);
+    $("body-quake").innerHTML =
+      '<p class="kv"><span class="big">'+j.metadata.count+'</span> <small>earthquakes of M2.5+ in the last 24 hours</small></p><ul>' +
+      feats.map(function(f){ var p=f.properties; return '<li><b>M'+Number(p.mag).toFixed(1)+'</b> — '+esc(p.place)+' <span class="small">('+new Date(p.time).toLocaleTimeString()+')</span></li>'; }).join("") + '</ul>';
+    setState("quake", true, "USGS data generated " + when.toLocaleString() + " · fetched " + nowStamp());
+  }).catch(function(){ failBody("body-quake", "quake"); });
+}
+
+/* ---------- Pembroke weather ---------- */
+var WX_CODES = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Depositing rime fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",61:"Slight rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Slight snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Slight rain showers",81:"Rain showers",82:"Violent rain showers",85:"Snow showers",86:"Snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with hail"};
+function cToF(c){ return Math.round(c * 9/5 + 32); }
+function loadWX(){
+  setState("wx", null, "Fetching…");
+  getJSON("https://api.open-meteo.com/v1/forecast?latitude="+HOME.lat+"&longitude="+HOME.lon+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,pressure_msl,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FNew_York&forecast_days=1").then(function(j){
+    var c = j.current, d = j.daily;
+    $("body-wx").innerHTML =
+      '<p class="kv"><span class="big">'+cToF(c.temperature_2m)+'°F</span> <small>'+esc(WX_CODES[c.weather_code] || ("Code "+c.weather_code))+' · feels like '+cToF(c.apparent_temperature)+'°F</small></p>' +
+      '<p class="kv"><b>Wind:</b> '+Math.round(c.wind_speed_10m * 0.621)+' mph from '+Math.round(c.wind_direction_10m)+'° &nbsp; <b>Humidity:</b> '+c.relative_humidity_2m+'% &nbsp; <b>Pressure:</b> '+Math.round(c.pressure_msl)+' hPa</p>' +
+      '<p class="kv small">Today: high '+cToF(d.temperature_2m_max[0])+'°F · low '+cToF(d.temperature_2m_min[0])+'°F · rain chance up to '+(d.precipitation_probability_max[0]==null?"—":d.precipitation_probability_max[0]+'%')+'.</p>' +
+      '<p class="kv small">Station time: '+esc(String(c.time).replace("T"," "))+' ('+esc(j.timezone)+')</p>';
+    setState("wx", true, "Fetched " + nowStamp());
+  }).catch(function(){ failBody("body-wx", "wx"); });
+}
+
+/* ---------- New River at Glen Lyn (same-origin God's Eye API; WDFN upstream) ---------- */
+function loadRiver(){
+  setState("river", null, "Fetching…");
+  getJSON("/api/usgs-water-glen-lyn").then(function(j){
+    if (j.gageHeightFt == null && j.dischargeCfs == null) throw new Error("no_data");
+    var dataTime = j.dataTime ? new Date(j.dataTime) : null;
+    var ageS = (j.ageSeconds != null) ? j.ageSeconds : (dataTime ? Math.max(0,(Date.now()-dataTime.getTime())/1000) : null);
+    var stale = j.stale === true || (ageS != null && ageS > 3600);
+    var h = j.gageHeightFt, chipCls = "", state;
+    if (h == null) state = "River state: UNKNOWN — no gage height in this reading";
+    else if (h >= 15) { state = "River state: FLOOD STAGE — at or above the 15 ft NWS flood stage for this gauge"; chipCls = " flood"; }
+    else if (h >= 13) { state = "River state: CAUTION — at or above the 13 ft local caution rule (a local rule, not an official stage)"; chipCls = " caution"; }
+    else state = "River state: OK — below the 13 ft local caution rule and the 15 ft NWS flood stage";
+    $("body-river").innerHTML =
+      '<p class="kv"><span class="big">'+(h!=null?Number(h).toFixed(2):"—")+'</span> <small>ft gage height</small></p>' +
+      '<p class="kv" style="font-size:19px"><b>'+(j.dischargeCfs!=null?Number(j.dischargeCfs).toLocaleString():"—")+'</b> ft³/s streamflow</p>' +
+      (dataTime ? '<p class="kv small">Measured '+fmtET(dataTime)+' ET · '+esc(j.dataTime)+' UTC'+(ageS!=null?' · reading age '+Math.round(ageS/60)+' min':'')+'</p>' : '') +
+      (j.approvalStatus ? '<p class="kv small">'+esc(j.approvalStatus)+' data — subject to revision (USGS).</p>' : '') +
+      '<span class="chip'+chipCls+'">'+esc(stale ? "Last known state (STALE data): "+state : state)+'</span>' +
+      (stale ? '<p class="kv warn">STALE — this reading is past its 1 h max-age; it is shown labeled, never as live.</p>' : '');
+    setState("river", !stale, stale ? "STALE reading · fetched " + nowStamp() : "Fetched " + nowStamp());
+  }).catch(function(){ failBody("body-river", "river"); });
+}
+
+/* ---------- Sky: sun times + APOD ---------- */
+function loadSky(){
+  setState("sky", null, "Fetching…");
+  var sunDone = false, apodDone = false, sunOk = false, apodOk = false, html = { sun: "", apod: "" };
+  function done(){
+    if (!sunDone || !apodDone) return;
+    $("body-sky").innerHTML = html.sun + html.apod;
+    setState("sky", sunOk || apodOk, "Fetched " + nowStamp() + (sunOk && apodOk ? "" : " · one sky feed unavailable, labeled in place"));
+  }
+  getJSON("https://api.sunrise-sunset.org/json?lat="+HOME.lat+"&lng="+HOME.lon+"&formatted=0").then(function(j){
+    if (j.status !== "OK") throw new Error("sun_status");
+    var r = j.results, f = function(s){ return new Date(s).toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}); };
+    var dl = Math.round(Number(r.day_length)/60);
+    html.sun = '<p class="kv"><b>Sunrise:</b> '+f(r.sunrise)+' &nbsp; <b>Sunset:</b> '+f(r.sunset)+'</p>' +
+      '<p class="kv"><b>Day length:</b> '+Math.floor(dl/60)+' h '+(dl%60)+' min &nbsp; <b>Solar noon:</b> '+f(r.solar_noon)+'</p>';
+    sunOk = true;
+  }).catch(function(){ html.sun = '<p class="unavail">⚠ Sun-times feed unavailable just now — not simulated.</p>'; })
+    .then(function(){ sunDone = true; done(); });
+  getJSON("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY").then(function(j){
+    html.apod = '<p class="kv" style="margin-top:10px"><b>NASA picture of the day:</b> '+esc(j.title)+' <span class="small">('+esc(j.date)+')</span></p>' +
+      (j.media_type === "image" ? '<img class="apodimg" src="'+esc(j.url)+'" alt="'+esc(j.title)+'" loading="lazy">' :
+        '<p class="kv small"><a href="'+esc(j.url)+'" target="_blank" rel="noopener">Today\'s feature is a video — watch it at NASA ↗</a></p>') +
+      '<p class="kv small">'+esc((j.explanation||"").slice(0,220))+'…</p>';
+    apodOk = true;
+  }).catch(function(){ html.apod = '<p class="unavail" style="margin-top:10px">⚠ NASA APOD feed unavailable just now — not simulated.</p>'; })
+    .then(function(){ apodDone = true; done(); });
+}
+
+/* ---------- Sea state ---------- */
+function loadSea(){
+  setState("sea", null, "Fetching…");
+  var mDone=false, tDone=false, mOk=false, tOk=false, html={m:"",t:""};
+  function done(){
+    if(!mDone || !tDone) return;
+    $("body-sea").innerHTML = html.m + html.t;
+    setState("sea", mOk || tOk, "Fetched " + nowStamp() + ((mOk && tOk) ? "" : " · one sea feed unavailable, labeled in place"));
+  }
+  getJSON("https://marine-api.open-meteo.com/v1/marine?latitude=36.85&longitude=-75.98&current=wave_height,wave_direction,wave_period&forecast_days=1").then(function(j){
+    var c = j.current;
+    html.m = '<p class="kv"><span class="big">'+Number(c.wave_height).toFixed(1)+' m</span> <small>wave height off Virginia Beach</small></p>' +
+      '<p class="kv"><b>Wave direction:</b> '+Math.round(c.wave_direction)+'° &nbsp; <b>Period:</b> '+Number(c.wave_period).toFixed(1)+' s</p>' +
+      '<p class="kv small">Model point '+Number(j.latitude).toFixed(2)+'°, '+Number(j.longitude).toFixed(2)+'° · conditions time '+esc(String(c.time).replace("T"," "))+' UTC</p>';
+    mOk = true;
+  }).catch(function(){ html.m = '<p class="unavail">⚠ Marine feed unavailable just now — not simulated.</p>'; })
+    .then(function(){ mDone = true; done(); });
+  getJSON("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=8638610&product=water_level&datum=MLLW&time_zone=lst_ldt&units=english&format=json&application=godseye").then(function(j){
+    var d = (j.data || [])[0];
+    if(!d) throw new Error("no_tide");
+    html.t = '<p class="kv" style="margin-top:10px"><b>Sewell\'s Point tide gauge:</b> '+Number(d.v).toFixed(2)+' ft (MLLW)</p>' +
+      '<p class="kv small">Latest reading '+esc(d.t)+' local station time'+(d.q ? ' · qualifier '+esc(d.q)+' (p = preliminary)' : '')+'</p>';
+    tOk = true;
+  }).catch(function(){ html.t = '<p class="unavail" style="margin-top:10px">⚠ NOAA tide feed unavailable just now — not simulated.</p>'; })
+    .then(function(){ tDone = true; done(); });
+}
+
+/* ---------- NWS Virginia alerts ---------- */
+function loadAlerts(){
+  setState("alerts", null, "Fetching…");
+  getJSON("https://api.weather.gov/alerts/active?area=VA").then(function(j){
+    var feats = j.features || [];
+    if (!feats.length) {
+      $("body-alerts").innerHTML = '<p class="kv good"><b>No active NWS alerts for Virginia right now.</b></p>' +
+        '<p class="kv small">That is the feed\'s real answer — an empty list, fetched live, not a placeholder.</p>';
+    } else {
+      $("body-alerts").innerHTML = '<p class="kv"><span class="big">'+feats.length+'</span> <small>active alert'+(feats.length>1?"s":"")+' for Virginia</small></p><ul>' +
+        feats.slice(0,6).map(function(f){ var p=f.properties; return '<li><b>'+esc(p.event)+'</b> — '+esc(p.areaDesc||"")+' <span class="small">(severity: '+esc(p.severity||"unknown")+')</span></li>'; }).join("") + '</ul>';
+    }
+    setState("alerts", true, "Fetched " + nowStamp());
+  }).catch(function(){ failBody("body-alerts", "alerts"); });
+}
+
+var LOADERS = { radar: loadRadar, iss: loadISS, quake: loadQuake, wx: loadWX, river: loadRiver, sky: loadSky, sea: loadSea, alerts: loadAlerts };
+$("refreshAll").addEventListener("click", function(){ Object.keys(LOADERS).forEach(function(k){ LOADERS[k](); }); });
+Object.keys(LOADERS).forEach(function(k){ LOADERS[k](); });
+
+setInterval(function(){ if(!document.hidden) loadISS(); }, 30000);
+setInterval(function(){ if(!document.hidden){ loadRadar(); loadQuake(); loadAlerts(); } }, 300000);
+setInterval(function(){ if(!document.hidden){ loadRiver(); } }, 300000);
+setInterval(function(){ if(!document.hidden){ loadWX(); loadSea(); } }, 600000);
+setInterval(function(){ if(!document.hidden) loadSky(); }, 1800000);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) updateSummary(); });
+})();
+</script>
+</body>
+</html>
