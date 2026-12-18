@@ -49,11 +49,20 @@ function timingSafeEqual(a, b) {
 export async function verifyLogin(username, password) {
   const u = String(username == null ? '' : username).trim().toUpperCase();
   const p = String(password == null ? '' : password);
-  const [uh, ph] = await Promise.all([sha256hex(u), sha256hex(p)]);
+  const [uh, ph, phFold] = await Promise.all([
+    sha256hex(u),
+    sha256hex(p),
+    sha256hex(p.toLowerCase()),
+  ]);
   for (const acct of ACCOUNTS) {
-    if (timingSafeEqual(uh, acct.u) && timingSafeEqual(ph, acct.p)) {
-      return acct.id;
-    }
+    if (!timingSafeEqual(uh, acct.u)) continue;
+    if (timingSafeEqual(ph, acct.p)) return acct.id;
+    // Accounts flagged pFold (only letmein, added 2026-12-18 on
+    // Sheldon's order) match the password case-insensitively: their
+    // stored digest is of the lowercased password, so any
+    // capitalisation of the right word signs in. Unflagged accounts
+    // never take this branch — their passwords stay verbatim.
+    if (acct.pFold && timingSafeEqual(phFold, acct.p)) return acct.id;
   }
   return null;
 }

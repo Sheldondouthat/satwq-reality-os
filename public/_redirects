@@ -2,5 +2,9 @@
 # /api/* is served by the Pages Function (functions/api/[[path]].js);
 # everything else falls through to static dist/ with SPA fallback so
 # client-side routes resolve to the app shell.
+# Quantumalex (public standalone page, added 2026-12-18) — serve the
+# page file at the extensionless address too.
+/quantumalex /quantumalex.html 200
+/quantumalex/ /quantumalex.html 200
 # NOTE: keep this rule LAST — _redirects is first-match-wins.
 /* /index.html 200
