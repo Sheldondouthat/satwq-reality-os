@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-18",
-  "generated_at": "2026-12-18T18:37:55.985Z",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T11:16:06.884Z",
   "flags": [
     "M7.1 earthquake — East of Hokkaido, Japan"
   ],
   "counts": {
-    "quakes_global_m45": 13,
+    "quakes_global_m45": 19,
     "quakes_local_m25": 3,
     "biggest_quake_mag": 7.1,
     "gw_alerts_week": 0,
     "kp_latest": 1,
-    "kp_max_today": 1.67,
-    "aqi_max_today": 53,
-    "closest_neo_km": null,
-    "moon_illum_pct": 68,
+    "kp_max_today": 1,
+    "aqi_max_today": 29,
+    "closest_neo_km": 6411951,
+    "moon_illum_pct": 74,
     "space_headlines": 5,
     "local_outlets_live": 2
   }
