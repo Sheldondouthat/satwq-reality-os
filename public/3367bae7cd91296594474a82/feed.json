@@ -1,10 +1,26 @@
 {
- "generated_at": "2026-12-20T06:18:19.399641-05:00",
+ "generated_at": "2026-12-20T06:48:11.800109-05:00",
  "weather": {
   "grid": "RNK 51,68",
   "periods": [
    {
-    "name": "Today",
+    "name": "Overnight",
+    "start_local": "Dec 20, 2:00 AM",
+    "end_local": "Dec 20, 6:00 AM",
+    "temp": 22,
+    "unit": "F",
+    "short": "Mostly Clear",
+    "detailed": "Mostly clear, with a low around 22. Wind around 0 mph.",
+    "wind": "0 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 0,
+    "is_daytime": false
+   },
+   {
+    "name": "Sunday",
+    "start_local": "Dec 20, 6:00 AM",
+    "end_local": "Dec 20, 6:00 PM",
     "temp": 49,
     "unit": "F",
     "short": "Sunny",
@@ -16,7 +32,9 @@
     "is_daytime": true
    },
    {
-    "name": "Tonight",
+    "name": "Sunday Night",
+    "start_local": "Dec 20, 6:00 PM",
+    "end_local": "Dec 21, 6:00 AM",
     "temp": 32,
     "unit": "F",
     "short": "Clear",
@@ -29,6 +47,8 @@
    },
    {
     "name": "Monday",
+    "start_local": "Dec 21, 6:00 AM",
+    "end_local": "Dec 21, 6:00 PM",
     "temp": 52,
     "unit": "F",
     "short": "Sunny",
@@ -41,6 +61,8 @@
    },
    {
     "name": "Monday Night",
+    "start_local": "Dec 21, 6:00 PM",
+    "end_local": "Dec 22, 6:00 AM",
     "temp": 32,
     "unit": "F",
     "short": "Mostly Clear",
@@ -53,10 +75,12 @@
    },
    {
     "name": "Tuesday",
+    "start_local": "Dec 22, 6:00 AM",
+    "end_local": "Dec 22, 6:00 PM",
     "temp": 57,
     "unit": "F",
     "short": "Sunny",
-    "detailed": "Sunny, with a high near 57. Southeast wind 0 to 7 mph.",
+    "detailed": "Sunny, with a high near 57.",
     "wind": "SE 0 to 7 mph",
     "humidity": null,
     "dewpoint_f": null,
@@ -65,10 +89,12 @@
    },
    {
     "name": "Tuesday Night",
+    "start_local": "Dec 22, 6:00 PM",
+    "end_local": "Dec 23, 6:00 AM",
     "temp": 41,
     "unit": "F",
     "short": "Mostly Cloudy then Chance Light Rain",
-    "detailed": "A chance of rain after 1am. Mostly cloudy, with a low around 41. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible.",
+    "detailed": "A chance of rain after 1am. Mostly cloudy, with a low around 41. Chance of precipitation is 50%.",
     "wind": "SE 5 to 9 mph",
     "humidity": null,
     "dewpoint_f": null,
@@ -77,6 +103,8 @@
    },
    {
     "name": "Wednesday",
+    "start_local": "Dec 23, 6:00 AM",
+    "end_local": "Dec 23, 6:00 PM",
     "temp": 59,
     "unit": "F",
     "short": "Light Rain",
@@ -89,6 +117,8 @@
    },
    {
     "name": "Wednesday Night",
+    "start_local": "Dec 23, 6:00 PM",
+    "end_local": "Dec 24, 6:00 AM",
     "temp": 46,
     "unit": "F",
     "short": "Light Rain",
@@ -101,6 +131,8 @@
    },
    {
     "name": "Thursday",
+    "start_local": "Dec 24, 6:00 AM",
+    "end_local": "Dec 24, 6:00 PM",
     "temp": 52,
     "unit": "F",
     "short": "Light Rain",
@@ -113,6 +145,8 @@
    },
    {
     "name": "Thursday Night",
+    "start_local": "Dec 24, 6:00 PM",
+    "end_local": "Dec 25, 6:00 AM",
     "temp": 24,
     "unit": "F",
     "short": "Mostly Cloudy",
@@ -125,6 +159,8 @@
    },
    {
     "name": "Christmas Day",
+    "start_local": "Dec 25, 6:00 AM",
+    "end_local": "Dec 25, 6:00 PM",
     "temp": 39,
     "unit": "F",
     "short": "Mostly Sunny",
@@ -137,6 +173,8 @@
    },
    {
     "name": "Friday Night",
+    "start_local": "Dec 25, 6:00 PM",
+    "end_local": "Dec 26, 6:00 AM",
     "temp": 27,
     "unit": "F",
     "short": "Mostly Clear",
@@ -149,6 +187,8 @@
    },
    {
     "name": "Saturday",
+    "start_local": "Dec 26, 6:00 AM",
+    "end_local": "Dec 26, 6:00 PM",
     "temp": 50,
     "unit": "F",
     "short": "Mostly Sunny",
@@ -158,44 +198,44 @@
     "dewpoint_f": null,
     "precip_prob": 0,
     "is_daytime": true
-   },
-   {
-    "name": "Saturday Night",
-    "temp": 32,
-    "unit": "F",
-    "short": "Partly Cloudy",
-    "detailed": "Partly cloudy, with a low around 32.",
-    "wind": "W 2 mph",
-    "humidity": null,
-    "dewpoint_f": null,
-    "precip_prob": 14,
-    "is_daytime": false
    }
   ],
   "hourly": [
    {
+    "start": "2026-12-20T05:00:00-05:00",
+    "start_local": "5:00 AM",
+    "temp": 25,
+    "short": "Mostly Clear",
+    "precip_prob": 0,
+    "humidity": 75
+   },
+   {
     "start": "2026-12-20T06:00:00-05:00",
-    "temp": 26,
+    "start_local": "6:00 AM",
+    "temp": 24,
     "short": "Sunny",
     "precip_prob": 0,
-    "humidity": 71
+    "humidity": 75
    },
    {
     "start": "2026-12-20T07:00:00-05:00",
-    "temp": 26,
+    "start_local": "7:00 AM",
+    "temp": 24,
     "short": "Sunny",
     "precip_prob": 0,
-    "humidity": 70
+    "humidity": 76
    },
    {
     "start": "2026-12-20T08:00:00-05:00",
+    "start_local": "8:00 AM",
     "temp": 28,
     "short": "Sunny",
     "precip_prob": 0,
-    "humidity": 65
+    "humidity": 64
    },
    {
     "start": "2026-12-20T09:00:00-05:00",
+    "start_local": "9:00 AM",
     "temp": 33,
     "short": "Sunny",
     "precip_prob": 0,
@@ -203,6 +243,7 @@
    },
    {
     "start": "2026-12-20T10:00:00-05:00",
+    "start_local": "10:00 AM",
     "temp": 38,
     "short": "Sunny",
     "precip_prob": 0,
@@ -210,6 +251,7 @@
    },
    {
     "start": "2026-12-20T11:00:00-05:00",
+    "start_local": "11:00 AM",
     "temp": 40,
     "short": "Sunny",
     "precip_prob": 0,
@@ -217,27 +259,31 @@
    },
    {
     "start": "2026-12-20T12:00:00-05:00",
+    "start_local": "12:00 PM",
     "temp": 42,
-    "short": "Mostly Sunny",
+    "short": "Sunny",
     "precip_prob": 0,
     "humidity": 51
    },
    {
     "start": "2026-12-20T13:00:00-05:00",
+    "start_local": "1:00 PM",
     "temp": 45,
-    "short": "Partly Sunny",
+    "short": "Mostly Sunny",
     "precip_prob": 0,
     "humidity": 47
    },
    {
     "start": "2026-12-20T14:00:00-05:00",
+    "start_local": "2:00 PM",
     "temp": 47,
-    "short": "Mostly Sunny",
+    "short": "Sunny",
     "precip_prob": 0,
     "humidity": 44
    },
    {
     "start": "2026-12-20T15:00:00-05:00",
+    "start_local": "3:00 PM",
     "temp": 49,
     "short": "Sunny",
     "precip_prob": 0,
@@ -245,6 +291,7 @@
    },
    {
     "start": "2026-12-20T16:00:00-05:00",
+    "start_local": "4:00 PM",
     "temp": 47,
     "short": "Sunny",
     "precip_prob": 0,
@@ -252,6 +299,7 @@
    },
    {
     "start": "2026-12-20T17:00:00-05:00",
+    "start_local": "5:00 PM",
     "temp": 45,
     "short": "Sunny",
     "precip_prob": 0,
@@ -259,6 +307,7 @@
    },
    {
     "start": "2026-12-20T18:00:00-05:00",
+    "start_local": "6:00 PM",
     "temp": 44,
     "short": "Clear",
     "precip_prob": 0,
@@ -266,6 +315,7 @@
    },
    {
     "start": "2026-12-20T19:00:00-05:00",
+    "start_local": "7:00 PM",
     "temp": 42,
     "short": "Clear",
     "precip_prob": 0,
@@ -273,6 +323,7 @@
    },
    {
     "start": "2026-12-20T20:00:00-05:00",
+    "start_local": "8:00 PM",
     "temp": 41,
     "short": "Clear",
     "precip_prob": 0,
@@ -280,6 +331,7 @@
    },
    {
     "start": "2026-12-20T21:00:00-05:00",
+    "start_local": "9:00 PM",
     "temp": 40,
     "short": "Clear",
     "precip_prob": 0,
@@ -287,6 +339,7 @@
    },
    {
     "start": "2026-12-20T22:00:00-05:00",
+    "start_local": "10:00 PM",
     "temp": 39,
     "short": "Clear",
     "precip_prob": 0,
@@ -294,6 +347,7 @@
    },
    {
     "start": "2026-12-20T23:00:00-05:00",
+    "start_local": "11:00 PM",
     "temp": 39,
     "short": "Clear",
     "precip_prob": 0,
@@ -301,6 +355,7 @@
    },
    {
     "start": "2026-12-21T00:00:00-05:00",
+    "start_local": "12:00 AM",
     "temp": 38,
     "short": "Clear",
     "precip_prob": 0,
@@ -308,6 +363,7 @@
    },
    {
     "start": "2026-12-21T01:00:00-05:00",
+    "start_local": "1:00 AM",
     "temp": 38,
     "short": "Clear",
     "precip_prob": 0,
@@ -315,6 +371,7 @@
    },
    {
     "start": "2026-12-21T02:00:00-05:00",
+    "start_local": "2:00 AM",
     "temp": 37,
     "short": "Clear",
     "precip_prob": 0,
@@ -322,6 +379,7 @@
    },
    {
     "start": "2026-12-21T03:00:00-05:00",
+    "start_local": "3:00 AM",
     "temp": 37,
     "short": "Clear",
     "precip_prob": 0,
@@ -329,17 +387,11 @@
    },
    {
     "start": "2026-12-21T04:00:00-05:00",
+    "start_local": "4:00 AM",
     "temp": 36,
-    "short": "Clear",
+    "short": "Mostly Clear",
     "precip_prob": 0,
     "humidity": 65
-   },
-   {
-    "start": "2026-12-21T05:00:00-05:00",
-    "temp": 35,
-    "short": "Clear",
-    "precip_prob": 0,
-    "humidity": 70
    }
   ],
   "alerts": [],
@@ -349,25 +401,26 @@
    "unit": "F",
    "short": "",
    "wind": "0deg 0 mph",
-   "humidity": 80.231229428791,
-   "dewpoint_f": 19.4,
-   "pressure_inhg": 30.07,
+   "humidity": 85.956860751035,
+   "dewpoint_f": 21.0,
+   "pressure_inhg": null,
    "visibility_mi": 10.0,
-   "observed": "2026-12-20T10:35:00+00:00"
+   "observed": "2026-12-20T11:15:00+00:00",
+   "obs_local": "6:15 AM"
   }
  },
  "openmeteo": {
   "current": {
-   "time": "2026-12-20T06:15",
+   "time": "2026-12-20T06:45",
    "interval": 900,
-   "temperature_2m": 27.9,
-   "apparent_temperature": 19.7,
+   "temperature_2m": 27.7,
+   "apparent_temperature": 19.6,
    "relative_humidity_2m": 59,
-   "dew_point_2m": 15.4,
-   "surface_pressure": 950.3,
-   "wind_speed_10m": 9.4,
-   "wind_direction_10m": 193,
-   "wind_gusts_10m": 11.2,
+   "dew_point_2m": 15.2,
+   "surface_pressure": 950.6,
+   "wind_speed_10m": 8.7,
+   "wind_direction_10m": 198,
+   "wind_gusts_10m": 13.7,
    "cloud_cover": 0,
    "precipitation": 0.0
   },
@@ -385,28 +438,28 @@
     "2026-12-29"
    ],
    "temperature_2m_max": [
-    49.9,
+    50.0,
     54.0,
-    54.9,
-    58.0,
-    61.5,
-    41.6,
-    53.6,
-    46.3,
-    50.4,
-    40.1
+    54.3,
+    54.4,
+    59.0,
+    40.8,
+    51.0,
+    35.1,
+    38.8,
+    46.1
    ],
    "temperature_2m_min": [
     27.0,
     36.5,
-    36.5,
-    38.5,
-    29.4,
-    29.1,
-    31.1,
-    29.4,
-    28.3,
-    33.0
+    36.1,
+    38.4,
+    28.1,
+    27.7,
+    31.2,
+    27.0,
+    25.6,
+    30.2
    ],
    "precipitation_probability_max": [
     0,
@@ -424,13 +477,13 @@
     0.0,
     0.0,
     0.0,
-    16.4,
-    33.6,
+    11.1,
+    40.7,
     0.0,
+    0.1,
+    4.7,
     0.0,
-    0.6,
-    0.0,
-    13.7
+    0.0
    ],
    "sunrise": [
     "2026-12-20T07:32",
@@ -457,16 +510,16 @@
     "2026-12-29T17:13"
    ],
    "wind_speed_10m_max": [
-    13.3,
+    14.4,
     25.1,
-    14.0,
-    20.9,
-    21.1,
-    26.0,
-    7.9,
-    21.1,
-    4.4,
-    18.5
+    13.7,
+    19.1,
+    22.6,
+    26.2,
+    6.8,
+    23.8,
+    24.7,
+    8.2
    ]
   },
   "hourly": [
@@ -516,137 +569,137 @@
     "time": "2026-12-20T04:00"
    },
    {
-    "temperature_2m": 28.3,
+    "temperature_2m": 27.5,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 2.6,
-    "visibility": 32900.0,
+    "wind_speed_10m": 5.7,
+    "visibility": 27400.0,
     "weather_code": 0,
     "time": "2026-12-20T05:00"
    },
    {
-    "temperature_2m": 28.1,
+    "temperature_2m": 27.8,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 8.3,
-    "visibility": 31800.0,
+    "wind_speed_10m": 6.9,
+    "visibility": 29900.0,
     "weather_code": 0,
     "time": "2026-12-20T06:00"
    },
    {
-    "temperature_2m": 27.9,
+    "temperature_2m": 27.6,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 10.5,
-    "visibility": 30800.0,
+    "wind_speed_10m": 9.1,
+    "visibility": 31200.0,
     "weather_code": 0,
     "time": "2026-12-20T07:00"
    },
    {
-    "temperature_2m": 28.8,
+    "temperature_2m": 27.7,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 12.1,
-    "visibility": 30900.0,
+    "wind_speed_10m": 11.2,
+    "visibility": 28300.0,
     "weather_code": 0,
     "time": "2026-12-20T08:00"
    },
    {
-    "temperature_2m": 32.3,
+    "temperature_2m": 31.6,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 8.3,
-    "visibility": 31700.0,
+    "wind_speed_10m": 7.6,
+    "visibility": 29400.0,
     "weather_code": 0,
     "time": "2026-12-20T09:00"
    },
    {
-    "temperature_2m": 38.7,
+    "temperature_2m": 38.6,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 11.8,
-    "visibility": 36600.0,
+    "wind_speed_10m": 12.4,
+    "visibility": 35400.0,
     "weather_code": 0,
     "time": "2026-12-20T10:00"
    },
    {
-    "temperature_2m": 41.4,
+    "temperature_2m": 41.6,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 12.3,
-    "visibility": 38300.0,
-    "weather_code": 1,
+    "wind_speed_10m": 12.7,
+    "visibility": 37700.0,
+    "weather_code": 3,
     "time": "2026-12-20T11:00"
    },
    {
-    "temperature_2m": 44.2,
+    "temperature_2m": 44.6,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 13.3,
-    "visibility": 40100.0,
-    "weather_code": 0,
+    "wind_speed_10m": 13.4,
+    "visibility": 40700.0,
+    "weather_code": 2,
     "time": "2026-12-20T12:00"
    },
    {
-    "temperature_2m": 46.8,
+    "temperature_2m": 47.3,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 12.0,
-    "visibility": 45100.0,
+    "wind_speed_10m": 14.4,
+    "visibility": 47400.0,
     "weather_code": 3,
     "time": "2026-12-20T13:00"
    },
    {
-    "temperature_2m": 49.2,
+    "temperature_2m": 49.0,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 10.8,
-    "visibility": 49100.0,
+    "wind_speed_10m": 12.0,
+    "visibility": 51100.0,
     "weather_code": 3,
     "time": "2026-12-20T14:00"
    },
    {
-    "temperature_2m": 49.9,
+    "temperature_2m": 50.0,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 12.6,
-    "visibility": 48400.0,
-    "weather_code": 0,
+    "wind_speed_10m": 11.2,
+    "visibility": 52200.0,
+    "weather_code": 3,
     "time": "2026-12-20T15:00"
    },
    {
-    "temperature_2m": 48.7,
+    "temperature_2m": 48.8,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 12.0,
-    "visibility": 45500.0,
+    "wind_speed_10m": 11.2,
+    "visibility": 44800.0,
     "weather_code": 0,
     "time": "2026-12-20T16:00"
    },
    {
-    "temperature_2m": 43.9,
+    "temperature_2m": 44.1,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 8.7,
-    "visibility": 37000.0,
+    "wind_speed_10m": 8.2,
+    "visibility": 35700.0,
     "weather_code": 0,
     "time": "2026-12-20T17:00"
    },
    {
-    "temperature_2m": 41.4,
+    "temperature_2m": 40.9,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 10.4,
-    "visibility": 37800.0,
+    "wind_speed_10m": 9.4,
+    "visibility": 32600.0,
     "weather_code": 0,
     "time": "2026-12-20T18:00"
    },
    {
-    "temperature_2m": 40.0,
+    "temperature_2m": 39.5,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 10.3,
-    "visibility": 43400.0,
+    "wind_speed_10m": 9.4,
+    "visibility": 38000.0,
     "weather_code": 0,
     "time": "2026-12-20T19:00"
    },
@@ -654,35 +707,35 @@
     "temperature_2m": 37.8,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 8.0,
-    "visibility": 41200.0,
+    "wind_speed_10m": 8.2,
+    "visibility": 39700.0,
     "weather_code": 0,
     "time": "2026-12-20T20:00"
    },
    {
-    "temperature_2m": 38.2,
+    "temperature_2m": 37.1,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 4.4,
-    "visibility": 46800.0,
+    "wind_speed_10m": 6.3,
+    "visibility": 41700.0,
     "weather_code": 0,
     "time": "2026-12-20T21:00"
+   },
+   {
+    "temperature_2m": 38.6,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 3.6,
+    "visibility": 47900.0,
+    "weather_code": 0,
+    "time": "2026-12-20T22:00"
    },
    {
     "temperature_2m": 38.8,
     "precipitation_probability": 0,
     "precipitation": 0.0,
-    "wind_speed_10m": 6.1,
-    "visibility": 50000.0,
-    "weather_code": 0,
-    "time": "2026-12-20T22:00"
-   },
-   {
-    "temperature_2m": 38.0,
-    "precipitation_probability": 0,
-    "precipitation": 0.0,
-    "wind_speed_10m": 5.1,
-    "visibility": 43600.0,
+    "wind_speed_10m": 4.0,
+    "visibility": 48700.0,
     "weather_code": 0,
     "time": "2026-12-20T23:00"
    },
@@ -894,7 +947,7 @@
     "time": "2026-12-21T22:00"
    },
    {
-    "temperature_2m": 39.7,
+    "temperature_2m": 39.6,
     "precipitation_probability": 0,
     "precipitation": 0.0,
     "wind_speed_10m": 2.4,
@@ -919,9 +972,9 @@
    "5.0-5.9": 3,
    "6.0+": 0
   },
-  "week_count": 425,
+  "week_count": 424,
   "bands_week": {
-   "2.5-3.9": 270,
+   "2.5-3.9": 269,
    "4.0-4.9": 121,
    "5.0-5.9": 33,
    "6.0+": 1
@@ -929,12 +982,16 @@
   "largest_day": {
    "mag": 5.8,
    "place": "South Sandwich Islands region",
-   "title": "M 5.8 - South Sandwich Islands region"
+   "title": "M 5.8 - South Sandwich Islands region",
+   "time": 1797728418662,
+   "time_local": "Dec 19, 8:00 PM"
   },
   "nearest_day": {
    "mag": 4.8,
    "place": "43 km S of Guisa, Cuba",
-   "dist_mi": 1228
+   "dist_mi": 1228,
+   "time": 1797726764682,
+   "time_local": "Dec 19, 7:32 PM"
   }
  },
  "aqi": {
@@ -951,92 +1008,92 @@
   {
    "sym": "BTC",
    "name": "Bitcoin",
-   "price": 46403,
-   "chg24": -1.61957,
+   "price": 46492,
+   "chg24": -1.48376,
    "chg7d": -3.8314,
-   "mcap": 933840961464,
-   "vol24": 14496115013,
+   "mcap": 935623641499,
+   "vol24": 14490933342,
    "ath": 126080,
-   "ath_dist_pct": -63.19521,
+   "ath_dist_pct": -63.12495,
    "rank": 1
   },
   {
    "sym": "ETH",
    "name": "Ethereum",
-   "price": 1547.24,
-   "chg24": -1.26302,
+   "price": 1551.14,
+   "chg24": -0.91143,
    "chg7d": 4.0544,
-   "mcap": 189258851653,
-   "vol24": 5389794773,
+   "mcap": 189735328983,
+   "vol24": 5392581293,
    "ath": 4946.05,
-   "ath_dist_pct": -68.71764,
+   "ath_dist_pct": -68.63888,
    "rank": 2
   },
   {
    "sym": "USDT",
    "name": "Tether",
-   "price": 0.999476,
-   "chg24": 0.01473,
+   "price": 0.999498,
+   "chg24": 0.01609,
    "chg7d": -0.0172,
-   "mcap": 170083418348,
-   "vol24": 22780668622,
+   "mcap": 170087205210,
+   "vol24": 22747946104,
    "ath": 1.32,
-   "ath_dist_pct": -24.45926,
+   "ath_dist_pct": -24.45758,
    "rank": 3
   },
   {
    "sym": "USDC",
    "name": "USDC",
-   "price": 0.999711,
-   "chg24": 0.00146,
+   "price": 0.99973,
+   "chg24": 0.003,
    "chg7d": -0.0089,
-   "mcap": 69351238026,
-   "vol24": 5282482528,
+   "mcap": 69352470298,
+   "vol24": 5244350768,
    "ath": 1.043,
-   "ath_dist_pct": -4.19307,
+   "ath_dist_pct": -4.19127,
    "rank": 4
   },
   {
    "sym": "BNB",
    "name": "BNB",
-   "price": 451.02,
-   "chg24": -0.95841,
+   "price": 451.39,
+   "chg24": -0.82376,
    "chg7d": -0.5548,
-   "mcap": 59312654040,
-   "vol24": 240550485,
+   "mcap": 59361732028,
+   "vol24": 241524780,
    "ath": 1369.99,
-   "ath_dist_pct": -67.07873,
+   "ath_dist_pct": -67.05149,
    "rank": 5
   },
   {
    "sym": "XRP",
    "name": "XRP",
-   "price": 0.782573,
-   "chg24": -1.91188,
+   "price": 0.783403,
+   "chg24": -1.93649,
    "chg7d": -0.6527,
-   "mcap": 49886404267,
-   "vol24": 786670142,
+   "mcap": 49939318890,
+   "vol24": 803179864,
    "ath": 3.65,
-   "ath_dist_pct": -78.53834,
+   "ath_dist_pct": -78.51557,
    "rank": 6
   },
   {
    "sym": "SOL",
    "name": "Solana",
-   "price": 59.79,
-   "chg24": -0.23124,
+   "price": 59.86,
+   "chg24": -0.61235,
    "chg7d": 2.8121,
-   "mcap": 35628778048,
-   "vol24": 1564106086,
+   "mcap": 35668356643,
+   "vol24": 1528188544,
    "ath": 293.31,
-   "ath_dist_pct": -79.61416,
+   "ath_dist_pct": -79.59151,
    "rank": 7
   },
   {
    "sym": "FIGR_HELOC",
    "name": "Figure Heloc",
    "price": 1.065,
-   "chg24": 4.00563,
+   "chg24": 4.00575,
    "chg7d": 0.0054,
    "mcap": 30386997043,
    "vol24": 4518428,
@@ -1047,265 +1104,265 @@
   {
    "sym": "TRX",
    "name": "TRON",
-   "price": 0.280667,
-   "chg24": -0.86228,
+   "price": 0.281166,
+   "chg24": -0.57401,
    "chg7d": 2.2286,
-   "mcap": 26689590573,
-   "vol24": 186531811,
+   "mcap": 26737054689,
+   "vol24": 196064319,
    "ath": 0.431288,
-   "ath_dist_pct": -34.9236,
+   "ath_dist_pct": -34.80787,
    "rank": 9
   },
   {
    "sym": "HYPE",
    "name": "Hyperliquid",
-   "price": 66.24,
-   "chg24": -0.39286,
+   "price": 66.35,
+   "chg24": 0.07447,
    "chg7d": 8.2599,
-   "mcap": 15588347701,
-   "vol24": 423811012,
+   "mcap": 15613487391,
+   "vol24": 425564471,
    "ath": 97.96,
-   "ath_dist_pct": -32.38035,
+   "ath_dist_pct": -32.27113,
    "rank": 10
   },
   {
    "sym": "ZEC",
    "name": "Zcash",
-   "price": 669.25,
-   "chg24": -1.40854,
+   "price": 671.17,
+   "chg24": -0.45357,
    "chg7d": -8.3055,
-   "mcap": 11444640431,
-   "vol24": 271678892,
+   "mcap": 11477587856,
+   "vol24": 272283455,
    "ath": 3191.93,
-   "ath_dist_pct": -79.03312,
+   "ath_dist_pct": -78.97276,
    "rank": 11
   },
   {
    "sym": "LEO",
    "name": "LEO Token",
-   "price": 8.92,
-   "chg24": -0.62351,
+   "price": 8.89,
+   "chg24": -0.91021,
    "chg7d": -7.6038,
-   "mcap": 8201249772,
-   "vol24": 986467,
+   "mcap": 8179525794,
+   "vol24": 986939,
    "ath": 10.61,
-   "ath_dist_pct": -15.99351,
+   "ath_dist_pct": -16.21603,
    "rank": 12
   },
   {
    "sym": "DOGE",
    "name": "Dogecoin",
-   "price": 0.050035,
-   "chg24": -0.74821,
+   "price": 0.050074,
+   "chg24": -0.25242,
    "chg7d": 2.3279,
-   "mcap": 7865686773,
-   "vol24": 262854565,
+   "mcap": 7871797637,
+   "vol24": 260384731,
    "ath": 0.731578,
-   "ath_dist_pct": -93.16071,
+   "ath_dist_pct": -93.1554,
    "rank": 13
   },
   {
    "sym": "USDS",
    "name": "USDS",
    "price": 1.0,
-   "chg24": 0.03971,
+   "chg24": 0.02364,
    "chg7d": 0.0446,
-   "mcap": 7497919268,
-   "vol24": 82242156,
+   "mcap": 7497646710,
+   "vol24": 81013299,
    "ath": 1.057,
-   "ath_dist_pct": -5.39397,
+   "ath_dist_pct": -5.40059,
    "rank": 14
   },
   {
    "sym": "XMR",
    "name": "Monero",
-   "price": 373.53,
-   "chg24": 2.81515,
+   "price": 373.1,
+   "chg24": 0.49805,
    "chg7d": 9.0447,
-   "mcap": 7039641083,
-   "vol24": 39661062,
+   "mcap": 7031661501,
+   "vol24": 39614632,
    "ath": 797.73,
-   "ath_dist_pct": -53.17641,
+   "ath_dist_pct": -53.22952,
    "rank": 15
   },
   {
    "sym": "LINK",
    "name": "Chainlink",
-   "price": 7.92,
-   "chg24": -1.00485,
+   "price": 7.91,
+   "chg24": -0.81425,
    "chg7d": 8.6911,
-   "mcap": 6159440059,
-   "vol24": 97726554,
+   "mcap": 6158396014,
+   "vol24": 98060984,
    "ath": 52.7,
-   "ath_dist_pct": -84.9781,
+   "ath_dist_pct": -84.98064,
    "rank": 16
   },
   {
    "sym": "WBT",
    "name": "WhiteBIT Coin",
-   "price": 48.64,
-   "chg24": -1.67325,
+   "price": 48.75,
+   "chg24": -1.45444,
    "chg7d": -2.2449,
-   "mcap": 5763663982,
-   "vol24": 76982331,
+   "mcap": 5777226298,
+   "vol24": 77568476,
    "ath": 87.91,
-   "ath_dist_pct": -44.67574,
+   "ath_dist_pct": -44.54556,
    "rank": 17
   },
   {
    "sym": "ADA",
    "name": "Cardano",
-   "price": 0.132142,
-   "chg24": -2.3428,
+   "price": 0.132292,
+   "chg24": -2.34823,
    "chg7d": 5.5078,
-   "mcap": 4969784442,
-   "vol24": 154025273,
+   "mcap": 4975420816,
+   "vol24": 152703509,
    "ath": 3.09,
-   "ath_dist_pct": -95.71928,
+   "ath_dist_pct": -95.71442,
    "rank": 18
   },
   {
    "sym": "USDE",
    "name": "Ethena USDe",
-   "price": 0.999629,
-   "chg24": 0.00572,
+   "price": 0.999692,
+   "chg24": 0.01116,
    "chg7d": 0.0008,
-   "mcap": 4788945772,
-   "vol24": 10859568,
+   "mcap": 4789246802,
+   "vol24": 12019157,
    "ath": 1.034,
-   "ath_dist_pct": -3.32632,
+   "ath_dist_pct": -3.32024,
    "rank": 19
+  },
+  {
+   "sym": "XLM",
+   "name": "Stellar",
+   "price": 0.118406,
+   "chg24": -1.73054,
+   "chg7d": -6.2176,
+   "mcap": 4223602933,
+   "vol24": 65430167,
+   "ath": 0.875563,
+   "ath_dist_pct": -86.47657,
+   "rank": 20
   },
   {
    "sym": "DAI",
    "name": "Dai",
    "price": 1.0,
-   "chg24": 0.00172,
+   "chg24": 0.00081,
    "chg7d": 0.0452,
-   "mcap": 4217867687,
-   "vol24": 57053184,
+   "mcap": 4217723740,
+   "vol24": 50728985,
    "ath": 1.22,
-   "ath_dist_pct": -17.9576,
-   "rank": 20
-  },
-  {
-   "sym": "XLM",
-   "name": "Stellar",
-   "price": 0.117551,
-   "chg24": -2.13263,
-   "chg7d": -6.2176,
-   "mcap": 4193085926,
-   "vol24": 65288126,
-   "ath": 0.875563,
-   "ath_dist_pct": -86.57428,
+   "ath_dist_pct": -17.9604,
    "rank": 21
   },
   {
    "sym": "BCH",
    "name": "Bitcoin Cash",
-   "price": 183.02,
-   "chg24": -1.42608,
+   "price": 183.54,
+   "chg24": -1.2384,
    "chg7d": -2.5441,
-   "mcap": 3684720160,
-   "vol24": 77981655,
+   "mcap": 3695198465,
+   "vol24": 78258348,
    "ath": 3785.82,
-   "ath_dist_pct": -95.16565,
+   "ath_dist_pct": -95.1519,
    "rank": 22
   },
   {
    "sym": "LTC",
    "name": "Litecoin",
-   "price": 42.81,
-   "chg24": -1.12981,
+   "price": 42.8,
+   "chg24": -1.16643,
    "chg7d": 5.255,
-   "mcap": 3336766552,
-   "vol24": 161938825,
+   "mcap": 3336203693,
+   "vol24": 163117958,
    "ath": 410.26,
-   "ath_dist_pct": -89.56645,
+   "ath_dist_pct": -89.5682,
    "rank": 23
   },
   {
    "sym": "NEAR",
    "name": "NEAR Protocol",
    "price": 2.36,
-   "chg24": -2.63402,
+   "chg24": -2.52393,
    "chg7d": -6.5416,
-   "mcap": 3097559135,
-   "vol24": 208294873,
+   "mcap": 3105581068,
+   "vol24": 204537145,
    "ath": 20.44,
-   "ath_dist_pct": -88.47344,
+   "ath_dist_pct": -88.44359,
    "rank": 24
   },
   {
    "sym": "CC",
    "name": "Canton",
-   "price": 0.076284,
-   "chg24": -2.91263,
+   "price": 0.076442,
+   "chg24": -2.91489,
    "chg7d": 9.0444,
-   "mcap": 3070654373,
-   "vol24": 4003310,
+   "mcap": 3077018420,
+   "vol24": 3648888,
    "ath": 0.194152,
-   "ath_dist_pct": -60.709,
+   "ath_dist_pct": -60.62757,
    "rank": 25
   },
   {
    "sym": "RLUSD",
    "name": "Ripple USD",
-   "price": 0.999728,
-   "chg24": -0.01256,
+   "price": 0.999843,
+   "chg24": -0.00774,
    "chg7d": -0.0036,
-   "mcap": 3066268206,
-   "vol24": 247644971,
+   "mcap": 3066621499,
+   "vol24": 222705385,
    "ath": 1.073,
-   "ath_dist_pct": -6.81293,
+   "ath_dist_pct": -6.8022,
    "rank": 26
   },
   {
    "sym": "XAUT",
    "name": "Tether Gold",
-   "price": 3635.25,
-   "chg24": -0.16017,
+   "price": 3635.62,
+   "chg24": -0.18885,
    "chg7d": -1.8961,
-   "mcap": 2940896486,
-   "vol24": 34850740,
+   "mcap": 2941195166,
+   "vol24": 36936448,
    "ath": 5504.62,
-   "ath_dist_pct": -33.95999,
+   "ath_dist_pct": -33.95329,
    "rank": 27
   },
   {
    "sym": "UNI",
    "name": "Uniswap",
-   "price": 4.51,
-   "chg24": 0.53607,
+   "price": 4.5,
+   "chg24": 0.9527,
    "chg7d": 12.1946,
-   "mcap": 2729971376,
-   "vol24": 198498073,
+   "mcap": 2727846662,
+   "vol24": 197181526,
    "ath": 44.92,
-   "ath_dist_pct": -89.96518,
+   "ath_dist_pct": -89.97299,
    "rank": 28
   },
   {
    "sym": "AVAX",
    "name": "Avalanche",
-   "price": 6.03,
-   "chg24": -2.35205,
+   "price": 6.04,
+   "chg24": -2.08816,
    "chg7d": 2.819,
-   "mcap": 2696022301,
-   "vol24": 92961513,
+   "mcap": 2698766534,
+   "vol24": 89031621,
    "ath": 144.96,
-   "ath_dist_pct": -95.83967,
+   "ath_dist_pct": -95.83543,
    "rank": 29
   },
   {
    "sym": "USDG",
    "name": "Global Dollar",
    "price": 1.0,
-   "chg24": 0.00555,
+   "chg24": 0.00121,
    "chg7d": 0.0009,
-   "mcap": 2584694844,
-   "vol24": 140957214,
+   "mcap": 2584872032,
+   "vol24": 139340388,
    "ath": 1.65,
-   "ath_dist_pct": -39.55784,
+   "ath_dist_pct": -39.55604,
    "rank": 30
   },
   {
@@ -1324,37 +1381,25 @@
    "sym": "PYUSD",
    "name": "PayPal USD",
    "price": 1.0,
-   "chg24": 0.03386,
+   "chg24": 0.01897,
    "chg7d": 0.0416,
-   "mcap": 2518710343,
-   "vol24": 21059532,
+   "mcap": 2518548871,
+   "vol24": 20718160,
    "ath": 1.021,
-   "ath_dist_pct": -2.0038,
+   "ath_dist_pct": -2.01008,
    "rank": 32
   },
   {
    "sym": "SUI",
    "name": "Sui",
-   "price": 0.593648,
-   "chg24": -3.73936,
+   "price": 0.593999,
+   "chg24": -3.97626,
    "chg7d": 0.7831,
-   "mcap": 2469364125,
-   "vol24": 202129159,
+   "mcap": 2470821529,
+   "vol24": 202242943,
    "ath": 5.35,
-   "ath_dist_pct": -88.89664,
+   "ath_dist_pct": -88.89009,
    "rank": 33
-  },
-  {
-   "sym": "USDY",
-   "name": "Ondo US Dollar Yield",
-   "price": 1.16,
-   "chg24": 0.04921,
-   "chg7d": 0.1231,
-   "mcap": 2381345422,
-   "vol24": 2245917,
-   "ath": 1.26,
-   "ath_dist_pct": -8.39151,
-   "rank": 34
   },
   {
    "sym": "BUIDL",
@@ -1366,6 +1411,18 @@
    "vol24": 0.0,
    "ath": 1.0,
    "ath_dist_pct": 0.0,
+   "rank": 34
+  },
+  {
+   "sym": "USDY",
+   "name": "Ondo US Dollar Yield",
+   "price": 1.16,
+   "chg24": 0.03249,
+   "chg7d": 0.1231,
+   "mcap": 2380727394,
+   "vol24": 2247750,
+   "ath": 1.26,
+   "ath_dist_pct": -8.41528,
    "rank": 35
   },
   {
@@ -1383,170 +1440,170 @@
   {
    "sym": "GRAM",
    "name": "Gram (prev. Toncoin)",
-   "price": 0.755937,
-   "chg24": -0.38047,
+   "price": 0.758514,
+   "chg24": -0.0458,
    "chg7d": -3.4279,
-   "mcap": 2212576368,
-   "vol24": 21423190,
+   "mcap": 2220125232,
+   "vol24": 21657941,
    "ath": 8.25,
-   "ath_dist_pct": -90.84113,
+   "ath_dist_pct": -90.80992,
    "rank": 37
   },
   {
    "sym": "HBAR",
    "name": "Hedera",
-   "price": 0.04759422,
-   "chg24": -2.30036,
+   "price": 0.04757905,
+   "chg24": -2.22312,
    "chg7d": -0.3704,
-   "mcap": 2110770232,
-   "vol24": 45771429,
+   "mcap": 2110097362,
+   "vol24": 45281878,
    "ath": 0.569229,
-   "ath_dist_pct": -91.63883,
+   "ath_dist_pct": -91.64149,
    "rank": 38
   },
   {
    "sym": "TAO",
    "name": "Bittensor",
-   "price": 172.81,
-   "chg24": -3.7457,
+   "price": 173.2,
+   "chg24": -4.26734,
    "chg7d": 14.6365,
-   "mcap": 2027569237,
-   "vol24": 88949680,
+   "mcap": 2032180822,
+   "vol24": 87292899,
    "ath": 757.6,
-   "ath_dist_pct": -77.19023,
+   "ath_dist_pct": -77.13835,
    "rank": 39
   },
   {
    "sym": "USD1",
    "name": "USD1",
-   "price": 0.998823,
-   "chg24": 0.00624,
+   "price": 0.99882,
+   "chg24": 0.01092,
    "chg7d": 0.0152,
-   "mcap": 1979478193,
-   "vol24": 256468522,
+   "mcap": 1979471055,
+   "vol24": 249589008,
    "ath": 1.048,
-   "ath_dist_pct": -4.68627,
+   "ath_dist_pct": -4.68662,
    "rank": 40
   },
   {
    "sym": "SHIB",
    "name": "Shiba Inu",
    "price": 3.22e-06,
-   "chg24": -3.09864,
+   "chg24": -3.07013,
    "chg7d": -1.0034,
-   "mcap": 1897724076,
-   "vol24": 32228359,
+   "mcap": 1899289736,
+   "vol24": 32949165,
    "ath": 8.616e-05,
-   "ath_dist_pct": -96.26197,
+   "ath_dist_pct": -96.25889,
    "rank": 41
   },
   {
    "sym": "QNT",
    "name": "Quant",
-   "price": 122.74,
-   "chg24": 0.11965,
+   "price": 122.65,
+   "chg24": -0.68798,
    "chg7d": 3.137,
-   "mcap": 1786609886,
-   "vol24": 29381538,
+   "mcap": 1785310077,
+   "vol24": 30979347,
    "ath": 427.42,
-   "ath_dist_pct": -71.28392,
+   "ath_dist_pct": -71.30482,
    "rank": 42
   },
   {
    "sym": "U",
    "name": "United Stables",
-   "price": 0.999983,
-   "chg24": 0.0321,
+   "price": 0.99999,
+   "chg24": 0.02268,
    "chg7d": -0.0026,
-   "mcap": 1780615441,
-   "vol24": 120850045,
+   "mcap": 1780626324,
+   "vol24": 123034056,
    "ath": 1.008,
-   "ath_dist_pct": -0.77353,
+   "ath_dist_pct": -0.77293,
    "rank": 43
   },
   {
    "sym": "CRO",
    "name": "Cronos",
-   "price": 0.03318089,
-   "chg24": -4.94326,
+   "price": 0.03322978,
+   "chg24": -4.94208,
    "chg7d": -1.425,
-   "mcap": 1764250887,
-   "vol24": 5308477,
+   "mcap": 1766851426,
+   "vol24": 5304846,
    "ath": 0.891544,
-   "ath_dist_pct": -96.27827,
+   "ath_dist_pct": -96.27278,
    "rank": 44
-  },
-  {
-   "sym": "BTW",
-   "name": "Bitway",
-   "price": 2.4,
-   "chg24": -33.24556,
-   "chg7d": -44.2988,
-   "mcap": 1722869888,
-   "vol24": 15138455,
-   "ath": 5.11,
-   "ath_dist_pct": -53.07867,
-   "rank": 45
   },
   {
    "sym": "PEPE",
    "name": "Pepe",
-   "price": 4.07e-06,
-   "chg24": -2.83404,
+   "price": 4.08e-06,
+   "chg24": -2.43566,
    "chg7d": 12.723,
-   "mcap": 1712974287,
-   "vol24": 179757531,
+   "mcap": 1717374879,
+   "vol24": 178348152,
    "ath": 2.803e-05,
-   "ath_dist_pct": -85.47241,
-   "rank": 46
+   "ath_dist_pct": -85.43508,
+   "rank": 45
   },
   {
    "sym": "ENA",
    "name": "Ethena",
-   "price": 0.125506,
-   "chg24": 1.9968,
+   "price": 0.12523,
+   "chg24": 2.07716,
    "chg7d": 24.5591,
-   "mcap": 1706102132,
-   "vol24": 378504314,
+   "mcap": 1702338699,
+   "vol24": 376595428,
    "ath": 1.52,
-   "ath_dist_pct": -91.7305,
-   "rank": 47
+   "ath_dist_pct": -91.74874,
+   "rank": 46
   },
   {
    "sym": "OKB",
    "name": "OKB",
-   "price": 80.84,
-   "chg24": -1.28748,
+   "price": 81.04,
+   "chg24": -1.01877,
    "chg7d": -6.4536,
-   "mcap": 1697669302,
-   "vol24": 10461073,
+   "mcap": 1701843511,
+   "vol24": 10509326,
    "ath": 228.74,
-   "ath_dist_pct": -64.65786,
-   "rank": 48
+   "ath_dist_pct": -64.57097,
+   "rank": 47
   },
   {
    "sym": "USDF",
    "name": "Falcon USD",
    "price": 0.995838,
-   "chg24": -0.00056,
+   "chg24": -0.00423,
    "chg7d": -0.0217,
-   "mcap": 1621072809,
-   "vol24": 403698,
+   "mcap": 1621072558,
+   "vol24": 415000,
    "ath": 1.075,
-   "ath_dist_pct": -7.32791,
-   "rank": 49
+   "ath_dist_pct": -7.32792,
+   "rank": 48
   },
   {
    "sym": "PAXG",
    "name": "PAX Gold",
-   "price": 3629.28,
-   "chg24": -0.11726,
+   "price": 3629.04,
+   "chg24": -0.18601,
    "chg7d": -2.0518,
-   "mcap": 1582689818,
-   "vol24": 21563968,
+   "mcap": 1582581631,
+   "vol24": 21125144,
    "ath": 5619.09,
-   "ath_dist_pct": -35.41153,
-   "rank": 50
+   "ath_dist_pct": -35.41595,
+   "rank": 49
+  },
+  {
+   "sym": "OUSD",
+   "name": "Open USD",
+   "price": 0.999659,
+   "chg24": -0.00591,
+   "chg7d": 0.0432,
+   "mcap": 1525738113,
+   "vol24": 210778,
+   "ath": 1.046,
+   "ath_dist_pct": -4.41032,
+   "rank": 51
   }
  ],
  "news": [
@@ -1557,6 +1614,7 @@
    "feed": "wdbj7",
    "local": true,
    "published": "2026-12-19T17:34:44-05:00",
+   "published_local": "Dec 19, 5:34 PM",
    "grade": "A",
    "body": "House collapses during fire in Roanoke Skip to content Share Add Us On Google Add as a preferred source on Google ROANOKE, Va. (WDBJ) - A house has collapsed during a fire Saturday, December 19, according to Roanoke Fire-EMS. Firefighters say they responded at 1:07 p.m. to reports of a structure fire on the 1400 block of Loudon Ave NW, where flames and smoke were coming from a two-story home. As crews searched the home, they reported unsafe interior structural conditions, including missing or unstable parts of the floor. Firefighters say the team transitioned to exterior attack. A structural collapse took place shortly after, according to firefighters. No injuries were reported. Firefighters say they continued extinguishing the fire and will remain on scene as heavy equipment is brought in to ensure the structure is safely collapsed. Copyright 2026 WDBJ. All rights reserved. Most Read Man and woman found dead in Roanoke shooting Woman and her dog surrounded by coyotes rescued by stranger Roanoke PD in search of man seen breaking into Grandin restaurant Search efforts continue for missing Radford University student First Alert: tracking impacts on holiday travel Tazewell business owner arrested on child porn charges \u2018This was it for us\u2019: Afton Mountain rockslide survivors speak out for first time Latest News Hundreds gather at Southwest Virginia Veterans Cemetery for National Wreaths Across America Day Saturday Evening Update Man and woman found dead in Roanoke shooting Search efforts continue for missing Radford University student New Doc Highlights Independence Bowl, VT's Rise With Frank Beamer VT's Luke Reynolds Claims 2026 Dudley Award, Named AP First Team All-American Chronic Wasting Disease Confirmed In Deer For The First Time In Grayson County"
   },
@@ -1567,6 +1625,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-18T20:48:02+00:00",
+   "published_local": "Dec 18, 3:48 PM",
    "grade": "A",
    "body": "Genevi\u00e8ve Bujold, star of Anne of the Thousand Days and Coma, dies aged 84 | Movies | The Guardian Skip to main content Skip to navigation A portrait of Canadian actor Genevieve Bujold on 21 February 1970. Photograph: Express/Getty Images View image in fullscreen A portrait of Canadian actor Genevieve Bujold on 21 February 1970. Photograph: Express/Getty Images Genevi\u00e8ve Bujold, star of Anne of the Thousand Days and Coma, dies aged 84 Bujold, nominated for an Oscar for her star-marking role as Anne Boleyn, appeared in over 70 films in 50-year career Genevi\u00e8ve Bujold, the Qu\u00e9b\u00e9cois actor who stole hearts as Anne Boleyn in Anne of the Thousand Days and starred in Dead Ringers, Obsession and Coma, died on Friday in Los Angeles at the age of 84. \u201cWith heavy hearts, we say goodbye to our beloved mother, Genevi\u00e8ve Bujold, who passed away early this morning,\u201d her family said in a statement given to the Hollywood Reporter . \u201cShe loved two things above all, her family and cinema. That devotion never wavered. She taught us to be true to ourselves and to walk our own path, a lesson evident in both her work and the way she lived her life. \u201cWe feel blessed to have had so much time with her and to be able to return always to her extraordinary work. We ask for privacy as we grieve and remember her.\u201d The Montreal native, the daughter of a bus driver and a maid, was just 26 when Hal B Wallis, the Casablanca producer, handpicked her to play the doomed Queen Anne opposite Richard Burton in the 1969 costume drama. Wallis had initially eyed Burton\u2019s wife Elizabeth Taylor for the role, but switched course after seeing Bujold\u2019s performance in the 1968 Canadian drama Isabel. \u201cThe minute she appeared on the screen, I was riveted,\u201d he wrote in his 1980 autobiography Starmaker. \u201cI saw a tiny, seemingly fragile woman made of steel \u2013 willful, passionate, intense.\u201d View image in fullscreen Bujold, centre, with double Jeremy Irons in Dead Ringers Photograph: Morgan Creek Entertainment/Allstar Bujold took some convincing. \u201cI was young, independent and opinionated,\u201d she recalled to the Los Angeles Times in 2018. \u201cI got a call saying that Hal Wallis, the great Hal Wallis, wanted to talk to me. He wanted to give me the role of Anne and asked me for a screen test. Me, in my kitchen in the east end of Montreal, said, \u2018No, I don\u2019t want a screen test.\u2019 He told me afterward he kind of loved that because he thought that was the spirit of Anne.\u201d Audiences and critics alike embraced Bujold\u2019s feisty interpretation of the mysterious queen: Anne of the Thousand Days, directed by Charles Jarrott, received 10 Oscar nominations, including best actress for Bujold, who lost to Maggie Smith for The Prime of Miss Jean Brodie. Bujold went on to an eclectic career defined by variety, appearing in more than 70 films in a career that spanned 50 years. She was at once choosy and curious with new roles \u2013 \u201cIt\u2019ll come if it\u2019s supposed to come. I\u2019ll say yes if I\u2019m supposed to say yes. I will know,\u201d she said"
   },
@@ -1577,6 +1636,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-18T17:58:54+00:00",
+   "published_local": "Dec 18, 12:58 PM",
    "grade": "A",
    "body": "Guardian publishes US government records on RFK Jr\u2019s trip to Samoa | Robert F Kennedy Jr | The Guardian Skip to main content Skip to navigation Robert F Kennedy Jr arrives to testify before the Senate finance committee in Washington DC on 4 September 2025. Photograph: Win McNamee/Getty Images View image in fullscreen Robert F Kennedy Jr arrives to testify before the Senate finance committee in Washington DC on 4 September 2025. Photograph: Win McNamee/Getty Images Guardian publishes US government records on RFK Jr\u2019s trip to Samoa Kennedy said his 2019 Samoa trip \u2018had nothing to do with vaccines\u2019. Now his testimony is subject of Senate inquiry RFK Jr said a tragedy in Samoa created a \u2018natural experiment\u2019, then tried to exploit it Robert F Kennedy Jr traveled to Samoa in May and June 2019, when he was chair and chief legal counsel of one of the world\u2019s leading anti-vaccine groups, Children\u2019s Health Defense. Months later, a measles outbreak killed 83 people in the Pacific island country, mostly children under the age of five who had not received a vaccine. Years later, after Donald Trump picked Kennedy to lead the US Department of Health and Human Services, US senators grilled Kennedy about the visit during his confirmation hearing. The senators presented concerns first raised by public health experts and government officials who said Kennedy poured fuel on the fire of an anti-vaccination crisis. Kennedy was defiant: he said his presence had no influence on whether parents in Samoa decided to vaccinate their children and that he didn\u2019t tell people there not to vaccinate . During two hearings in January 2025, he repeatedly told senators that his trip had \u201c nothing to do with vaccines \u201d. Kennedy\u2019s testimony is now the subject of a Senate investigation , after the Guardian and the Associated Press obtained documents through an open records lawsuit that indicate he lied during that testimony . The reporting followed a year of revelations in a series of news stories by the Guardian and the AP, based on more than 300 pages of emails and other records released due to the lawsuit. A spokesperson for Kennedy\u2019s department previously said in response to the Guardian and the AP\u2019s reporting that the visit \u201cwas unrelated to vaccines. Any claim or insinuation based on these letters that Secretary Kennedy lied under oath or to Congress is not only false but outright defamatory.\u201d Getting the records In 2023, when Kennedy was running for president, Michelle Smith, then a reporter for the AP, filed a request with the US state department under the Freedom of Information Act (Foia) for records related to Kennedy\u2019s trip, the anti-vaccine movement and the measles outbreak. Nearly two years later \u2013 after the government still had not produced the records and Kennedy had denied in congressional testimony that his trip to Samoa was about vaccines \u2013 the AP and Smith sued the state department as co-plaintiffs. They were represented by the Reporters Committee for Freedom of the "
   },
@@ -1587,8 +1647,20 @@
    "feed": "cardinal",
    "local": true,
    "published": "2026-12-18T17:08:21+00:00",
+   "published_local": "Dec 18, 12:08 PM",
    "grade": "A",
    "body": "\u2018Too good a person\u2019: Smyth County board fired administrator because of communication problems, chair says - Cardinal News Skip to content Home \u00bb Southwest Virginia \u00bb \u2018Too good a person\u2019: Smyth County board fired administrator because of communication problems, chair says Smyth County Administrator Shawn Utt, right, speaks during a board of supervisors meeting in November. Photo by Siena Duncan. Smyth County\u2019s decision to terminate Shawn Utt stemmed from communication issues, according to the board of supervisors chair. Utt, the county administrator since 2020, was fired by the board Thursday evening. The vote was 5-2, board chair Charles Atkins said by phone Friday morning, and discussions about Utt\u2019s termination have been happening since September. For months, the county\u2019s public meetings have been packed with residents speaking on concerns about a possible data center and the county\u2019s financial state more broadly. Atkins and Supervisor Roscoe Call confirmed they voted against Utt\u2019s termination. The rest of the board voted for it, Atkins said, citing concerns that Utt had not properly communicated information to the board about county business. \u201cWe as a board were not kept informed of what was going on, meetings that were taking place,\u201d Atkins said. \u201cI just think it\u2019s the wrong time for the wrong reasons. I think we just created a deeper hole for the administration, a deeper hole for the supervisors. I felt like he was doing a good job.\u201d Supervisors Rick Billings, Mike Sturgill and Courtney Widener did not respond to a request for comment. Supervisors Jason Parris and Kris Ratliff declined to comment on their individual reasons for firing Utt, pointing instead to a Facebook press release issued by the board Thursday night. \u201cThis decision was made with considerable thought and with a commitment to the long-term financial stability, operational effectiveness and future direction of the county,\u201d the release said. \u201cWe recognize the financial sacrifices that our citizens have been asked to make, and we understand the importance of holding ourselves and county leadership accountable.\u201d Utt did not respond to a request for comment Friday. The county has started looking for an interim supervisor, Atkins said, and the board has contacted the Mount Rogers Planning District Commission to supply some temporary administration. He said much of the work will likely fall on Clegg Williams, the assistant county administrator. There is no specific timeline set for when the county will hire a permanent administrator, Atkins said. When asked whether a particular problem resulted in Utt\u2019s termination, Atkins said it was an amalgamation of the issues the county has been facing. Smyth County has been grappling with financial issues after accounting errors caused a budget shortfall of about $2 million by the end of the past fiscal year in June, prompting $4 million in cuts during spring budget talks, a property tax increase and an additional $1.5 million in cuts this wi"
+  },
+  {
+   "title": "Missing grandmother\u2019s body found in submerged car days after she sent \u2018I\u2019m drowning\u2019 text",
+   "link": "https://www.wdbj7.com/2026/12/20/missing-grandmothers-body-found-submerged-car-days-after-she-sent-im-drowning-text/",
+   "summary": "A 76-year-old woman who vanished after sending her son an alarming text message was found dead in her submerged car.",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-20T06:32:10-05:00",
+   "published_local": "Dec 20, 6:32 AM",
+   "grade": "B",
+   "body": "Grandmother who went missing ahead of family cruise found dead in submerged car Skip to content Share Add Us On Google Add as a preferred source on Google SANFORD, Fla. (Gray News) - A 76-year-old Florida woman who vanished after sending her son a text that read \u201cI\u2019m drowning\u201d was found dead in her submerged car days later. Nancy Keck, a 76-year-old grandmother and retired teacher, was found dead Friday in her car, which was submerged in a retention pond in Sanford, according to the Sanford Police Department and the Volusia Sheriff\u2019s Office. Authorities say Keck went missing after she left her daughter\u2019s house in Deltona on Tuesday evening. Nancy Keck, a 76-year-old grandmother and retired teacher, was found dead in her car, which was submerged in a retention pond near her Florida apartment complex. (Source: Volusia Sheriff&#x27;s Office via Facebook) Dr. Paul Borosky, Keck\u2019s son, told WKMG that his mother had been dropping off Christmas presents at his sister\u2019s home. About an hour later, he got a text message from Keck that read, \u201cI\u2019m drowning.\u201d Borosky thought his mother was talking about flooding at her apartment, where she\u2019d previously had water damage. He and his wife sent several follow-up messages but got no reply from Keck. \u201cWe responded asking is she OK? Is she all right? And then I heard nothing,\u201d Borosky told WESH . The family planned to leave on a cruise Wednesday, but when Keck\u2019s daughter went to her apartment that morning to pick her up, the 76-year-old was nowhere to be found. \u201cShe was supposed to leave at 9 a.m. My sister showed up. My mother\u2019s bags were packed. Everything was ready to go,\u201d Borosky said. The retention pond where Keck\u2019s body was later found is located at a water treatment facility less than a mile from her apartment complex, WKMG reports . Sanford Police are still investigating how Keck and her car ended up in the pond. \u201cWe would like to extend our deepest condolences to Nancy\u2019s family. Our thoughts and prayers are with them during this incredibly difficult time,\u201d said Sanford Deputy Chief Trekelle Perkins in a statement. Keck\u2019s family says she was a loving grandmother and a retired Seminole County math teacher of 30 years, WESH reports . Copyright 2026 Gray Local Media, Inc. All rights reserved. Most Read Man and woman found dead in Roanoke shooting House collapses during fire in Roanoke Woman and her dog surrounded by coyotes rescued by stranger Roanoke PD in search of man seen breaking into Grandin restaurant Search efforts continue for missing Radford University student First Alert: tracking impacts on holiday travel Tazewell business owner arrested on child porn charges \u2018This was it for us\u2019: Afton Mountain rockslide survivors speak out for first time Latest News Teacher hit 5-year-old boy with autism multiple times for rattling papers, lawyer says Doctor flies to the rescue of mom, unborn baby after C-section takes frightening turn A fight to save 2 lives after C-section takes frightening turn Senate approves "
   },
   {
    "title": "Teacher hit 5-year-old boy with autism multiple times for rattling papers, lawyer says",
@@ -1597,6 +1669,7 @@
    "feed": "wdbj7",
    "local": true,
    "published": "2026-12-20T05:18:34-05:00",
+   "published_local": "Dec 20, 5:18 AM",
    "grade": "B",
    "body": "Special education teacher accused of hitting multiple students Skip to content Share Add Us On Google Add as a preferred source on Google STANTON, Ky. ( WKYT /Gray News) - An attorney for a Kentucky family is investigating what happened to a 5-year-old boy with autism after his special education teacher was arrested over accusations that she hit multiple students. Matt Minner, a partner with Minner Vines Injury Lawyers, is investigating what happened to a 5-year-old boy at Stanton Elementary School after his teacher, Ashley Ledford, was arrested on four counts of menacing. Minner says the boy, who has autism and is usually nonverbal, had been rattling papers before Ledford allegedly hit him more than once. He says the alleged incident has shaken the family\u2019s trust in the school system. \u201cThey\u2019d never heard him say the word \u2018ouch\u2019 before. And he came home screaming, \u2018Ouch, ouch, ouch, ouch!\u2019\u201d Minner said. Kentucky State Police arrested Ledford on Dec. 11, according to a citation. The complaint warrant describes alleged incidents involving three students and says Ledford was suspended pending an investigation. Ashley Marie Ledford, a special education teacher at Stanton Elementary School, was arrested on four counts of menacing. (Powell County Detention Center) What the warrant says According to the arrest warrant, the 5-year-old boy\u2019s parent told a trooper that school officials raised concerns about how the boy had been disciplined in a Dec. 1 incident after reviewing camera footage. The warrant said a teacher\u2019s aide reported the incident, and the school contacted the Department for Community Based Services. Minner said the 5-year-old victim had been rattling papers before he was hit. \u201cFor some reason, that just aggravated the teacher to such a degree that the child was hit more than one time,\u201d he said. The warrant said Ledford told Powell County Schools Superintendent Sarah Wasson that the boy had been tearing things up all day and described her action as an automatic \u201cknee-jerk reaction.\u201d The warrant says Ledford initially reported slapping the boy\u2019s hand once, but video showed two slaps to his wrist about a minute apart. According to the warrant, Ledford later told a trooper she did not remember the second slap and described it as a blur. The warrant also describes alleged incidents involving two other students. It says Ledford told Wasson she \u201cpopped\u201d one student in the mouth when he spat in her face. It also says Ledford acknowledged putting another student in a bathroom twice without documenting it as seclusion. The trooper described video in which Ledford picked that student up by one wrist and \u201csort of dragged\u201d her after she fell. According to the warrant, Ledford said she did not remember that part of the encounter. Attorney calls for change Minner\u2019s firm was still interviewing witnesses and had not yet decided whether to file a civil lawsuit when he spoke with WKYT. He said other families with children at the same school and grade level \u2014"
   },
@@ -1607,8 +1680,8 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-20T06:00:59+00:00",
-   "grade": "B",
-   "body": "Kenya\u2019s Ogiek people accuse scientists of \u2018robbery\u2019 over study on self-medicating elephants | Indigenous peoples | The Guardian Skip to main content Skip to navigation In September, a study documented how elephants on Mount Elgon, Kenya, were thought to use medicinal plants to treat ailments. Photograph: Courtesy of Mount Elgon Foundation View image in fullscreen In September, a study documented how elephants on Mount Elgon, Kenya, were thought to use medicinal plants to treat ailments. Photograph: Courtesy of Mount Elgon Foundation Kenya\u2019s Ogiek people accuse scientists of \u2018robbery\u2019 over study on self-medicating elephants The Indigenous minority has condemned researchers for publishing traditional knowledge without consent An academic paper that drew international headlines with its accounts of elephants self-medicating has been condemned by members of Kenya\u2019s Indigenous Ogiek minority, who say their traditional knowledge was published without their collective consent. The study, published in the journal Scientific Reports in September, documented observations of how African elephants are thought to use dozens of medicinal plants to treat their ailments. The research was conducted on the middle and upper slopes of Mount Elgon, on Kenya\u2019s border with Uganda, an area its authors note is \u201csparsely populated, predominantly with people who identify as Ogiek\u201d. Ogiek representatives said the research was conducted on what they consider to be their ancestral land, and that the findings draw upon knowledge they have developed over generations of living alongside, and protecting, the forest. \u201cIf you can take my knowledge without my consent, that means it is robbery without violence,\u201d said Cosmas Murunga, a community elder. \u201cThe community is exposed.\u201d View image in fullscreen Indigenous Ogiek people live across the Mau Forest and Mount Elgon and have passed down knowledge of the plants and animals they live alongside for generations. Photograph: Tony Karumba/AFP/Getty Images The Ogiek, one of Kenya\u2019s last forest-dwelling communities, have long lived on Mount Elgon and in the Mau forest, harvesting honey, using plants to make medicine and living side by side with species such as elephants. Both Ogiek communities in Mount Elgon and the Mau forest have faced repeated evictions from their land , dating back to British colonial rule, when they were expelled to make way for forest reserves and white settlers, and in more recent years in the name of conservation. The study published in Scientific Reports was based on interviews with eight people, including current and retired Kenya Wildlife Service rangers, East African Wild Life Society scouts and local guides. Researchers said the interviewees had given individual consent, and said knowledge about elephants belonged to various Indigenous and local communities. \u201cPeople on the mountain differ in their views on where particular knowledge originated, what knowledge is derived from occupational roles and whose knowl"
+   "published_local": "Dec 20, 1:00 AM",
+   "grade": "B"
   },
   {
    "title": "APOD: 2026 December 20 \u2013 Solstice: A Year of California Sunsets",
@@ -1617,6 +1690,7 @@
    "feed": "nasa",
    "local": false,
    "published": "2026-12-20T05:05:00+00:00",
+   "published_local": "Dec 20, 12:05 AM",
    "grade": "B"
   },
   {
@@ -1626,6 +1700,7 @@
    "feed": "wdbj7",
    "local": true,
    "published": "2026-12-19T23:27:14-05:00",
+   "published_local": "Dec 19, 11:27 PM",
    "grade": "B"
   },
   {
@@ -1635,6 +1710,7 @@
    "feed": "wdbj7",
    "local": true,
    "published": "2026-12-19T16:40:58-05:00",
+   "published_local": "Dec 19, 4:40 PM",
    "grade": "B"
   },
   {
@@ -1644,6 +1720,7 @@
    "feed": "wdbj7",
    "local": true,
    "published": "2026-12-19T14:46:43-05:00",
+   "published_local": "Dec 19, 2:46 PM",
    "grade": "B"
   },
   {
@@ -1653,6 +1730,7 @@
    "feed": "wdbj7",
    "local": true,
    "published": "2026-12-19T13:49:34-05:00",
+   "published_local": "Dec 19, 1:49 PM",
    "grade": "B"
   },
   {
@@ -1662,15 +1740,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-19T18:33:08+00:00",
-   "grade": "B"
-  },
-  {
-   "title": "Longtime church at risk of closure after losing majority of its senior members",
-   "link": "https://www.wdbj7.com/2026/12/19/longtime-church-risk-closure-after-losing-majority-its-senior-members/",
-   "summary": "A Kentucky church that has served its community for more than 30 years risks closing after losing many older members.",
-   "feed": "wdbj7",
-   "local": true,
-   "published": "2026-12-19T13:29:48-05:00",
+   "published_local": "Dec 19, 1:33 PM",
    "grade": "B"
   },
   {
@@ -1680,6 +1750,7 @@
    "feed": "ars",
    "local": false,
    "published": "2026-12-19T12:15:32+00:00",
+   "published_local": "Dec 19, 7:15 AM",
    "grade": "B"
   },
   {
@@ -1689,6 +1760,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-19T06:49:56+00:00",
+   "published_local": "Dec 19, 1:49 AM",
    "grade": "B"
   },
   {
@@ -1698,6 +1770,7 @@
    "feed": "nasa",
    "local": false,
    "published": "2026-12-19T05:05:00+00:00",
+   "published_local": "Dec 19, 12:05 AM",
    "grade": "B"
   },
   {
@@ -1707,6 +1780,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-19T01:17:07+00:00",
+   "published_local": "Dec 18, 8:17 PM",
    "grade": "B"
   },
   {
@@ -1716,6 +1790,7 @@
    "feed": "nasa",
    "local": false,
    "published": "2026-12-18T23:22:21+00:00",
+   "published_local": "Dec 18, 6:22 PM",
    "grade": "B"
   },
   {
@@ -1725,6 +1800,7 @@
    "feed": "ars",
    "local": false,
    "published": "2026-12-18T21:06:44+00:00",
+   "published_local": "Dec 18, 4:06 PM",
    "grade": "B"
   },
   {
@@ -1734,6 +1810,7 @@
    "feed": "cardinal",
    "local": true,
    "published": "2026-12-18T20:53:27+00:00",
+   "published_local": "Dec 18, 3:53 PM",
    "grade": "B"
   },
   {
@@ -1743,6 +1820,7 @@
    "feed": "nasa",
    "local": false,
    "published": "2026-12-18T20:21:49+00:00",
+   "published_local": "Dec 18, 3:21 PM",
    "grade": "B"
   },
   {
@@ -1752,6 +1830,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-18T20:06:26+00:00",
+   "published_local": "Dec 18, 3:06 PM",
    "grade": "B"
   },
   {
@@ -1761,6 +1840,7 @@
    "feed": "ars",
    "local": false,
    "published": "2026-12-18T19:40:03+00:00",
+   "published_local": "Dec 18, 2:40 PM",
    "grade": "B"
   },
   {
@@ -1770,6 +1850,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-18T19:13:43+00:00",
+   "published_local": "Dec 18, 2:13 PM",
    "grade": "B"
   },
   {
@@ -1779,6 +1860,7 @@
    "feed": "ars",
    "local": false,
    "published": "2026-12-18T17:23:52+00:00",
+   "published_local": "Dec 18, 12:23 PM",
    "grade": "B"
   },
   {
@@ -1788,6 +1870,7 @@
    "feed": "ars",
    "local": false,
    "published": "2026-12-18T17:00:17+00:00",
+   "published_local": "Dec 18, 12:00 PM",
    "grade": "B"
   },
   {
@@ -1797,6 +1880,7 @@
    "feed": "nasa",
    "local": false,
    "published": "2026-12-18T16:56:28+00:00",
+   "published_local": "Dec 18, 11:56 AM",
    "grade": "B"
   },
   {
@@ -1806,6 +1890,7 @@
    "feed": "nasa",
    "local": false,
    "published": "2026-12-18T16:00:00+00:00",
+   "published_local": "Dec 18, 11:00 AM",
    "grade": "B"
   },
   {
@@ -1815,6 +1900,7 @@
    "feed": "nasa",
    "local": false,
    "published": "2026-12-18T15:42:24+00:00",
+   "published_local": "Dec 18, 10:42 AM",
    "grade": "B"
   },
   {
@@ -1824,6 +1910,7 @@
    "feed": "gnews_local",
    "local": true,
    "published": "2026-12-18T15:34:09+00:00",
+   "published_local": "Dec 18, 10:34 AM",
    "grade": "B"
   },
   {
@@ -1833,6 +1920,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-18T11:17:06+00:00",
+   "published_local": "Dec 18, 6:17 AM",
    "grade": "B"
   },
   {
@@ -1842,6 +1930,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-18T11:00:06+00:00",
+   "published_local": "Dec 18, 6:00 AM",
    "grade": "B"
   },
   {
@@ -1851,6 +1940,7 @@
    "feed": "cardinal",
    "local": true,
    "published": "2026-12-18T08:30:00+00:00",
+   "published_local": "Dec 18, 3:30 AM",
    "grade": "B"
   },
   {
@@ -1860,6 +1950,7 @@
    "feed": "cardinal",
    "local": true,
    "published": "2026-12-18T08:00:00+00:00",
+   "published_local": "Dec 18, 3:00 AM",
    "grade": "B"
   },
   {
@@ -1869,6 +1960,7 @@
    "feed": "gnews_local",
    "local": true,
    "published": "2026-12-16T19:37:00+00:00",
+   "published_local": "Dec 16, 2:37 PM",
    "grade": "B"
   },
   {
@@ -1878,6 +1970,7 @@
    "feed": "guardian",
    "local": false,
    "published": "2026-12-16T16:31:39+00:00",
+   "published_local": "Dec 16, 11:31 AM",
    "grade": "B"
   },
   {
@@ -1887,6 +1980,7 @@
    "feed": "gnews_local",
    "local": true,
    "published": "2026-12-16T14:51:51+00:00",
+   "published_local": "Dec 16, 9:51 AM",
    "grade": "B"
   },
   {
@@ -1896,6 +1990,7 @@
    "feed": "gnews_local",
    "local": true,
    "published": "2026-12-15T10:55:41+00:00",
+   "published_local": "Dec 15, 5:55 AM",
    "grade": "B"
   },
   {
@@ -1905,6 +2000,7 @@
    "feed": "gnews_local",
    "local": true,
    "published": "2026-12-14T22:36:36+00:00",
+   "published_local": "Dec 14, 5:36 PM",
    "grade": "B"
   },
   {
@@ -1914,59 +2010,60 @@
    "feed": "gnews_local",
    "local": true,
    "published": "2026-12-11T08:00:00+00:00",
+   "published_local": "Dec 11, 3:00 AM",
    "grade": "B"
   }
  ],
  "hn": [
   {
-   "title": "TypeScript's new Content Mapper API is a big deal",
-   "url": "https://colinhacks.com/essays/typescript-content-mappers",
-   "score": 186
-  },
-  {
    "title": "Show HN: A web browser for going down rabbit holes",
    "url": null,
-   "score": 38
+   "score": 74
   },
   {
-   "title": "The reconstructed Simula 1986 standard is now available",
-   "url": null,
-   "score": 81
+   "title": "TypeScript's new Content Mapper API is a big deal",
+   "url": "https://colinhacks.com/essays/typescript-content-mappers",
+   "score": 207
   },
   {
    "title": "We Still Need to Memorise",
    "url": "https://www.dcaulfield.com/memorisation-chatgpt",
-   "score": 22
+   "score": 42
   },
   {
-   "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash \u2013 812 token/s",
-   "url": "https://compute.cheap/models/deepseek-v4-1-flash",
-   "score": 436
-  },
-  {
-   "title": "Tell HN: Opus 5.5 refuses to work on any \u201cbiology-adjacent\u201d code",
+   "title": "The reconstructed Simula 1986 standard is now available",
    "url": null,
-   "score": 1504
+   "score": 85
   },
   {
    "title": "Show HN: Supergif \u2013 Rethinking GIF compression 38 years later",
    "url": "https://github.com/jordanful/supergif",
-   "score": 36
+   "score": 47
+  },
+  {
+   "title": "Tell HN: Opus 5.5 refuses to work on any \u201cbiology-adjacent\u201d code",
+   "url": null,
+   "score": 1522
+  },
+  {
+   "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash \u2013 812 token/s",
+   "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+   "score": 445
   },
   {
    "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q",
    "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
-   "score": 273
+   "score": 278
   },
   {
    "title": "Don't pay Claude API rates",
    "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
-   "score": 798
+   "score": 810
   },
   {
    "title": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
    "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
-   "score": 355
+   "score": 357
   }
  ],
  "launches": [
@@ -1974,6 +2071,7 @@
    "name": "Falcon 9 Block 5 | Starlink Group 15-21",
    "provider": "SpaceX",
    "net": "2026-12-20T20:59:29Z",
+   "net_local": "Dec 20, 3:59 PM",
    "status": "Go for Launch",
    "mission": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "pad": "Vandenberg SFB, CA, USA"
@@ -1982,6 +2080,7 @@
    "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
    "provider": "SpaceX",
    "net": "2026-12-20T21:00:00Z",
+   "net_local": "Dec 20, 4:00 PM",
    "status": "Go for Launch",
    "mission": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nTh",
    "pad": "SpaceX Starbase, TX, USA"
@@ -1990,6 +2089,7 @@
    "name": "Long March 8A | SatNet LEO Group TBD?",
    "provider": "China Aerospace Science and Technology Corporation",
    "net": "2026-12-21T00:40:00Z",
+   "net_local": "Dec 20, 7:40 PM",
    "status": "Go for Launch",
    "mission": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
    "pad": "Wenchang Space Launch Site, People's Republic of China"
@@ -1998,6 +2098,7 @@
    "name": "Kuaizhou 11 | Unknown Payload",
    "provider": "ExPace",
    "net": "2026-12-21T18:35:00Z",
+   "net_local": "Dec 21, 1:35 PM",
    "status": "Go for Launch",
    "mission": "Details TBD.",
    "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
@@ -2006,6 +2107,7 @@
    "name": "Ariane 62 | Metop-SG B1",
    "provider": "Arianespace",
    "net": "2026-12-22T00:36:00Z",
+   "net_local": "Dec 21, 7:36 PM",
    "status": "Go for Launch",
    "mission": "Second of EUMETSAT's second generation of Metop weather satellites.",
    "pad": "Guiana Space Centre, French Guiana"
@@ -2014,42 +2116,495 @@
  "aurora": {
   "kp_at": "2026-12-20T06:00:00",
   "kp_now": 1.33,
+  "kp_at_local": "Dec 20, 1:00 AM",
   "kp_max_3day": 5.0,
+  "kp_forecast": [
+   {
+    "time": "2026-12-13T00:00:00",
+    "kp": 0.67,
+    "time_local": "Dec 12, 7:00 PM"
+   },
+   {
+    "time": "2026-12-13T03:00:00",
+    "kp": 0.33,
+    "time_local": "Dec 12, 10:00 PM"
+   },
+   {
+    "time": "2026-12-13T06:00:00",
+    "kp": 0.0,
+    "time_local": "Dec 13, 1:00 AM"
+   },
+   {
+    "time": "2026-12-13T09:00:00",
+    "kp": 0.0,
+    "time_local": "Dec 13, 4:00 AM"
+   },
+   {
+    "time": "2026-12-13T12:00:00",
+    "kp": 0.0,
+    "time_local": "Dec 13, 7:00 AM"
+   },
+   {
+    "time": "2026-12-13T15:00:00",
+    "kp": 0.67,
+    "time_local": "Dec 13, 10:00 AM"
+   },
+   {
+    "time": "2026-12-13T18:00:00",
+    "kp": 0.67,
+    "time_local": "Dec 13, 1:00 PM"
+   },
+   {
+    "time": "2026-12-13T21:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 13, 4:00 PM"
+   },
+   {
+    "time": "2026-12-14T00:00:00",
+    "kp": 2.67,
+    "time_local": "Dec 13, 7:00 PM"
+   },
+   {
+    "time": "2026-12-14T03:00:00",
+    "kp": 2.67,
+    "time_local": "Dec 13, 10:00 PM"
+   },
+   {
+    "time": "2026-12-14T06:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 14, 1:00 AM"
+   },
+   {
+    "time": "2026-12-14T09:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 14, 4:00 AM"
+   },
+   {
+    "time": "2026-12-14T12:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 14, 7:00 AM"
+   },
+   {
+    "time": "2026-12-14T15:00:00",
+    "kp": 2.67,
+    "time_local": "Dec 14, 10:00 AM"
+   },
+   {
+    "time": "2026-12-14T18:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 14, 1:00 PM"
+   },
+   {
+    "time": "2026-12-14T21:00:00",
+    "kp": 2.67,
+    "time_local": "Dec 14, 4:00 PM"
+   },
+   {
+    "time": "2026-12-15T00:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 14, 7:00 PM"
+   },
+   {
+    "time": "2026-12-15T03:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 14, 10:00 PM"
+   },
+   {
+    "time": "2026-12-15T06:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 15, 1:00 AM"
+   },
+   {
+    "time": "2026-12-15T09:00:00",
+    "kp": 3.67,
+    "time_local": "Dec 15, 4:00 AM"
+   },
+   {
+    "time": "2026-12-15T12:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 15, 7:00 AM"
+   },
+   {
+    "time": "2026-12-15T15:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 15, 10:00 AM"
+   },
+   {
+    "time": "2026-12-15T18:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 15, 1:00 PM"
+   },
+   {
+    "time": "2026-12-15T21:00:00",
+    "kp": 3.0,
+    "time_local": "Dec 15, 4:00 PM"
+   },
+   {
+    "time": "2026-12-16T00:00:00",
+    "kp": 1.67,
+    "time_local": "Dec 15, 7:00 PM"
+   },
+   {
+    "time": "2026-12-16T03:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 15, 10:00 PM"
+   },
+   {
+    "time": "2026-12-16T06:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 16, 1:00 AM"
+   },
+   {
+    "time": "2026-12-16T09:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 16, 4:00 AM"
+   },
+   {
+    "time": "2026-12-16T12:00:00",
+    "kp": 1.33,
+    "time_local": "Dec 16, 7:00 AM"
+   },
+   {
+    "time": "2026-12-16T15:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 16, 10:00 AM"
+   },
+   {
+    "time": "2026-12-16T18:00:00",
+    "kp": 1.67,
+    "time_local": "Dec 16, 1:00 PM"
+   },
+   {
+    "time": "2026-12-16T21:00:00",
+    "kp": 1.67,
+    "time_local": "Dec 16, 4:00 PM"
+   },
+   {
+    "time": "2026-12-17T00:00:00",
+    "kp": 1.67,
+    "time_local": "Dec 16, 7:00 PM"
+   },
+   {
+    "time": "2026-12-17T03:00:00",
+    "kp": 1.33,
+    "time_local": "Dec 16, 10:00 PM"
+   },
+   {
+    "time": "2026-12-17T06:00:00",
+    "kp": 1.33,
+    "time_local": "Dec 17, 1:00 AM"
+   },
+   {
+    "time": "2026-12-17T09:00:00",
+    "kp": 1.33,
+    "time_local": "Dec 17, 4:00 AM"
+   },
+   {
+    "time": "2026-12-17T12:00:00",
+    "kp": 1.33,
+    "time_local": "Dec 17, 7:00 AM"
+   },
+   {
+    "time": "2026-12-17T15:00:00",
+    "kp": 1.67,
+    "time_local": "Dec 17, 10:00 AM"
+   },
+   {
+    "time": "2026-12-17T18:00:00",
+    "kp": 0.33,
+    "time_local": "Dec 17, 1:00 PM"
+   },
+   {
+    "time": "2026-12-17T21:00:00",
+    "kp": 2.33,
+    "time_local": "Dec 17, 4:00 PM"
+   },
+   {
+    "time": "2026-12-18T00:00:00",
+    "kp": 0.33,
+    "time_local": "Dec 17, 7:00 PM"
+   },
+   {
+    "time": "2026-12-18T03:00:00",
+    "kp": 1.0,
+    "time_local": "Dec 17, 10:00 PM"
+   },
+   {
+    "time": "2026-12-18T06:00:00",
+    "kp": 1.67,
+    "time_local": "Dec 18, 1:00 AM"
+   },
+   {
+    "time": "2026-12-18T09:00:00",
+    "kp": 0.67,
+    "time_local": "Dec 18, 4:00 AM"
+   },
+   {
+    "time": "2026-12-18T12:00:00",
+    "kp": 0.33,
+    "time_local": "Dec 18, 7:00 AM"
+   },
+   {
+    "time": "2026-12-18T15:00:00",
+    "kp": 1.0,
+    "time_local": "Dec 18, 10:00 AM"
+   },
+   {
+    "time": "2026-12-18T18:00:00",
+    "kp": 1.0,
+    "time_local": "Dec 18, 1:00 PM"
+   },
+   {
+    "time": "2026-12-18T21:00:00",
+    "kp": 0.67,
+    "time_local": "Dec 18, 4:00 PM"
+   },
+   {
+    "time": "2026-12-19T00:00:00",
+    "kp": 0.67,
+    "time_local": "Dec 18, 7:00 PM"
+   },
+   {
+    "time": "2026-12-19T03:00:00",
+    "kp": 1.0,
+    "time_local": "Dec 18, 10:00 PM"
+   },
+   {
+    "time": "2026-12-19T06:00:00",
+    "kp": 1.0,
+    "time_local": "Dec 19, 1:00 AM"
+   },
+   {
+    "time": "2026-12-19T09:00:00",
+    "kp": 2.67,
+    "time_local": "Dec 19, 4:00 AM"
+   },
+   {
+    "time": "2026-12-19T12:00:00",
+    "kp": 0.67,
+    "time_local": "Dec 19, 7:00 AM"
+   },
+   {
+    "time": "2026-12-19T15:00:00",
+    "kp": 1.0,
+    "time_local": "Dec 19, 10:00 AM"
+   },
+   {
+    "time": "2026-12-19T18:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 19, 1:00 PM"
+   },
+   {
+    "time": "2026-12-19T21:00:00",
+    "kp": 1.33,
+    "time_local": "Dec 19, 4:00 PM"
+   },
+   {
+    "time": "2026-12-20T00:00:00",
+    "kp": 1.67,
+    "time_local": "Dec 19, 7:00 PM"
+   },
+   {
+    "time": "2026-12-20T03:00:00",
+    "kp": 1.0,
+    "time_local": "Dec 19, 10:00 PM"
+   },
+   {
+    "time": "2026-12-20T06:00:00",
+    "kp": 1.33,
+    "time_local": "Dec 20, 1:00 AM"
+   },
+   {
+    "time": "2026-12-20T09:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 20, 4:00 AM"
+   },
+   {
+    "time": "2026-12-20T12:00:00",
+    "kp": 3.67,
+    "time_local": "Dec 20, 7:00 AM"
+   },
+   {
+    "time": "2026-12-20T15:00:00",
+    "kp": 4.33,
+    "time_local": "Dec 20, 10:00 AM"
+   },
+   {
+    "time": "2026-12-20T18:00:00",
+    "kp": 4.67,
+    "time_local": "Dec 20, 1:00 PM"
+   },
+   {
+    "time": "2026-12-20T21:00:00",
+    "kp": 5.0,
+    "time_local": "Dec 20, 4:00 PM"
+   },
+   {
+    "time": "2026-12-21T00:00:00",
+    "kp": 4.67,
+    "time_local": "Dec 20, 7:00 PM"
+   },
+   {
+    "time": "2026-12-21T03:00:00",
+    "kp": 4.67,
+    "time_local": "Dec 20, 10:00 PM"
+   },
+   {
+    "time": "2026-12-21T06:00:00",
+    "kp": 3.67,
+    "time_local": "Dec 21, 1:00 AM"
+   },
+   {
+    "time": "2026-12-21T09:00:00",
+    "kp": 3.67,
+    "time_local": "Dec 21, 4:00 AM"
+   },
+   {
+    "time": "2026-12-21T12:00:00",
+    "kp": 3.67,
+    "time_local": "Dec 21, 7:00 AM"
+   },
+   {
+    "time": "2026-12-21T15:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 21, 10:00 AM"
+   },
+   {
+    "time": "2026-12-21T18:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 21, 1:00 PM"
+   },
+   {
+    "time": "2026-12-21T21:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 21, 4:00 PM"
+   },
+   {
+    "time": "2026-12-22T00:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 21, 7:00 PM"
+   },
+   {
+    "time": "2026-12-22T03:00:00",
+    "kp": 3.67,
+    "time_local": "Dec 21, 10:00 PM"
+   },
+   {
+    "time": "2026-12-22T06:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 22, 1:00 AM"
+   },
+   {
+    "time": "2026-12-22T09:00:00",
+    "kp": 3.0,
+    "time_local": "Dec 22, 4:00 AM"
+   },
+   {
+    "time": "2026-12-22T12:00:00",
+    "kp": 3.0,
+    "time_local": "Dec 22, 7:00 AM"
+   },
+   {
+    "time": "2026-12-22T15:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 22, 10:00 AM"
+   },
+   {
+    "time": "2026-12-22T18:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 22, 1:00 PM"
+   },
+   {
+    "time": "2026-12-22T21:00:00",
+    "kp": 3.33,
+    "time_local": "Dec 22, 4:00 PM"
+   },
+   {
+    "time": "2026-12-23T00:00:00",
+    "kp": 2.0,
+    "time_local": "Dec 22, 7:00 PM"
+   }
+  ],
   "va_chance": "possible"
  },
  "aircraft": [
   {
-   "callsign": "UAL2080",
+   "callsign": "DAL2538",
    "country": "United States",
-   "alt_ft": 29000,
-   "speed_kts": 533,
-   "heading": 129.52,
+   "last_contact": 1797767343,
+   "last_contact_local": "6:49 AM",
+   "alt_ft": 34000,
+   "speed_kts": 373,
+   "heading": 320.98,
    "vert_rate_fpm": 0,
-   "lat": 37.4963,
-   "lon": -80.5623,
-   "dist_mi": 13.5
+   "lat": 37.1228,
+   "lon": -80.7385,
+   "dist_mi": 14.6
   },
   {
-   "callsign": "DAL1269",
+   "callsign": "UAL1898",
    "country": "United States",
-   "alt_ft": 31975,
-   "speed_kts": 391,
-   "heading": 227.28,
+   "last_contact": 1797767343,
+   "last_contact_local": "6:49 AM",
+   "alt_ft": 28000,
+   "speed_kts": 377,
+   "heading": 238.88,
    "vert_rate_fpm": 0,
-   "lat": 37.171,
-   "lon": -80.1097,
-   "dist_mi": 28.6
+   "lat": 37.1356,
+   "lon": -80.7985,
+   "dist_mi": 15.9
+  },
+  {
+   "callsign": "UAL1450",
+   "country": "United States",
+   "last_contact": 1797767343,
+   "last_contact_local": "6:49 AM",
+   "alt_ft": 38000,
+   "speed_kts": 372,
+   "heading": 236.95,
+   "vert_rate_fpm": 0,
+   "lat": 37.444,
+   "lon": -80.1843,
+   "dist_mi": 24.9
+  },
+  {
+   "callsign": "EDV5349",
+   "country": "United States",
+   "last_contact": 1797767343,
+   "last_contact_local": "6:49 AM",
+   "alt_ft": 28000,
+   "speed_kts": 400,
+   "heading": 226.21,
+   "vert_rate_fpm": 65,
+   "lat": 37.0081,
+   "lon": -80.3297,
+   "dist_mi": 25.3
+  },
+  {
+   "callsign": "FFT1081",
+   "country": "United States",
+   "last_contact": 1797767343,
+   "last_contact_local": "6:49 AM",
+   "alt_ft": 29975,
+   "speed_kts": 419,
+   "heading": 225.68,
+   "vert_rate_fpm": -65,
+   "lat": 36.8326,
+   "lon": -80.5533,
+   "dist_mi": 32.6
   }
  ],
  "satellites": {
   "iss": {
    "name": "ISS",
-   "lat": -31.881014667927,
-   "lon": 169.5957282394,
-   "alt_mi": 267.8,
-   "velocity_mph": 27541,
+   "timestamp": 1797767354,
+   "time_local": "Dec 20, 6:49 AM",
+   "lat": 47.3638445692,
+   "lon": -109.62712415639,
+   "alt_mi": 261.5,
+   "velocity_mph": 27594,
    "visibility": "eclipsed",
-   "dist_mi": 8519
+   "dist_mi": 1625
   },
   "note": "pass predictions not computed - no fake passes"
  },
@@ -2126,12 +2681,14 @@
   }
  ],
  "space_weather": {
-  "wind_at": "2026-12-20T11:16:00Z",
-  "wind_speed_km_s": 310.56,
-  "density_p_cm3": 17.61,
-  "flare_current_class": "A8.9",
+  "wind_at": "2026-12-20T11:45:00Z",
+  "wind_at_local": "Dec 20, 6:45 AM",
+  "wind_speed_km_s": 322.16,
+  "density_p_cm3": 4.19,
+  "flare_current_class": "A9.7",
   "flare_latest_max_class": "B2.7",
   "flare_latest_at": "2026-12-18T21:16:00Z",
+  "flare_latest_at_local": "Dec 18, 4:16 PM",
   "geomag_forecast": ":Product: Geomagnetic Forecast :Issued: 2026 Dec 19 2205 UTC # Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center # NOAA Ap Index Forecast Observed Ap 18 Dec 004 Estimated Ap 19 Dec 008 Predicted Ap 20 Dec-22 Dec 025-025-015 NOAA Geomagnetic Activity Probabilities 20 Dec-22 Dec Active 30/30/35 Minor storm 35/35/20 Moderate storm 15/15/05 Strong-Extreme storm 05/05/01 NOAA Kp index forecast 20 Dec - 22 Dec Dec 20 Dec 21 Dec 22 00-03UT 3.33 4.67 3.33 03-06UT 2.33 4.67 3."
  },
  "asteroids": {
@@ -2140,6 +2697,7 @@
    {
     "name": "(2020 AZ1)",
     "date": "2026-Dec-22 14:26",
+    "when_local": "Dec 22, 9:26 AM",
     "miss_ld": 22.3,
     "miss_km": 8575668,
     "vel_kmh": 14490,
@@ -2149,6 +2707,7 @@
    {
     "name": "(2019 YZ3)",
     "date": "2026-Dec-25 19:16",
+    "when_local": "Dec 25, 2:16 PM",
     "miss_ld": 22.85,
     "miss_km": 8786966,
     "vel_kmh": 79116,
@@ -2158,6 +2717,7 @@
    {
     "name": "(2013 UX2)",
     "date": "2026-Dec-21 08:38",
+    "when_local": "Dec 21, 3:38 AM",
     "miss_ld": 26.15,
     "miss_km": 10054978,
     "vel_kmh": 10765,
@@ -2167,6 +2727,7 @@
    {
     "name": "(2003 YR1)",
     "date": "2026-Dec-23 14:37",
+    "when_local": "Dec 23, 9:37 AM",
     "miss_ld": 36.87,
     "miss_km": 14178409,
     "vel_kmh": 63554,
@@ -2176,6 +2737,7 @@
    {
     "name": "33342 (1998 WT24)",
     "date": "2026-Dec-24 07:40",
+    "when_local": "Dec 24, 2:40 AM",
     "miss_ld": 39.38,
     "miss_km": 15143237,
     "vel_kmh": 43858,
@@ -2427,29 +2989,32 @@
  "system": {
   "platform": "win32",
   "ram_total_gb": 15.7,
-  "ram_free_gb": 4.3,
+  "ram_free_gb": 4.4,
   "ram_load_pct": 72,
   "disk_free_gb": 83.1,
   "disk_total_gb": 952.4,
-  "uptime_h": 1.2,
+  "uptime_h": 1.7,
   "battery_pct": 100,
   "ac_power": true,
   "cpu_count": 20
  },
- "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 71, 2 MiB, 8188 MiB",
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 74, 0 MiB, 8188 MiB",
  "changes": {
-  "news_new": [],
-  "crypto_movers": [],
+  "news_new": [
+   "Missing grandmother\u2019s body found in submerged car days after she sent \u2018I\u2019m drowning\u2019 text"
+  ],
+  "crypto_movers": [
+   {
+    "sym": "XMR",
+    "was": 3.55297,
+    "now": 0.49805
+   }
+  ],
   "river_trend_flips": [],
   "quakes_delta_24h": 1,
-  "aircraft_delta": 1
+  "aircraft_delta": 4
  },
  "anomalies": [
-  {
-   "kind": "crypto",
-   "severity": 3,
-   "text": "BTW moved -33.2% in 24h"
-  },
   {
    "kind": "aurora",
    "severity": 2,
@@ -2458,22 +3023,24 @@
   {
    "kind": "aircraft",
    "severity": 1,
-   "text": "2 aircraft in the Pembroke box (usually empty) - nearest UAL2080 at 13.5 mi"
+   "text": "5 aircraft in the Pembroke box (usually empty) - nearest DAL2538 at 14.6 mi"
   }
  ],
  "predictions": [
   {
-   "made_at": "2026-12-20T11:20:51.269567+00:00",
+   "made_at": "2026-12-20T11:49:30.583239+00:00",
+   "made_local": "Dec 20, 6:49 AM",
    "kind": "aurora_tonight",
    "claim": "Aurora conditions tonight (Kp>=5): yes (3-day forecast max Kp 5.0)",
-   "settle_by": "2026-12-21T11:20:51.269567+00:00",
+   "settle_by": "2026-12-21T11:49:30.583239+00:00",
    "predicted_yes": true
   },
   {
-   "made_at": "2026-12-20T11:20:51.269567+00:00",
+   "made_at": "2026-12-20T11:49:30.583239+00:00",
+   "made_local": "Dec 20, 6:49 AM",
    "kind": "weather_call",
    "claim": "Tomorrow high: ours 54.0F vs NWS 52F",
-   "settle_by": "2026-12-22T11:20:51.269567+00:00",
+   "settle_by": "2026-12-22T11:49:30.583239+00:00",
    "target_date": "2026-12-21",
    "our_call": 54.0,
    "official": 52
@@ -2487,25 +3054,25 @@
  },
  "errors": [
   "river: full-param fetch failed twice - core-only fallback",
-  "river: TimeoutError: The read operation timed out",
+  "river: URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
   "sw_density: HTTPError: HTTP Error 404: Not Found",
   "sw_sunspot: HTTPError: HTTP Error 404: Not Found"
  ],
  "digest_lines": [
-  "AS OF 6:20 AM - Surface collector v3",
-  "Weather: Today 49\u00b0F Sunny - Sunny, with a high near 49. West wind 0 to 8 mph.",
+  "AS OF 6:49 AM - Surface collector v3",
+  "Weather: Overnight 22\u00b0F Mostly Clear - Mostly clear, with a low around 22. Wind around 0 mph.",
   "Top story [A]: House collapses during fire in Roanoke",
-  "BTC $46,403 (-1.61957%)",
-  "Next launch: Falcon 9 Block 5 | Starlink Group 15-21 - 2026-12-20T20:59:29Z",
-  "Aircraft overhead in the box: 2",
-  "Quakes 2.5+ today: 50 (week 425)",
+  "BTC $46,492 (-1.48376%)",
+  "Next launch: Falcon 9 Block 5 | Starlink Group 15-21 - Dec 20, 3:59 PM",
+  "Aircraft overhead in the box: 5",
+  "Quakes 2.5+ today: 50 (week 424)",
   "Aurora: Kp now 1.33, max 3-day 5.0 - VA chance possible",
   "Cameras verified live: 0 of 10",
-  "ANOMALY: BTW moved -33.2% in 24h",
-  "Closest asteroid: (2020 AZ1) at 22.3 LD on 2026-Dec-22 14:26",
+  "ANOMALY: Kp forecast max 5.0 in 3 days - aurora possible from VA",
+  "Closest asteroid: (2020 AZ1) at 22.3 LD on Dec 22, 9:26 AM",
   "Next meteor shower: Ursids peaks 2026-12-22 (in 2d)"
  ],
- "points": 1719,
+ "points": 2238,
  "empire": {
   "desk": {
    "realized_closed_pnl_usd": 999.01,
@@ -2533,5 +3100,5 @@
    "source": "contest-ledger-internal.md (2026-12-18 audit)"
   }
  },
- "published_at": "2026-12-20T06:42:27-05:00"
+ "published_at": "2026-12-20T06:51:26-05:00"
 }
