@@ -1,0 +1,2537 @@
+{
+ "generated_at": "2026-12-20T06:18:19.399641-05:00",
+ "weather": {
+  "grid": "RNK 51,68",
+  "periods": [
+   {
+    "name": "Today",
+    "temp": 49,
+    "unit": "F",
+    "short": "Sunny",
+    "detailed": "Sunny, with a high near 49. West wind 0 to 8 mph.",
+    "wind": "W 0 to 8 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 0,
+    "is_daytime": true
+   },
+   {
+    "name": "Tonight",
+    "temp": 32,
+    "unit": "F",
+    "short": "Clear",
+    "detailed": "Clear, with a low around 32. West wind 3 to 10 mph, with gusts as high as 26 mph.",
+    "wind": "W 3 to 10 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 0,
+    "is_daytime": false
+   },
+   {
+    "name": "Monday",
+    "temp": 52,
+    "unit": "F",
+    "short": "Sunny",
+    "detailed": "Sunny, with a high near 52. West wind 1 to 12 mph, with gusts as high as 28 mph.",
+    "wind": "W 1 to 12 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 0,
+    "is_daytime": true
+   },
+   {
+    "name": "Monday Night",
+    "temp": 32,
+    "unit": "F",
+    "short": "Mostly Clear",
+    "detailed": "Mostly clear, with a low around 32. Wind around 0 mph.",
+    "wind": "0 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 0,
+    "is_daytime": false
+   },
+   {
+    "name": "Tuesday",
+    "temp": 57,
+    "unit": "F",
+    "short": "Sunny",
+    "detailed": "Sunny, with a high near 57. Southeast wind 0 to 7 mph.",
+    "wind": "SE 0 to 7 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 1,
+    "is_daytime": true
+   },
+   {
+    "name": "Tuesday Night",
+    "temp": 41,
+    "unit": "F",
+    "short": "Mostly Cloudy then Chance Light Rain",
+    "detailed": "A chance of rain after 1am. Mostly cloudy, with a low around 41. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible.",
+    "wind": "SE 5 to 9 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 51,
+    "is_daytime": false
+   },
+   {
+    "name": "Wednesday",
+    "temp": 59,
+    "unit": "F",
+    "short": "Light Rain",
+    "detailed": "Rain. Cloudy, with a high near 59. Chance of precipitation is 100%.",
+    "wind": "SE 7 to 12 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 99,
+    "is_daytime": true
+   },
+   {
+    "name": "Wednesday Night",
+    "temp": 46,
+    "unit": "F",
+    "short": "Light Rain",
+    "detailed": "Rain. Cloudy, with a low around 46. Chance of precipitation is 90%.",
+    "wind": "S 3 to 7 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 94,
+    "is_daytime": false
+   },
+   {
+    "name": "Thursday",
+    "temp": 52,
+    "unit": "F",
+    "short": "Light Rain",
+    "detailed": "Rain before 1pm. Cloudy, with a high near 52. Chance of precipitation is 90%.",
+    "wind": "W 8 to 13 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 94,
+    "is_daytime": true
+   },
+   {
+    "name": "Thursday Night",
+    "temp": 24,
+    "unit": "F",
+    "short": "Mostly Cloudy",
+    "detailed": "Mostly cloudy, with a low around 24.",
+    "wind": "W 14 to 17 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 7,
+    "is_daytime": false
+   },
+   {
+    "name": "Christmas Day",
+    "temp": 39,
+    "unit": "F",
+    "short": "Mostly Sunny",
+    "detailed": "Mostly sunny, with a high near 39.",
+    "wind": "W 14 to 20 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 3,
+    "is_daytime": true
+   },
+   {
+    "name": "Friday Night",
+    "temp": 27,
+    "unit": "F",
+    "short": "Mostly Clear",
+    "detailed": "Mostly clear, with a low around 27.",
+    "wind": "W 3 to 12 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 1,
+    "is_daytime": false
+   },
+   {
+    "name": "Saturday",
+    "temp": 50,
+    "unit": "F",
+    "short": "Mostly Sunny",
+    "detailed": "Mostly sunny, with a high near 50.",
+    "wind": "SW 2 to 6 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 0,
+    "is_daytime": true
+   },
+   {
+    "name": "Saturday Night",
+    "temp": 32,
+    "unit": "F",
+    "short": "Partly Cloudy",
+    "detailed": "Partly cloudy, with a low around 32.",
+    "wind": "W 2 mph",
+    "humidity": null,
+    "dewpoint_f": null,
+    "precip_prob": 14,
+    "is_daytime": false
+   }
+  ],
+  "hourly": [
+   {
+    "start": "2026-12-20T06:00:00-05:00",
+    "temp": 26,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 71
+   },
+   {
+    "start": "2026-12-20T07:00:00-05:00",
+    "temp": 26,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 70
+   },
+   {
+    "start": "2026-12-20T08:00:00-05:00",
+    "temp": 28,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 65
+   },
+   {
+    "start": "2026-12-20T09:00:00-05:00",
+    "temp": 33,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 59
+   },
+   {
+    "start": "2026-12-20T10:00:00-05:00",
+    "temp": 38,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 55
+   },
+   {
+    "start": "2026-12-20T11:00:00-05:00",
+    "temp": 40,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 54
+   },
+   {
+    "start": "2026-12-20T12:00:00-05:00",
+    "temp": 42,
+    "short": "Mostly Sunny",
+    "precip_prob": 0,
+    "humidity": 51
+   },
+   {
+    "start": "2026-12-20T13:00:00-05:00",
+    "temp": 45,
+    "short": "Partly Sunny",
+    "precip_prob": 0,
+    "humidity": 47
+   },
+   {
+    "start": "2026-12-20T14:00:00-05:00",
+    "temp": 47,
+    "short": "Mostly Sunny",
+    "precip_prob": 0,
+    "humidity": 44
+   },
+   {
+    "start": "2026-12-20T15:00:00-05:00",
+    "temp": 49,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 41
+   },
+   {
+    "start": "2026-12-20T16:00:00-05:00",
+    "temp": 47,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 43
+   },
+   {
+    "start": "2026-12-20T17:00:00-05:00",
+    "temp": 45,
+    "short": "Sunny",
+    "precip_prob": 0,
+    "humidity": 46
+   },
+   {
+    "start": "2026-12-20T18:00:00-05:00",
+    "temp": 44,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 48
+   },
+   {
+    "start": "2026-12-20T19:00:00-05:00",
+    "temp": 42,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 49
+   },
+   {
+    "start": "2026-12-20T20:00:00-05:00",
+    "temp": 41,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 52
+   },
+   {
+    "start": "2026-12-20T21:00:00-05:00",
+    "temp": 40,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 52
+   },
+   {
+    "start": "2026-12-20T22:00:00-05:00",
+    "temp": 39,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 52
+   },
+   {
+    "start": "2026-12-20T23:00:00-05:00",
+    "temp": 39,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 53
+   },
+   {
+    "start": "2026-12-21T00:00:00-05:00",
+    "temp": 38,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 55
+   },
+   {
+    "start": "2026-12-21T01:00:00-05:00",
+    "temp": 38,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 58
+   },
+   {
+    "start": "2026-12-21T02:00:00-05:00",
+    "temp": 37,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 60
+   },
+   {
+    "start": "2026-12-21T03:00:00-05:00",
+    "temp": 37,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 63
+   },
+   {
+    "start": "2026-12-21T04:00:00-05:00",
+    "temp": 36,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 65
+   },
+   {
+    "start": "2026-12-21T05:00:00-05:00",
+    "temp": 35,
+    "short": "Clear",
+    "precip_prob": 0,
+    "humidity": 70
+   }
+  ],
+  "alerts": [],
+  "station": "KBCB",
+  "now": {
+   "temp": 24.6,
+   "unit": "F",
+   "short": "",
+   "wind": "0deg 0 mph",
+   "humidity": 80.231229428791,
+   "dewpoint_f": 19.4,
+   "pressure_inhg": 30.07,
+   "visibility_mi": 10.0,
+   "observed": "2026-12-20T10:35:00+00:00"
+  }
+ },
+ "openmeteo": {
+  "current": {
+   "time": "2026-12-20T06:15",
+   "interval": 900,
+   "temperature_2m": 27.9,
+   "apparent_temperature": 19.7,
+   "relative_humidity_2m": 59,
+   "dew_point_2m": 15.4,
+   "surface_pressure": 950.3,
+   "wind_speed_10m": 9.4,
+   "wind_direction_10m": 193,
+   "wind_gusts_10m": 11.2,
+   "cloud_cover": 0,
+   "precipitation": 0.0
+  },
+  "daily": {
+   "time": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "temperature_2m_max": [
+    49.9,
+    54.0,
+    54.9,
+    58.0,
+    61.5,
+    41.6,
+    53.6,
+    46.3,
+    50.4,
+    40.1
+   ],
+   "temperature_2m_min": [
+    27.0,
+    36.5,
+    36.5,
+    38.5,
+    29.4,
+    29.1,
+    31.1,
+    29.4,
+    28.3,
+    33.0
+   ],
+   "precipitation_probability_max": [
+    0,
+    1,
+    6,
+    97,
+    82,
+    20,
+    5,
+    12,
+    11,
+    10
+   ],
+   "precipitation_sum": [
+    0.0,
+    0.0,
+    0.0,
+    16.4,
+    33.6,
+    0.0,
+    0.0,
+    0.6,
+    0.0,
+    13.7
+   ],
+   "sunrise": [
+    "2026-12-20T07:32",
+    "2026-12-21T07:32",
+    "2026-12-22T07:33",
+    "2026-12-23T07:33",
+    "2026-12-24T07:34",
+    "2026-12-25T07:34",
+    "2026-12-26T07:34",
+    "2026-12-27T07:35",
+    "2026-12-28T07:35",
+    "2026-12-29T07:35"
+   ],
+   "sunset": [
+    "2026-12-20T17:07",
+    "2026-12-21T17:08",
+    "2026-12-22T17:08",
+    "2026-12-23T17:09",
+    "2026-12-24T17:10",
+    "2026-12-25T17:10",
+    "2026-12-26T17:11",
+    "2026-12-27T17:11",
+    "2026-12-28T17:12",
+    "2026-12-29T17:13"
+   ],
+   "wind_speed_10m_max": [
+    13.3,
+    25.1,
+    14.0,
+    20.9,
+    21.1,
+    26.0,
+    7.9,
+    21.1,
+    4.4,
+    18.5
+   ]
+  },
+  "hourly": [
+   {
+    "temperature_2m": 28.8,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 3.8,
+    "visibility": 20800.0,
+    "weather_code": 0,
+    "time": "2026-12-20T00:00"
+   },
+   {
+    "temperature_2m": 27.9,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 3.4,
+    "visibility": 26700.0,
+    "weather_code": 0,
+    "time": "2026-12-20T01:00"
+   },
+   {
+    "temperature_2m": 27.0,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 6.3,
+    "visibility": 30500.0,
+    "weather_code": 0,
+    "time": "2026-12-20T02:00"
+   },
+   {
+    "temperature_2m": 27.9,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 3.3,
+    "visibility": 36400.0,
+    "weather_code": 0,
+    "time": "2026-12-20T03:00"
+   },
+   {
+    "temperature_2m": 28.0,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 3.0,
+    "visibility": 35000.0,
+    "weather_code": 0,
+    "time": "2026-12-20T04:00"
+   },
+   {
+    "temperature_2m": 28.3,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 2.6,
+    "visibility": 32900.0,
+    "weather_code": 0,
+    "time": "2026-12-20T05:00"
+   },
+   {
+    "temperature_2m": 28.1,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 8.3,
+    "visibility": 31800.0,
+    "weather_code": 0,
+    "time": "2026-12-20T06:00"
+   },
+   {
+    "temperature_2m": 27.9,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 10.5,
+    "visibility": 30800.0,
+    "weather_code": 0,
+    "time": "2026-12-20T07:00"
+   },
+   {
+    "temperature_2m": 28.8,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 12.1,
+    "visibility": 30900.0,
+    "weather_code": 0,
+    "time": "2026-12-20T08:00"
+   },
+   {
+    "temperature_2m": 32.3,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 8.3,
+    "visibility": 31700.0,
+    "weather_code": 0,
+    "time": "2026-12-20T09:00"
+   },
+   {
+    "temperature_2m": 38.7,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 11.8,
+    "visibility": 36600.0,
+    "weather_code": 0,
+    "time": "2026-12-20T10:00"
+   },
+   {
+    "temperature_2m": 41.4,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 12.3,
+    "visibility": 38300.0,
+    "weather_code": 1,
+    "time": "2026-12-20T11:00"
+   },
+   {
+    "temperature_2m": 44.2,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 13.3,
+    "visibility": 40100.0,
+    "weather_code": 0,
+    "time": "2026-12-20T12:00"
+   },
+   {
+    "temperature_2m": 46.8,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 12.0,
+    "visibility": 45100.0,
+    "weather_code": 3,
+    "time": "2026-12-20T13:00"
+   },
+   {
+    "temperature_2m": 49.2,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 10.8,
+    "visibility": 49100.0,
+    "weather_code": 3,
+    "time": "2026-12-20T14:00"
+   },
+   {
+    "temperature_2m": 49.9,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 12.6,
+    "visibility": 48400.0,
+    "weather_code": 0,
+    "time": "2026-12-20T15:00"
+   },
+   {
+    "temperature_2m": 48.7,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 12.0,
+    "visibility": 45500.0,
+    "weather_code": 0,
+    "time": "2026-12-20T16:00"
+   },
+   {
+    "temperature_2m": 43.9,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 8.7,
+    "visibility": 37000.0,
+    "weather_code": 0,
+    "time": "2026-12-20T17:00"
+   },
+   {
+    "temperature_2m": 41.4,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 10.4,
+    "visibility": 37800.0,
+    "weather_code": 0,
+    "time": "2026-12-20T18:00"
+   },
+   {
+    "temperature_2m": 40.0,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 10.3,
+    "visibility": 43400.0,
+    "weather_code": 0,
+    "time": "2026-12-20T19:00"
+   },
+   {
+    "temperature_2m": 37.8,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 8.0,
+    "visibility": 41200.0,
+    "weather_code": 0,
+    "time": "2026-12-20T20:00"
+   },
+   {
+    "temperature_2m": 38.2,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 4.4,
+    "visibility": 46800.0,
+    "weather_code": 0,
+    "time": "2026-12-20T21:00"
+   },
+   {
+    "temperature_2m": 38.8,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 6.1,
+    "visibility": 50000.0,
+    "weather_code": 0,
+    "time": "2026-12-20T22:00"
+   },
+   {
+    "temperature_2m": 38.0,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 5.1,
+    "visibility": 43600.0,
+    "weather_code": 0,
+    "time": "2026-12-20T23:00"
+   },
+   {
+    "temperature_2m": 36.8,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 7.2,
+    "visibility": 39300.0,
+    "weather_code": 0,
+    "time": "2026-12-21T00:00"
+   },
+   {
+    "temperature_2m": 36.5,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 13.4,
+    "visibility": 31800.0,
+    "weather_code": 0,
+    "time": "2026-12-21T01:00"
+   },
+   {
+    "temperature_2m": 36.5,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 13.7,
+    "visibility": 29400.0,
+    "weather_code": 0,
+    "time": "2026-12-21T02:00"
+   },
+   {
+    "temperature_2m": 36.9,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 16.6,
+    "visibility": 29700.0,
+    "weather_code": 0,
+    "time": "2026-12-21T03:00"
+   },
+   {
+    "temperature_2m": 37.5,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 18.7,
+    "visibility": 31300.0,
+    "weather_code": 0,
+    "time": "2026-12-21T04:00"
+   },
+   {
+    "temperature_2m": 37.3,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 17.6,
+    "visibility": 30500.0,
+    "weather_code": 0,
+    "time": "2026-12-21T05:00"
+   },
+   {
+    "temperature_2m": 37.0,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 17.9,
+    "visibility": 28700.0,
+    "weather_code": 0,
+    "time": "2026-12-21T06:00"
+   },
+   {
+    "temperature_2m": 36.7,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 20.0,
+    "visibility": 25900.0,
+    "weather_code": 0,
+    "time": "2026-12-21T07:00"
+   },
+   {
+    "temperature_2m": 36.9,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 21.7,
+    "visibility": 24200.0,
+    "weather_code": 0,
+    "time": "2026-12-21T08:00"
+   },
+   {
+    "temperature_2m": 39.8,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 22.3,
+    "visibility": 24500.0,
+    "weather_code": 0,
+    "time": "2026-12-21T09:00"
+   },
+   {
+    "temperature_2m": 42.9,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 23.9,
+    "visibility": 24900.0,
+    "weather_code": 0,
+    "time": "2026-12-21T10:00"
+   },
+   {
+    "temperature_2m": 45.9,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 25.1,
+    "visibility": 25600.0,
+    "weather_code": 0,
+    "time": "2026-12-21T11:00"
+   },
+   {
+    "temperature_2m": 48.4,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 24.0,
+    "visibility": 27300.0,
+    "weather_code": 0,
+    "time": "2026-12-21T12:00"
+   },
+   {
+    "temperature_2m": 50.7,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 22.0,
+    "visibility": 30200.0,
+    "weather_code": 0,
+    "time": "2026-12-21T13:00"
+   },
+   {
+    "temperature_2m": 52.7,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 19.7,
+    "visibility": 34000.0,
+    "weather_code": 0,
+    "time": "2026-12-21T14:00"
+   },
+   {
+    "temperature_2m": 53.9,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 17.5,
+    "visibility": 36700.0,
+    "weather_code": 0,
+    "time": "2026-12-21T15:00"
+   },
+   {
+    "temperature_2m": 53.1,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 13.5,
+    "visibility": 36900.0,
+    "weather_code": 0,
+    "time": "2026-12-21T16:00"
+   },
+   {
+    "temperature_2m": 48.4,
+    "precipitation_probability": 1,
+    "precipitation": 0.0,
+    "wind_speed_10m": 7.6,
+    "visibility": 31300.0,
+    "weather_code": 0,
+    "time": "2026-12-21T17:00"
+   },
+   {
+    "temperature_2m": 45.2,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 3.6,
+    "visibility": 30100.0,
+    "weather_code": 0,
+    "time": "2026-12-21T18:00"
+   },
+   {
+    "temperature_2m": 44.0,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 3.6,
+    "visibility": 29200.0,
+    "weather_code": 0,
+    "time": "2026-12-21T19:00"
+   },
+   {
+    "temperature_2m": 43.4,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 5.7,
+    "visibility": 28800.0,
+    "weather_code": 0,
+    "time": "2026-12-21T20:00"
+   },
+   {
+    "temperature_2m": 42.7,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 5.1,
+    "visibility": 27900.0,
+    "weather_code": 0,
+    "time": "2026-12-21T21:00"
+   },
+   {
+    "temperature_2m": 41.2,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 2.3,
+    "visibility": 25400.0,
+    "weather_code": 0,
+    "time": "2026-12-21T22:00"
+   },
+   {
+    "temperature_2m": 39.7,
+    "precipitation_probability": 0,
+    "precipitation": 0.0,
+    "wind_speed_10m": 2.4,
+    "visibility": 24635.0,
+    "weather_code": 0,
+    "time": "2026-12-21T23:00"
+   }
+  ],
+  "moon": {
+   "age_days": 11.0,
+   "phase": "Waxing Gibbous",
+   "illumination_pct": 85,
+   "source": "computed"
+  }
+ },
+ "river": null,
+ "quakes": {
+  "count_24h": 50,
+  "bands_day": {
+   "2.5-3.9": 24,
+   "4.0-4.9": 23,
+   "5.0-5.9": 3,
+   "6.0+": 0
+  },
+  "week_count": 425,
+  "bands_week": {
+   "2.5-3.9": 270,
+   "4.0-4.9": 121,
+   "5.0-5.9": 33,
+   "6.0+": 1
+  },
+  "largest_day": {
+   "mag": 5.8,
+   "place": "South Sandwich Islands region",
+   "title": "M 5.8 - South Sandwich Islands region"
+  },
+  "nearest_day": {
+   "mag": 4.8,
+   "place": "43 km S of Guisa, Cuba",
+   "dist_mi": 1228
+  }
+ },
+ "aqi": {
+  "us_aqi": 28,
+  "european_aqi": 23,
+  "pm2_5": 6.7,
+  "pm10": 7.2,
+  "ozone": 63.0,
+  "co": 147.0,
+  "no2": 2.6,
+  "at": "2026-12-20T06:00"
+ },
+ "crypto": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "price": 46403,
+   "chg24": -1.61957,
+   "chg7d": -3.8314,
+   "mcap": 933840961464,
+   "vol24": 14496115013,
+   "ath": 126080,
+   "ath_dist_pct": -63.19521,
+   "rank": 1
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "price": 1547.24,
+   "chg24": -1.26302,
+   "chg7d": 4.0544,
+   "mcap": 189258851653,
+   "vol24": 5389794773,
+   "ath": 4946.05,
+   "ath_dist_pct": -68.71764,
+   "rank": 2
+  },
+  {
+   "sym": "USDT",
+   "name": "Tether",
+   "price": 0.999476,
+   "chg24": 0.01473,
+   "chg7d": -0.0172,
+   "mcap": 170083418348,
+   "vol24": 22780668622,
+   "ath": 1.32,
+   "ath_dist_pct": -24.45926,
+   "rank": 3
+  },
+  {
+   "sym": "USDC",
+   "name": "USDC",
+   "price": 0.999711,
+   "chg24": 0.00146,
+   "chg7d": -0.0089,
+   "mcap": 69351238026,
+   "vol24": 5282482528,
+   "ath": 1.043,
+   "ath_dist_pct": -4.19307,
+   "rank": 4
+  },
+  {
+   "sym": "BNB",
+   "name": "BNB",
+   "price": 451.02,
+   "chg24": -0.95841,
+   "chg7d": -0.5548,
+   "mcap": 59312654040,
+   "vol24": 240550485,
+   "ath": 1369.99,
+   "ath_dist_pct": -67.07873,
+   "rank": 5
+  },
+  {
+   "sym": "XRP",
+   "name": "XRP",
+   "price": 0.782573,
+   "chg24": -1.91188,
+   "chg7d": -0.6527,
+   "mcap": 49886404267,
+   "vol24": 786670142,
+   "ath": 3.65,
+   "ath_dist_pct": -78.53834,
+   "rank": 6
+  },
+  {
+   "sym": "SOL",
+   "name": "Solana",
+   "price": 59.79,
+   "chg24": -0.23124,
+   "chg7d": 2.8121,
+   "mcap": 35628778048,
+   "vol24": 1564106086,
+   "ath": 293.31,
+   "ath_dist_pct": -79.61416,
+   "rank": 7
+  },
+  {
+   "sym": "FIGR_HELOC",
+   "name": "Figure Heloc",
+   "price": 1.065,
+   "chg24": 4.00563,
+   "chg7d": 0.0054,
+   "mcap": 30386997043,
+   "vol24": 4518428,
+   "ath": 1.076,
+   "ath_dist_pct": -0.98489,
+   "rank": 8
+  },
+  {
+   "sym": "TRX",
+   "name": "TRON",
+   "price": 0.280667,
+   "chg24": -0.86228,
+   "chg7d": 2.2286,
+   "mcap": 26689590573,
+   "vol24": 186531811,
+   "ath": 0.431288,
+   "ath_dist_pct": -34.9236,
+   "rank": 9
+  },
+  {
+   "sym": "HYPE",
+   "name": "Hyperliquid",
+   "price": 66.24,
+   "chg24": -0.39286,
+   "chg7d": 8.2599,
+   "mcap": 15588347701,
+   "vol24": 423811012,
+   "ath": 97.96,
+   "ath_dist_pct": -32.38035,
+   "rank": 10
+  },
+  {
+   "sym": "ZEC",
+   "name": "Zcash",
+   "price": 669.25,
+   "chg24": -1.40854,
+   "chg7d": -8.3055,
+   "mcap": 11444640431,
+   "vol24": 271678892,
+   "ath": 3191.93,
+   "ath_dist_pct": -79.03312,
+   "rank": 11
+  },
+  {
+   "sym": "LEO",
+   "name": "LEO Token",
+   "price": 8.92,
+   "chg24": -0.62351,
+   "chg7d": -7.6038,
+   "mcap": 8201249772,
+   "vol24": 986467,
+   "ath": 10.61,
+   "ath_dist_pct": -15.99351,
+   "rank": 12
+  },
+  {
+   "sym": "DOGE",
+   "name": "Dogecoin",
+   "price": 0.050035,
+   "chg24": -0.74821,
+   "chg7d": 2.3279,
+   "mcap": 7865686773,
+   "vol24": 262854565,
+   "ath": 0.731578,
+   "ath_dist_pct": -93.16071,
+   "rank": 13
+  },
+  {
+   "sym": "USDS",
+   "name": "USDS",
+   "price": 1.0,
+   "chg24": 0.03971,
+   "chg7d": 0.0446,
+   "mcap": 7497919268,
+   "vol24": 82242156,
+   "ath": 1.057,
+   "ath_dist_pct": -5.39397,
+   "rank": 14
+  },
+  {
+   "sym": "XMR",
+   "name": "Monero",
+   "price": 373.53,
+   "chg24": 2.81515,
+   "chg7d": 9.0447,
+   "mcap": 7039641083,
+   "vol24": 39661062,
+   "ath": 797.73,
+   "ath_dist_pct": -53.17641,
+   "rank": 15
+  },
+  {
+   "sym": "LINK",
+   "name": "Chainlink",
+   "price": 7.92,
+   "chg24": -1.00485,
+   "chg7d": 8.6911,
+   "mcap": 6159440059,
+   "vol24": 97726554,
+   "ath": 52.7,
+   "ath_dist_pct": -84.9781,
+   "rank": 16
+  },
+  {
+   "sym": "WBT",
+   "name": "WhiteBIT Coin",
+   "price": 48.64,
+   "chg24": -1.67325,
+   "chg7d": -2.2449,
+   "mcap": 5763663982,
+   "vol24": 76982331,
+   "ath": 87.91,
+   "ath_dist_pct": -44.67574,
+   "rank": 17
+  },
+  {
+   "sym": "ADA",
+   "name": "Cardano",
+   "price": 0.132142,
+   "chg24": -2.3428,
+   "chg7d": 5.5078,
+   "mcap": 4969784442,
+   "vol24": 154025273,
+   "ath": 3.09,
+   "ath_dist_pct": -95.71928,
+   "rank": 18
+  },
+  {
+   "sym": "USDE",
+   "name": "Ethena USDe",
+   "price": 0.999629,
+   "chg24": 0.00572,
+   "chg7d": 0.0008,
+   "mcap": 4788945772,
+   "vol24": 10859568,
+   "ath": 1.034,
+   "ath_dist_pct": -3.32632,
+   "rank": 19
+  },
+  {
+   "sym": "DAI",
+   "name": "Dai",
+   "price": 1.0,
+   "chg24": 0.00172,
+   "chg7d": 0.0452,
+   "mcap": 4217867687,
+   "vol24": 57053184,
+   "ath": 1.22,
+   "ath_dist_pct": -17.9576,
+   "rank": 20
+  },
+  {
+   "sym": "XLM",
+   "name": "Stellar",
+   "price": 0.117551,
+   "chg24": -2.13263,
+   "chg7d": -6.2176,
+   "mcap": 4193085926,
+   "vol24": 65288126,
+   "ath": 0.875563,
+   "ath_dist_pct": -86.57428,
+   "rank": 21
+  },
+  {
+   "sym": "BCH",
+   "name": "Bitcoin Cash",
+   "price": 183.02,
+   "chg24": -1.42608,
+   "chg7d": -2.5441,
+   "mcap": 3684720160,
+   "vol24": 77981655,
+   "ath": 3785.82,
+   "ath_dist_pct": -95.16565,
+   "rank": 22
+  },
+  {
+   "sym": "LTC",
+   "name": "Litecoin",
+   "price": 42.81,
+   "chg24": -1.12981,
+   "chg7d": 5.255,
+   "mcap": 3336766552,
+   "vol24": 161938825,
+   "ath": 410.26,
+   "ath_dist_pct": -89.56645,
+   "rank": 23
+  },
+  {
+   "sym": "NEAR",
+   "name": "NEAR Protocol",
+   "price": 2.36,
+   "chg24": -2.63402,
+   "chg7d": -6.5416,
+   "mcap": 3097559135,
+   "vol24": 208294873,
+   "ath": 20.44,
+   "ath_dist_pct": -88.47344,
+   "rank": 24
+  },
+  {
+   "sym": "CC",
+   "name": "Canton",
+   "price": 0.076284,
+   "chg24": -2.91263,
+   "chg7d": 9.0444,
+   "mcap": 3070654373,
+   "vol24": 4003310,
+   "ath": 0.194152,
+   "ath_dist_pct": -60.709,
+   "rank": 25
+  },
+  {
+   "sym": "RLUSD",
+   "name": "Ripple USD",
+   "price": 0.999728,
+   "chg24": -0.01256,
+   "chg7d": -0.0036,
+   "mcap": 3066268206,
+   "vol24": 247644971,
+   "ath": 1.073,
+   "ath_dist_pct": -6.81293,
+   "rank": 26
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "price": 3635.25,
+   "chg24": -0.16017,
+   "chg7d": -1.8961,
+   "mcap": 2940896486,
+   "vol24": 34850740,
+   "ath": 5504.62,
+   "ath_dist_pct": -33.95999,
+   "rank": 27
+  },
+  {
+   "sym": "UNI",
+   "name": "Uniswap",
+   "price": 4.51,
+   "chg24": 0.53607,
+   "chg7d": 12.1946,
+   "mcap": 2729971376,
+   "vol24": 198498073,
+   "ath": 44.92,
+   "ath_dist_pct": -89.96518,
+   "rank": 28
+  },
+  {
+   "sym": "AVAX",
+   "name": "Avalanche",
+   "price": 6.03,
+   "chg24": -2.35205,
+   "chg7d": 2.819,
+   "mcap": 2696022301,
+   "vol24": 92961513,
+   "ath": 144.96,
+   "ath_dist_pct": -95.83967,
+   "rank": 29
+  },
+  {
+   "sym": "USDG",
+   "name": "Global Dollar",
+   "price": 1.0,
+   "chg24": 0.00555,
+   "chg7d": 0.0009,
+   "mcap": 2584694844,
+   "vol24": 140957214,
+   "ath": 1.65,
+   "ath_dist_pct": -39.55784,
+   "rank": 30
+  },
+  {
+   "sym": "USYC",
+   "name": "Circle USYC",
+   "price": 1.15,
+   "chg24": 0.0,
+   "chg7d": 0.0607,
+   "mcap": 2522393259,
+   "vol24": 0.0,
+   "ath": 1.15,
+   "ath_dist_pct": 0.0,
+   "rank": 31
+  },
+  {
+   "sym": "PYUSD",
+   "name": "PayPal USD",
+   "price": 1.0,
+   "chg24": 0.03386,
+   "chg7d": 0.0416,
+   "mcap": 2518710343,
+   "vol24": 21059532,
+   "ath": 1.021,
+   "ath_dist_pct": -2.0038,
+   "rank": 32
+  },
+  {
+   "sym": "SUI",
+   "name": "Sui",
+   "price": 0.593648,
+   "chg24": -3.73936,
+   "chg7d": 0.7831,
+   "mcap": 2469364125,
+   "vol24": 202129159,
+   "ath": 5.35,
+   "ath_dist_pct": -88.89664,
+   "rank": 33
+  },
+  {
+   "sym": "USDY",
+   "name": "Ondo US Dollar Yield",
+   "price": 1.16,
+   "chg24": 0.04921,
+   "chg7d": 0.1231,
+   "mcap": 2381345422,
+   "vol24": 2245917,
+   "ath": 1.26,
+   "ath_dist_pct": -8.39151,
+   "rank": 34
+  },
+  {
+   "sym": "BUIDL",
+   "name": "BlackRock USD Institutional Digital Liquidity Fund",
+   "price": 1.0,
+   "chg24": 0.0,
+   "chg7d": 0.0,
+   "mcap": 2380888062,
+   "vol24": 0.0,
+   "ath": 1.0,
+   "ath_dist_pct": 0.0,
+   "rank": 35
+  },
+  {
+   "sym": "EURSAFO",
+   "name": "Spiko Amundi Overnight Swap Fund (EUR)",
+   "price": 1.088,
+   "chg24": -0.04683,
+   "chg7d": -0.9982,
+   "mcap": 2317126108,
+   "vol24": 0.0,
+   "ath": 1.18,
+   "ath_dist_pct": -8.06605,
+   "rank": 36
+  },
+  {
+   "sym": "GRAM",
+   "name": "Gram (prev. Toncoin)",
+   "price": 0.755937,
+   "chg24": -0.38047,
+   "chg7d": -3.4279,
+   "mcap": 2212576368,
+   "vol24": 21423190,
+   "ath": 8.25,
+   "ath_dist_pct": -90.84113,
+   "rank": 37
+  },
+  {
+   "sym": "HBAR",
+   "name": "Hedera",
+   "price": 0.04759422,
+   "chg24": -2.30036,
+   "chg7d": -0.3704,
+   "mcap": 2110770232,
+   "vol24": 45771429,
+   "ath": 0.569229,
+   "ath_dist_pct": -91.63883,
+   "rank": 38
+  },
+  {
+   "sym": "TAO",
+   "name": "Bittensor",
+   "price": 172.81,
+   "chg24": -3.7457,
+   "chg7d": 14.6365,
+   "mcap": 2027569237,
+   "vol24": 88949680,
+   "ath": 757.6,
+   "ath_dist_pct": -77.19023,
+   "rank": 39
+  },
+  {
+   "sym": "USD1",
+   "name": "USD1",
+   "price": 0.998823,
+   "chg24": 0.00624,
+   "chg7d": 0.0152,
+   "mcap": 1979478193,
+   "vol24": 256468522,
+   "ath": 1.048,
+   "ath_dist_pct": -4.68627,
+   "rank": 40
+  },
+  {
+   "sym": "SHIB",
+   "name": "Shiba Inu",
+   "price": 3.22e-06,
+   "chg24": -3.09864,
+   "chg7d": -1.0034,
+   "mcap": 1897724076,
+   "vol24": 32228359,
+   "ath": 8.616e-05,
+   "ath_dist_pct": -96.26197,
+   "rank": 41
+  },
+  {
+   "sym": "QNT",
+   "name": "Quant",
+   "price": 122.74,
+   "chg24": 0.11965,
+   "chg7d": 3.137,
+   "mcap": 1786609886,
+   "vol24": 29381538,
+   "ath": 427.42,
+   "ath_dist_pct": -71.28392,
+   "rank": 42
+  },
+  {
+   "sym": "U",
+   "name": "United Stables",
+   "price": 0.999983,
+   "chg24": 0.0321,
+   "chg7d": -0.0026,
+   "mcap": 1780615441,
+   "vol24": 120850045,
+   "ath": 1.008,
+   "ath_dist_pct": -0.77353,
+   "rank": 43
+  },
+  {
+   "sym": "CRO",
+   "name": "Cronos",
+   "price": 0.03318089,
+   "chg24": -4.94326,
+   "chg7d": -1.425,
+   "mcap": 1764250887,
+   "vol24": 5308477,
+   "ath": 0.891544,
+   "ath_dist_pct": -96.27827,
+   "rank": 44
+  },
+  {
+   "sym": "BTW",
+   "name": "Bitway",
+   "price": 2.4,
+   "chg24": -33.24556,
+   "chg7d": -44.2988,
+   "mcap": 1722869888,
+   "vol24": 15138455,
+   "ath": 5.11,
+   "ath_dist_pct": -53.07867,
+   "rank": 45
+  },
+  {
+   "sym": "PEPE",
+   "name": "Pepe",
+   "price": 4.07e-06,
+   "chg24": -2.83404,
+   "chg7d": 12.723,
+   "mcap": 1712974287,
+   "vol24": 179757531,
+   "ath": 2.803e-05,
+   "ath_dist_pct": -85.47241,
+   "rank": 46
+  },
+  {
+   "sym": "ENA",
+   "name": "Ethena",
+   "price": 0.125506,
+   "chg24": 1.9968,
+   "chg7d": 24.5591,
+   "mcap": 1706102132,
+   "vol24": 378504314,
+   "ath": 1.52,
+   "ath_dist_pct": -91.7305,
+   "rank": 47
+  },
+  {
+   "sym": "OKB",
+   "name": "OKB",
+   "price": 80.84,
+   "chg24": -1.28748,
+   "chg7d": -6.4536,
+   "mcap": 1697669302,
+   "vol24": 10461073,
+   "ath": 228.74,
+   "ath_dist_pct": -64.65786,
+   "rank": 48
+  },
+  {
+   "sym": "USDF",
+   "name": "Falcon USD",
+   "price": 0.995838,
+   "chg24": -0.00056,
+   "chg7d": -0.0217,
+   "mcap": 1621072809,
+   "vol24": 403698,
+   "ath": 1.075,
+   "ath_dist_pct": -7.32791,
+   "rank": 49
+  },
+  {
+   "sym": "PAXG",
+   "name": "PAX Gold",
+   "price": 3629.28,
+   "chg24": -0.11726,
+   "chg7d": -2.0518,
+   "mcap": 1582689818,
+   "vol24": 21563968,
+   "ath": 5619.09,
+   "ath_dist_pct": -35.41153,
+   "rank": 50
+  }
+ ],
+ "news": [
+  {
+   "title": "House collapses during fire in Roanoke",
+   "link": "https://www.wdbj7.com/2026/12/19/house-collapses-during-fire-roanoke/",
+   "summary": "No injuries were reported in a house fire Saturday, December 19, according to Roanoke Fire-EMS.",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-19T17:34:44-05:00",
+   "grade": "A",
+   "body": "House collapses during fire in Roanoke Skip to content Share Add Us On Google Add as a preferred source on Google ROANOKE, Va. (WDBJ) - A house has collapsed during a fire Saturday, December 19, according to Roanoke Fire-EMS. Firefighters say they responded at 1:07 p.m. to reports of a structure fire on the 1400 block of Loudon Ave NW, where flames and smoke were coming from a two-story home. As crews searched the home, they reported unsafe interior structural conditions, including missing or unstable parts of the floor. Firefighters say the team transitioned to exterior attack. A structural collapse took place shortly after, according to firefighters. No injuries were reported. Firefighters say they continued extinguishing the fire and will remain on scene as heavy equipment is brought in to ensure the structure is safely collapsed. Copyright 2026 WDBJ. All rights reserved. Most Read Man and woman found dead in Roanoke shooting Woman and her dog surrounded by coyotes rescued by stranger Roanoke PD in search of man seen breaking into Grandin restaurant Search efforts continue for missing Radford University student First Alert: tracking impacts on holiday travel Tazewell business owner arrested on child porn charges \u2018This was it for us\u2019: Afton Mountain rockslide survivors speak out for first time Latest News Hundreds gather at Southwest Virginia Veterans Cemetery for National Wreaths Across America Day Saturday Evening Update Man and woman found dead in Roanoke shooting Search efforts continue for missing Radford University student New Doc Highlights Independence Bowl, VT's Rise With Frank Beamer VT's Luke Reynolds Claims 2026 Dudley Award, Named AP First Team All-American Chronic Wasting Disease Confirmed In Deer For The First Time In Grayson County"
+  },
+  {
+   "title": "Genevi\u00e8ve Bujold, star of Anne of the Thousand Days and Coma, dies aged 84",
+   "link": "https://www.theguardian.com/film/2026/dec/18/genevieve-bujold-dead",
+   "summary": "Bujold, nominated for an Oscar for her star-marking role as Anne Boleyn, appeared in over 70 films in 50-year career Genevi\u00e8ve Bujold, the Qu\u00e9b\u00e9cois actor who stole hearts as Anne Boleyn in Anne of the Thousand Days and starred in Dead Ringers, Obsession and Coma, died on Friday in Los Angeles at the age of 84. \u201cWith heavy hearts, we say goodbye to our beloved mother, Genevi\u00e8ve Bujold, who passed away early this morning,\u201d her family said in a statement given to the Hollywood Reporter . \u201cShe love",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-18T20:48:02+00:00",
+   "grade": "A",
+   "body": "Genevi\u00e8ve Bujold, star of Anne of the Thousand Days and Coma, dies aged 84 | Movies | The Guardian Skip to main content Skip to navigation A portrait of Canadian actor Genevieve Bujold on 21 February 1970. Photograph: Express/Getty Images View image in fullscreen A portrait of Canadian actor Genevieve Bujold on 21 February 1970. Photograph: Express/Getty Images Genevi\u00e8ve Bujold, star of Anne of the Thousand Days and Coma, dies aged 84 Bujold, nominated for an Oscar for her star-marking role as Anne Boleyn, appeared in over 70 films in 50-year career Genevi\u00e8ve Bujold, the Qu\u00e9b\u00e9cois actor who stole hearts as Anne Boleyn in Anne of the Thousand Days and starred in Dead Ringers, Obsession and Coma, died on Friday in Los Angeles at the age of 84. \u201cWith heavy hearts, we say goodbye to our beloved mother, Genevi\u00e8ve Bujold, who passed away early this morning,\u201d her family said in a statement given to the Hollywood Reporter . \u201cShe loved two things above all, her family and cinema. That devotion never wavered. She taught us to be true to ourselves and to walk our own path, a lesson evident in both her work and the way she lived her life. \u201cWe feel blessed to have had so much time with her and to be able to return always to her extraordinary work. We ask for privacy as we grieve and remember her.\u201d The Montreal native, the daughter of a bus driver and a maid, was just 26 when Hal B Wallis, the Casablanca producer, handpicked her to play the doomed Queen Anne opposite Richard Burton in the 1969 costume drama. Wallis had initially eyed Burton\u2019s wife Elizabeth Taylor for the role, but switched course after seeing Bujold\u2019s performance in the 1968 Canadian drama Isabel. \u201cThe minute she appeared on the screen, I was riveted,\u201d he wrote in his 1980 autobiography Starmaker. \u201cI saw a tiny, seemingly fragile woman made of steel \u2013 willful, passionate, intense.\u201d View image in fullscreen Bujold, centre, with double Jeremy Irons in Dead Ringers Photograph: Morgan Creek Entertainment/Allstar Bujold took some convincing. \u201cI was young, independent and opinionated,\u201d she recalled to the Los Angeles Times in 2018. \u201cI got a call saying that Hal Wallis, the great Hal Wallis, wanted to talk to me. He wanted to give me the role of Anne and asked me for a screen test. Me, in my kitchen in the east end of Montreal, said, \u2018No, I don\u2019t want a screen test.\u2019 He told me afterward he kind of loved that because he thought that was the spirit of Anne.\u201d Audiences and critics alike embraced Bujold\u2019s feisty interpretation of the mysterious queen: Anne of the Thousand Days, directed by Charles Jarrott, received 10 Oscar nominations, including best actress for Bujold, who lost to Maggie Smith for The Prime of Miss Jean Brodie. Bujold went on to an eclectic career defined by variety, appearing in more than 70 films in a career that spanned 50 years. She was at once choosy and curious with new roles \u2013 \u201cIt\u2019ll come if it\u2019s supposed to come. I\u2019ll say yes if I\u2019m supposed to say yes. I will know,\u201d she said"
+  },
+  {
+   "title": "Guardian publishes US government records on RFK Jr\u2019s trip to Samoa",
+   "link": "https://www.theguardian.com/us-news/2026/dec/18/rfk-jr-government-records-samoa-trip",
+   "summary": "Kennedy said his 2019 Samoa trip \u2018had nothing to do with vaccines\u2019. Now his testimony is subject of Senate inquiry RFK Jr said a tragedy in Samoa created a \u2018natural experiment\u2019, then tried to exploit it Robert F Kennedy Jr traveled to Samoa in May and June 2019, when he was chair and chief legal counsel of one of the world\u2019s leading anti-vaccine groups, Children\u2019s Health Defense. Months later, a measles outbreak killed 83 people in the Pacific island country, mostly children under the age of fiv",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-18T17:58:54+00:00",
+   "grade": "A",
+   "body": "Guardian publishes US government records on RFK Jr\u2019s trip to Samoa | Robert F Kennedy Jr | The Guardian Skip to main content Skip to navigation Robert F Kennedy Jr arrives to testify before the Senate finance committee in Washington DC on 4 September 2025. Photograph: Win McNamee/Getty Images View image in fullscreen Robert F Kennedy Jr arrives to testify before the Senate finance committee in Washington DC on 4 September 2025. Photograph: Win McNamee/Getty Images Guardian publishes US government records on RFK Jr\u2019s trip to Samoa Kennedy said his 2019 Samoa trip \u2018had nothing to do with vaccines\u2019. Now his testimony is subject of Senate inquiry RFK Jr said a tragedy in Samoa created a \u2018natural experiment\u2019, then tried to exploit it Robert F Kennedy Jr traveled to Samoa in May and June 2019, when he was chair and chief legal counsel of one of the world\u2019s leading anti-vaccine groups, Children\u2019s Health Defense. Months later, a measles outbreak killed 83 people in the Pacific island country, mostly children under the age of five who had not received a vaccine. Years later, after Donald Trump picked Kennedy to lead the US Department of Health and Human Services, US senators grilled Kennedy about the visit during his confirmation hearing. The senators presented concerns first raised by public health experts and government officials who said Kennedy poured fuel on the fire of an anti-vaccination crisis. Kennedy was defiant: he said his presence had no influence on whether parents in Samoa decided to vaccinate their children and that he didn\u2019t tell people there not to vaccinate . During two hearings in January 2025, he repeatedly told senators that his trip had \u201c nothing to do with vaccines \u201d. Kennedy\u2019s testimony is now the subject of a Senate investigation , after the Guardian and the Associated Press obtained documents through an open records lawsuit that indicate he lied during that testimony . The reporting followed a year of revelations in a series of news stories by the Guardian and the AP, based on more than 300 pages of emails and other records released due to the lawsuit. A spokesperson for Kennedy\u2019s department previously said in response to the Guardian and the AP\u2019s reporting that the visit \u201cwas unrelated to vaccines. Any claim or insinuation based on these letters that Secretary Kennedy lied under oath or to Congress is not only false but outright defamatory.\u201d Getting the records In 2023, when Kennedy was running for president, Michelle Smith, then a reporter for the AP, filed a request with the US state department under the Freedom of Information Act (Foia) for records related to Kennedy\u2019s trip, the anti-vaccine movement and the measles outbreak. Nearly two years later \u2013 after the government still had not produced the records and Kennedy had denied in congressional testimony that his trip to Samoa was about vaccines \u2013 the AP and Smith sued the state department as co-plaintiffs. They were represented by the Reporters Committee for Freedom of the "
+  },
+  {
+   "title": "\u2018Too good a person\u2019: Smyth County board fired administrator because of communication problems, chair says",
+   "link": "https://cardinalnews.org/2026/12/18/too-good-a-person-smyth-county-board-fired-administrator-because-of-communication-problems-chair-says/",
+   "summary": "Shawn Utt, in the role since 2020, was terminated in a 5-2 vote during a meeting Thursday night. The post \u2018Too good a person\u2019: Smyth County board fired administrator because of communication problems, chair says appeared first on Cardinal News .",
+   "feed": "cardinal",
+   "local": true,
+   "published": "2026-12-18T17:08:21+00:00",
+   "grade": "A",
+   "body": "\u2018Too good a person\u2019: Smyth County board fired administrator because of communication problems, chair says - Cardinal News Skip to content Home \u00bb Southwest Virginia \u00bb \u2018Too good a person\u2019: Smyth County board fired administrator because of communication problems, chair says Smyth County Administrator Shawn Utt, right, speaks during a board of supervisors meeting in November. Photo by Siena Duncan. Smyth County\u2019s decision to terminate Shawn Utt stemmed from communication issues, according to the board of supervisors chair. Utt, the county administrator since 2020, was fired by the board Thursday evening. The vote was 5-2, board chair Charles Atkins said by phone Friday morning, and discussions about Utt\u2019s termination have been happening since September. For months, the county\u2019s public meetings have been packed with residents speaking on concerns about a possible data center and the county\u2019s financial state more broadly. Atkins and Supervisor Roscoe Call confirmed they voted against Utt\u2019s termination. The rest of the board voted for it, Atkins said, citing concerns that Utt had not properly communicated information to the board about county business. \u201cWe as a board were not kept informed of what was going on, meetings that were taking place,\u201d Atkins said. \u201cI just think it\u2019s the wrong time for the wrong reasons. I think we just created a deeper hole for the administration, a deeper hole for the supervisors. I felt like he was doing a good job.\u201d Supervisors Rick Billings, Mike Sturgill and Courtney Widener did not respond to a request for comment. Supervisors Jason Parris and Kris Ratliff declined to comment on their individual reasons for firing Utt, pointing instead to a Facebook press release issued by the board Thursday night. \u201cThis decision was made with considerable thought and with a commitment to the long-term financial stability, operational effectiveness and future direction of the county,\u201d the release said. \u201cWe recognize the financial sacrifices that our citizens have been asked to make, and we understand the importance of holding ourselves and county leadership accountable.\u201d Utt did not respond to a request for comment Friday. The county has started looking for an interim supervisor, Atkins said, and the board has contacted the Mount Rogers Planning District Commission to supply some temporary administration. He said much of the work will likely fall on Clegg Williams, the assistant county administrator. There is no specific timeline set for when the county will hire a permanent administrator, Atkins said. When asked whether a particular problem resulted in Utt\u2019s termination, Atkins said it was an amalgamation of the issues the county has been facing. Smyth County has been grappling with financial issues after accounting errors caused a budget shortfall of about $2 million by the end of the past fiscal year in June, prompting $4 million in cuts during spring budget talks, a property tax increase and an additional $1.5 million in cuts this wi"
+  },
+  {
+   "title": "Teacher hit 5-year-old boy with autism multiple times for rattling papers, lawyer says",
+   "link": "https://www.wdbj7.com/2026/12/20/teacher-hit-5-year-old-boy-with-autism-multiple-times-rattling-papers-lawyer-says/",
+   "summary": "An investigation is ongoing after a special education teacher was arrested over accusations she hit multiple students.",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-20T05:18:34-05:00",
+   "grade": "B",
+   "body": "Special education teacher accused of hitting multiple students Skip to content Share Add Us On Google Add as a preferred source on Google STANTON, Ky. ( WKYT /Gray News) - An attorney for a Kentucky family is investigating what happened to a 5-year-old boy with autism after his special education teacher was arrested over accusations that she hit multiple students. Matt Minner, a partner with Minner Vines Injury Lawyers, is investigating what happened to a 5-year-old boy at Stanton Elementary School after his teacher, Ashley Ledford, was arrested on four counts of menacing. Minner says the boy, who has autism and is usually nonverbal, had been rattling papers before Ledford allegedly hit him more than once. He says the alleged incident has shaken the family\u2019s trust in the school system. \u201cThey\u2019d never heard him say the word \u2018ouch\u2019 before. And he came home screaming, \u2018Ouch, ouch, ouch, ouch!\u2019\u201d Minner said. Kentucky State Police arrested Ledford on Dec. 11, according to a citation. The complaint warrant describes alleged incidents involving three students and says Ledford was suspended pending an investigation. Ashley Marie Ledford, a special education teacher at Stanton Elementary School, was arrested on four counts of menacing. (Powell County Detention Center) What the warrant says According to the arrest warrant, the 5-year-old boy\u2019s parent told a trooper that school officials raised concerns about how the boy had been disciplined in a Dec. 1 incident after reviewing camera footage. The warrant said a teacher\u2019s aide reported the incident, and the school contacted the Department for Community Based Services. Minner said the 5-year-old victim had been rattling papers before he was hit. \u201cFor some reason, that just aggravated the teacher to such a degree that the child was hit more than one time,\u201d he said. The warrant said Ledford told Powell County Schools Superintendent Sarah Wasson that the boy had been tearing things up all day and described her action as an automatic \u201cknee-jerk reaction.\u201d The warrant says Ledford initially reported slapping the boy\u2019s hand once, but video showed two slaps to his wrist about a minute apart. According to the warrant, Ledford later told a trooper she did not remember the second slap and described it as a blur. The warrant also describes alleged incidents involving two other students. It says Ledford told Wasson she \u201cpopped\u201d one student in the mouth when he spat in her face. It also says Ledford acknowledged putting another student in a bathroom twice without documenting it as seclusion. The trooper described video in which Ledford picked that student up by one wrist and \u201csort of dragged\u201d her after she fell. According to the warrant, Ledford said she did not remember that part of the encounter. Attorney calls for change Minner\u2019s firm was still interviewing witnesses and had not yet decided whether to file a civil lawsuit when he spoke with WKYT. He said other families with children at the same school and grade level \u2014"
+  },
+  {
+   "title": "Kenya\u2019s Ogiek people accuse scientists of \u2018robbery\u2019 over study on self-medicating elephants",
+   "link": "https://www.theguardian.com/environment/2026/dec/20/indigenous-ogiek-minority-kenya-selfmedicating-elephants-research",
+   "summary": "The Indigenous minority has condemned researchers for publishing traditional knowledge without consent An academic paper that drew international headlines with its accounts of elephants self-medicating has been condemned by members of Kenya\u2019s Indigenous Ogiek minority, who say their traditional knowledge was published without their collective consent. The study, published in the journal Scientific Reports in September, documented observations of how African elephants are thought to use dozens of",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-20T06:00:59+00:00",
+   "grade": "B",
+   "body": "Kenya\u2019s Ogiek people accuse scientists of \u2018robbery\u2019 over study on self-medicating elephants | Indigenous peoples | The Guardian Skip to main content Skip to navigation In September, a study documented how elephants on Mount Elgon, Kenya, were thought to use medicinal plants to treat ailments. Photograph: Courtesy of Mount Elgon Foundation View image in fullscreen In September, a study documented how elephants on Mount Elgon, Kenya, were thought to use medicinal plants to treat ailments. Photograph: Courtesy of Mount Elgon Foundation Kenya\u2019s Ogiek people accuse scientists of \u2018robbery\u2019 over study on self-medicating elephants The Indigenous minority has condemned researchers for publishing traditional knowledge without consent An academic paper that drew international headlines with its accounts of elephants self-medicating has been condemned by members of Kenya\u2019s Indigenous Ogiek minority, who say their traditional knowledge was published without their collective consent. The study, published in the journal Scientific Reports in September, documented observations of how African elephants are thought to use dozens of medicinal plants to treat their ailments. The research was conducted on the middle and upper slopes of Mount Elgon, on Kenya\u2019s border with Uganda, an area its authors note is \u201csparsely populated, predominantly with people who identify as Ogiek\u201d. Ogiek representatives said the research was conducted on what they consider to be their ancestral land, and that the findings draw upon knowledge they have developed over generations of living alongside, and protecting, the forest. \u201cIf you can take my knowledge without my consent, that means it is robbery without violence,\u201d said Cosmas Murunga, a community elder. \u201cThe community is exposed.\u201d View image in fullscreen Indigenous Ogiek people live across the Mau Forest and Mount Elgon and have passed down knowledge of the plants and animals they live alongside for generations. Photograph: Tony Karumba/AFP/Getty Images The Ogiek, one of Kenya\u2019s last forest-dwelling communities, have long lived on Mount Elgon and in the Mau forest, harvesting honey, using plants to make medicine and living side by side with species such as elephants. Both Ogiek communities in Mount Elgon and the Mau forest have faced repeated evictions from their land , dating back to British colonial rule, when they were expelled to make way for forest reserves and white settlers, and in more recent years in the name of conservation. The study published in Scientific Reports was based on interviews with eight people, including current and retired Kenya Wildlife Service rangers, East African Wild Life Society scouts and local guides. Researchers said the interviewees had given individual consent, and said knowledge about elephants belonged to various Indigenous and local communities. \u201cPeople on the mountain differ in their views on where particular knowledge originated, what knowledge is derived from occupational roles and whose knowl"
+  },
+  {
+   "title": "APOD: 2026 December 20 \u2013 Solstice: A Year of California Sunsets",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+   "summary": "APOD Science APOD APOD: 2026 December 20 \u2013\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Solstice: A Year [&#8230;]",
+   "feed": "nasa",
+   "local": false,
+   "published": "2026-12-20T05:05:00+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "First Alert: tracking impacts on holiday travel",
+   "link": "https://www.wdbj7.com/2026/12/18/first-alert-cold-conditions-continue/",
+   "summary": "Another soaking rain event heads our way later next week.",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-19T23:27:14-05:00",
+   "grade": "B"
+  },
+  {
+   "title": "Family honors teen killed in Kentucky crash with fund to help children go hunting",
+   "link": "https://www.wdbj7.com/2026/12/19/family-honors-teen-killed-kentucky-crash-with-fund-help-children-go-hunting/",
+   "summary": "The family of a teen who died in a car crash is working to establish a legacy fund to help children share in an experience he loved: hunting.",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-19T16:40:58-05:00",
+   "grade": "B"
+  },
+  {
+   "title": "Couple found dead in home were killed by a single bullet, sheriff says",
+   "link": "https://www.wdbj7.com/2026/12/19/couple-found-dead-home-were-killed-by-single-bullet-sheriff-says/",
+   "summary": "One bullet was used to kill two people who were found dead inside an Ohio home, according to the sheriff.",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-19T14:46:43-05:00",
+   "grade": "B"
+  },
+  {
+   "title": "Blacksburg\u2019s Shelley Blumenthal named 2026 National Coach of the Year",
+   "link": "https://www.wdbj7.com/2026/12/19/blacksburgs-shelley-blumenthal-named-2026-national-coach-year/",
+   "summary": "The honor comes after Blumenthal\u2019s final season as the Bruins went undefeated for a state title",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-19T13:49:34-05:00",
+   "grade": "B"
+  },
+  {
+   "title": "At least 12 dead in Ecuador after catastrophic rains fuelled by El Ni\u00f1o",
+   "link": "https://www.theguardian.com/world/2026/dec/19/many-dead-ecuador-catastrophic-rains-el-nino",
+   "summary": "Coastal town of San Vicente and other regions hit by continuous downpours and flash flooding that have destroyed communities Rescuers are searching for survivors in San Vicente, a coastal town battered by heavy rains fuelled by a particularly powerful El Ni\u00f1o , Ecuador\u2019s president, Daniel Noboa, has said. At least nine people died on Friday in San Vicente, in the western province of Manab\u00ed, after hours of continuous rainfall, overflowing streams and a flash flood that swept away several homes. T",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-19T18:33:08+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Longtime church at risk of closure after losing majority of its senior members",
+   "link": "https://www.wdbj7.com/2026/12/19/longtime-church-risk-closure-after-losing-majority-its-senior-members/",
+   "summary": "A Kentucky church that has served its community for more than 30 years risks closing after losing many older members.",
+   "feed": "wdbj7",
+   "local": true,
+   "published": "2026-12-19T13:29:48-05:00",
+   "grade": "B"
+  },
+  {
+   "title": "Trump aims to cement lax methane rules for oil and gas",
+   "link": "https://arstechnica.com/tech-policy/2026/12/trump-aims-to-cement-lax-methane-rules-for-oil-and-gas/",
+   "summary": "The administration hopes to end a long battle over emissions from oilfield infrastructure.",
+   "feed": "ars",
+   "local": false,
+   "published": "2026-12-19T12:15:32+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Landslide kills 21 in Peru as El Ni\u00f1o causes havoc in Latin America",
+   "link": "https://www.theguardian.com/environment/2026/dec/18/landslide-kills-20-in-peru-as-el-nino-continues-to-devastate-latin-america",
+   "summary": "Separate flooding also kills 11 in Ecuador and displaces more than 30,000 households in Paraguay A landslide has killed more than 20 people in Peru while flooding has forced more than 30,000 households from their homes in Paraguay as Latin American countries come increasingly under the grip of a historic El Ni\u00f1o. The climate phenomenon, in which the eastern Pacific warms every few years, occurs naturally, but this year is at its strongest in decades and possibly centuries , causing devastating f",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-19T06:49:56+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "APOD: 2026 December 19 \u2013 Pinhole Panorama Solargraph",
+   "link": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
+   "summary": "APOD Science APOD APOD: 2026 December 19 \u2013\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. originalannotated Pinhole Panorama [&#8230;]",
+   "feed": "nasa",
+   "local": false,
+   "published": "2026-12-19T05:05:00+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+   "link": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+   "summary": "In his Mar-a-Lago meeting with Lee Jae Myung, the US president also said he planned to meet with North Korea\u2019s Kim Jong-un \u2018sometime next year\u2019 Donald Trump warned South Korea\u2019s president that he would pull American troops out of the country unless Seoul reduces the US trade deficit and takes more of the financial burden, as he also teased a future meeting with North Korean leader Kim Jong-un. During a meeting at his Mar-a-Lago estate with president Lee Jae Myung, Trump repeated a threat he has ",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-19T01:17:07+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
+   "link": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+   "summary": "The National Aeronautics and Space Administration (NASA) Headquarters has released the solicitation Early Stage Innovations \u2013 SmallSat Technology Partnerships (ESI26-STP), as an appendix to the Research and Technology Mission Directorate (RTMD) umbrella NASA Research Announcement (NRA) titled \"Space Technology Research, Development, Demonstration, and Infusion 2026 (SpaceTech REDDI 2026).\u201d",
+   "feed": "nasa",
+   "local": false,
+   "published": "2026-12-18T23:22:21+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Here's the roadmap for Starship's first flight from Florida's Space Coast",
+   "link": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/",
+   "summary": "Fueling tests, engine integration, static fires, and another transoceanic shipment await.",
+   "feed": "ars",
+   "local": false,
+   "published": "2026-12-18T21:06:44+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Google data center agreement in Roanoke County approved once again by authority, along with property value protection program",
+   "link": "https://cardinalnews.org/2026/12/18/google-data-center-agreement-in-roanoke-county-approved-once-again-by-authority-along-with-property-value-protection-program/",
+   "summary": "The vote came as Botetourt County deals with a court decision that it did not follow open records law in approving a project there. The post Google data center agreement in Roanoke County approved once again by authority, along with property value protection program appeared first on Cardinal News .",
+   "feed": "cardinal",
+   "local": true,
+   "published": "2026-12-18T20:53:27+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+   "link": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+   "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration.&#160; Known as the Liquid Oxygen Flight Demonstration (LOXSAT), the payload will test multiple cryogenic, or super-cold, fluid management technologies in low Earth orbit over nine months. Developed by Eta&#160;Space in collaboration with NASA, [&#8230;]",
+   "feed": "nasa",
+   "local": false,
+   "published": "2026-12-18T20:21:49+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Equatorial Guinea could send man deported by US back to Eritrea, UN warns",
+   "link": "https://www.theguardian.com/us-news/2026/dec/18/equatorial-guinea-eritrea-us-deportation",
+   "summary": "Filimon Ghirmay had sought refuge in US and was deported despite being granted protection against removal An Eritrean man who sought safety in the United States but was deported to Equatorial Guinea has been told he is being sent back to his home country, United Nations experts said on Friday. The development comes despite a US judge ruling he could not be sent back to Eritrea because he faces persecution. A press statement from the office of the UN high commissioner for human rights said author",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-18T20:06:26+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Foxfire is the key to this wooden necklace's green glow",
+   "link": "https://arstechnica.com/science/2026/12/this-green-glowing-necklace-is-made-from-bioluminescent-wood/",
+   "summary": "Fungi feed on decaying wood and generate chemical reactions that emit a green glow.",
+   "feed": "ars",
+   "local": false,
+   "published": "2026-12-18T19:40:03+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "First showings of Dune: Part Three in China reportedly cancelled after Dalai Lama comment",
+   "link": "https://www.theguardian.com/world/2026/dec/18/first-showings-of-dune-part-three-in-china-reportedly-cancelled-after-dalai-lama-comment",
+   "summary": "Film\u2019s costume designer had said an outfit worn by Timoth\u00e9e Chalamet had been inspired by one belonging to the exiled Tibetan spiritual leader Early screenings in China of Dune: Part Three have reportedly been cancelled after the film\u2019s costume designer cited the Dalai Lama as an inspiration. China\u2019s Film Bureau, the regulatory body overseeing its film industry, notified local cinemas on Friday to call off the first screenings of Denis Villeneuve\u2019s latest film, which were scheduled to take place",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-18T19:13:43+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "A new era of meaner, stealthier payment card skimming attacks is dawning",
+   "link": "https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/",
+   "summary": "A raft of reports document that more than 100 sites have been infected in recent weeks.",
+   "feed": "ars",
+   "local": false,
+   "published": "2026-12-18T17:23:52+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Edible \"battery noodles\" used to power implants",
+   "link": "https://arstechnica.com/science/2026/12/edible-battery-noodles-used-to-power-implants/",
+   "summary": "A biodegradable battery noodle can link up with devices in the digestive tract.",
+   "feed": "ars",
+   "local": false,
+   "published": "2026-12-18T17:00:17+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "NASA\u2019s Dragonfly Gears Up to Probe Titan, Element by Element",
+   "link": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+   "summary": "Science instruments for NASA\u2019s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn\u2019s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November. Dragonfly is scheduled to launch in July [\u2026]",
+   "feed": "nasa",
+   "local": false,
+   "published": "2026-12-18T16:56:28+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "EIC: Earth Science Technology Office",
+   "link": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+   "summary": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth\u2019s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument designs and information systems. One such example is the [\u2026]",
+   "feed": "nasa",
+   "local": false,
+   "published": "2026-12-18T16:00:00+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+   "link": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+   "summary": "NASA\u2019s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn\u2019s moons.&#160; The multi-phase program funds early-stage ideas that could transform future NASA missions [&#8230;]",
+   "feed": "nasa",
+   "local": false,
+   "published": "2026-12-18T15:42:24+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "John Lewis Williams Obituary (1931 - 2026) - Pembroke, VA - WVVA - Legacy | Obituary",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQc3hZV21rckdlelpPMzVkOWg5cl9HQUIyX0VuUVBIYVdEMDgydTNLOUowZFpnbmEwSzN0REdlZUt4SFEwS0d4NHNiMkRCbVFOQlhXRjg5dGZsWHEzcU5lRTJ0dlRoQUdNRTI2Z1BuRW9VS05kbHpEbXJxOE5xdW1YU1lWRVdtZnFJ?oc=5",
+   "summary": "John Lewis Williams Obituary (1931 - 2026) - Pembroke, VA - WVVA &nbsp;&nbsp; Legacy | Obituary",
+   "feed": "gnews_local",
+   "local": true,
+   "published": "2026-12-18T15:34:09+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Record rainfall in Florida and snowfall in China after earthquake cause chaos",
+   "link": "https://www.theguardian.com/news/2026/dec/18/record-rainfall-florida-snow-china-chaos-earthquake",
+   "summary": "Tornadoes swept across eastern US, while blizzards in Gansu province added to challenges for displaced people A big storm system swept across the eastern US on Monday and Tuesday, bringing heavy rainfall, strong winds and some tornadoes, with Florida among the hardest hit. The National Weather Service issued 10 severe thunderstorm warnings and 11 tornado warnings across Florida on Monday, mainly affecting central and northern parts of the state, although three warnings were also issued for south",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-18T11:17:06+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "RFK Jr said a tragedy in Samoa created a \u2018natural experiment\u2019, then tried to exploit it",
+   "link": "https://www.theguardian.com/us-news/2026/dec/18/rfk-jr-samoa-measles",
+   "summary": "Kennedy\u2019s testimony about his 2019 trip is under investigation in the Senate. An examination of exclusively obtained records reveals the untold story of why he went there Guardian publishes US government records on RFK Jr\u2019s trip to Samoa Robert F Kennedy Jr flew to Samoa in 2019 as part of an apparent effort to conduct questionable research about vaccines, according to a review of exclusive records of the trip, publicly available information and interviews with scientists who read the documents ",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-18T11:00:06+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "State cannabis authority holds sole town hall in region with a full room at Pulaski County Innovation Center",
+   "link": "https://cardinalnews.org/2026/12/18/state-cannabis-authority-holds-sole-town-hall-in-region-in-pulaski-county-with-a-full-room/",
+   "summary": "Retail marijuana sales begin in Virginia next year. The post State cannabis authority holds sole town hall in region with a full room at Pulaski County Innovation Center appeared first on Cardinal News .",
+   "feed": "cardinal",
+   "local": true,
+   "published": "2026-12-18T08:30:00+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Williamson: Botetourt County\u2019s financial future",
+   "link": "https://cardinalnews.org/2026/12/18/williamson-botetourt-countys-financial-future/",
+   "summary": "It is time for the Botetourt County Board of Supervisors to approve a replacement performance agreement with Google and for the circuit court to lift its order delaying construction and implementation of that performance agreement. The post Williamson: Botetourt County&#8217;s financial future appeared first on Cardinal News .",
+   "feed": "cardinal",
+   "local": true,
+   "published": "2026-12-18T08:00:00+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "One dead in Giles County house fire - Bluefield Daily Telegraph",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV2ZVMU1XWmx2OGF3clRVX0hsOHJVeDJqT1JsejBiNHdjaVl1VFRUdklYVmVzYUZJbW8teFVXVzNROXdKQVFBeUY2dFlmSXltSk9XMHlVQkVsRkR4ak9aS3R2d0VFYVI2UnVxTVNQR3VEQVQyME1mSHNVemlzY2YySUZDQmNBQU5IUnpQblJQSTRjTWp6dU9Wbk92dEpuRnQ0NExLSkxxUExyU2Q1TlgxTDR5ZFZPZjVzNGpZSVlReG1qYW5FYmc?oc=5",
+   "summary": "One dead in Giles County house fire &nbsp;&nbsp; Bluefield Daily Telegraph",
+   "feed": "gnews_local",
+   "local": true,
+   "published": "2026-12-16T19:37:00+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "UK diplomats call for release of UN report on UAE\u2019s role in Sudan civil war",
+   "link": "https://www.theguardian.com/world/2026/dec/16/uk-diplomats-united-nations-report-uae-sudan-civil-war",
+   "summary": "Delayed report claims United Arab Emirates armed factions and mercenaries in defiance of UN arms embargo The UK mission at the United Nations in New York is pressing for the urgent publication of a report prepared by UN weapons experts asserting that the United Arab Emirates has been arming factions and mercenaries in the Sudan civil war in defiance of a UN arms embargo. The report was completed in August and contains authoritative accounts of the brutality shown by the UAE-backed Rapid Support ",
+   "feed": "guardian",
+   "local": false,
+   "published": "2026-12-16T16:31:39+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Pembroke, VA House Fire Leaves One Dead on Snidow\u2019s Ferry Road - Hoodline",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVS1xSWxuNzNNSXNkMlhnZEFSeUtzUDY4aFJhU0ZBb3VzeEk5YUZKM0JsYVMza2YxcU52enNYemNPMzluTkdJS2xORjV1QkR1VVVUemItN3ZwYVQxTGJfR2dVUkpvZjFiU1BRRDhTb29RZnVsbGE0YlIzRDlqS25oVi1Hd2toUm5iUGVrcHBpZi1hLUhw?oc=5",
+   "summary": "Pembroke, VA House Fire Leaves One Dead on Snidow\u2019s Ferry Road &nbsp;&nbsp; Hoodline",
+   "feed": "gnews_local",
+   "local": true,
+   "published": "2026-12-16T14:51:51+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "One person dead after house fire in Pembroke - WSLS",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcm5HUTBEbmVFTEtUUFJfRkhSWTZQVWoxMjkzazZxbVd4Uzh1QVRRVGt3YjdWQ0JLcGlDZnFBeFBETlFEa2RUU3JyNWVNSTlMbURFMFE1QlFCNGJRM2tNc1hwZVFYMnR5Mk1DRUhaZWVqSWlPdUdHQkRCY0lwYS1XRHJERHpVSjJBVTBJSjd1Vkhldw?oc=5",
+   "summary": "One person dead after house fire in Pembroke &nbsp;&nbsp; WSLS",
+   "feed": "gnews_local",
+   "local": true,
+   "published": "2026-12-15T10:55:41+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "1 person found dead after house fire in Giles County - WSET",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObzhXQjIxT3RoZnhuNzZfN3dPNHhiV3Vqb2p0MTZkNlZ6ZW1RbFQtTXVyc2Z4dmtoRDBieG94bFZrTmNPSC03UTdrVXRlYjU2a3JNLTZmRXVXTU9RWVhWTHpyNFo4RlJRdlRYNUQ4Mkp2eHY5N3dXdWFoVjhTN3pIbVFaekVIeWRBVGRlcWhLeFRmWkZuQkdiYzExeVJFOEFXY2I3SDZuRzJ6R09BVS1hNFd3?oc=5",
+   "summary": "1 person found dead after house fire in Giles County &nbsp;&nbsp; WSET",
+   "feed": "gnews_local",
+   "local": true,
+   "published": "2026-12-14T22:36:36+00:00",
+   "grade": "B"
+  },
+  {
+   "title": "Mark Anthony Kast Obituary (2026) - Narrows, VA - Kendall Funeral Home - Pembroke - Legacy | Obituary",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YMWhiUnlZamlFZGxrSkRsYXJXZG5UWW9INEVBOVVKWUkyMG1ETEZzb0FvYmtnb3VVSklBWmVwMEc5ZnZ3N0FZSXBXSWQ2WDVwN2tUWmJDQ1E4MWUtbEhqbUI3eVJ3ODZ5WVFiS04wV2RUZ1VUR3VDR0ZuZlU?oc=5",
+   "summary": "Mark Anthony Kast Obituary (2026) - Narrows, VA - Kendall Funeral Home - Pembroke &nbsp;&nbsp; Legacy | Obituary",
+   "feed": "gnews_local",
+   "local": true,
+   "published": "2026-12-11T08:00:00+00:00",
+   "grade": "B"
+  }
+ ],
+ "hn": [
+  {
+   "title": "TypeScript's new Content Mapper API is a big deal",
+   "url": "https://colinhacks.com/essays/typescript-content-mappers",
+   "score": 186
+  },
+  {
+   "title": "Show HN: A web browser for going down rabbit holes",
+   "url": null,
+   "score": 38
+  },
+  {
+   "title": "The reconstructed Simula 1986 standard is now available",
+   "url": null,
+   "score": 81
+  },
+  {
+   "title": "We Still Need to Memorise",
+   "url": "https://www.dcaulfield.com/memorisation-chatgpt",
+   "score": 22
+  },
+  {
+   "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash \u2013 812 token/s",
+   "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+   "score": 436
+  },
+  {
+   "title": "Tell HN: Opus 5.5 refuses to work on any \u201cbiology-adjacent\u201d code",
+   "url": null,
+   "score": 1504
+  },
+  {
+   "title": "Show HN: Supergif \u2013 Rethinking GIF compression 38 years later",
+   "url": "https://github.com/jordanful/supergif",
+   "score": 36
+  },
+  {
+   "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q",
+   "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
+   "score": 273
+  },
+  {
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "score": 798
+  },
+  {
+   "title": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
+   "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
+   "score": 355
+  }
+ ],
+ "launches": [
+  {
+   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "provider": "SpaceX",
+   "net": "2026-12-20T20:59:29Z",
+   "status": "Go for Launch",
+   "mission": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "pad": "Vandenberg SFB, CA, USA"
+  },
+  {
+   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "provider": "SpaceX",
+   "net": "2026-12-20T21:00:00Z",
+   "status": "Go for Launch",
+   "mission": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nTh",
+   "pad": "SpaceX Starbase, TX, USA"
+  },
+  {
+   "name": "Long March 8A | SatNet LEO Group TBD?",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-21T00:40:00Z",
+   "status": "Go for Launch",
+   "mission": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites.",
+   "pad": "Wenchang Space Launch Site, People's Republic of China"
+  },
+  {
+   "name": "Kuaizhou 11 | Unknown Payload",
+   "provider": "ExPace",
+   "net": "2026-12-21T18:35:00Z",
+   "status": "Go for Launch",
+   "mission": "Details TBD.",
+   "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
+  },
+  {
+   "name": "Ariane 62 | Metop-SG B1",
+   "provider": "Arianespace",
+   "net": "2026-12-22T00:36:00Z",
+   "status": "Go for Launch",
+   "mission": "Second of EUMETSAT's second generation of Metop weather satellites.",
+   "pad": "Guiana Space Centre, French Guiana"
+  }
+ ],
+ "aurora": {
+  "kp_at": "2026-12-20T06:00:00",
+  "kp_now": 1.33,
+  "kp_max_3day": 5.0,
+  "va_chance": "possible"
+ },
+ "aircraft": [
+  {
+   "callsign": "UAL2080",
+   "country": "United States",
+   "alt_ft": 29000,
+   "speed_kts": 533,
+   "heading": 129.52,
+   "vert_rate_fpm": 0,
+   "lat": 37.4963,
+   "lon": -80.5623,
+   "dist_mi": 13.5
+  },
+  {
+   "callsign": "DAL1269",
+   "country": "United States",
+   "alt_ft": 31975,
+   "speed_kts": 391,
+   "heading": 227.28,
+   "vert_rate_fpm": 0,
+   "lat": 37.171,
+   "lon": -80.1097,
+   "dist_mi": 28.6
+  }
+ ],
+ "satellites": {
+  "iss": {
+   "name": "ISS",
+   "lat": -31.881014667927,
+   "lon": 169.5957282394,
+   "alt_mi": 267.8,
+   "velocity_mph": 27541,
+   "visibility": "eclipsed",
+   "dist_mi": 8519
+  },
+  "note": "pass predictions not computed - no fake passes"
+ },
+ "cams": [
+  {
+   "name": "Mountain Lake Lodge",
+   "url": "https://www.mtnlakelodge.com/images/webcam/webcam.jpg",
+   "ok": false,
+   "bytes": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Claytor Lake State Park",
+   "url": "https://www.dcr.virginia.gov/state-parks/document/claytor-lake-webcam.jpg",
+   "ok": false,
+   "bytes": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "WDBJ7 Roanoke Skycam",
+   "url": "https://www.wdbj7.com/weather/skycam.jpg",
+   "ok": false,
+   "bytes": 300723,
+   "content_type": "text/html; charset=utf-8"
+  },
+  {
+   "name": "Snowshoe Mountain Village",
+   "url": "https://www.snowshoemtn.com/media/images/webcams/village.jpg",
+   "ok": false,
+   "bytes": 212,
+   "content_type": "text/html"
+  },
+  {
+   "name": "Winterplace Ski Resort",
+   "url": "https://www.winterplace.com/webcam/image.jpg",
+   "ok": false,
+   "bytes": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Massanutten Resort",
+   "url": "https://www.massresort.com/images/webcam.jpg",
+   "ok": false,
+   "bytes": 0,
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certific"
+  },
+  {
+   "name": "Bryce Resort",
+   "url": "https://www.bryceresort.com/webcam/current.jpg",
+   "ok": false,
+   "bytes": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "USGS Hivis New River",
+   "url": "https://apps.usgs.gov/hivis/camera/03176500.jpg",
+   "ok": false,
+   "bytes": 3539,
+   "content_type": "text/html"
+  },
+  {
+   "name": "VDOT I-81 Christiansburg",
+   "url": "https://511virginia.org/cameras/I81.jpg",
+   "ok": false,
+   "bytes": 69531,
+   "content_type": "text/html"
+  },
+  {
+   "name": "Blue Ridge Parkway",
+   "url": "https://www.nps.gov/blri/webcam.jpg",
+   "ok": false,
+   "bytes": 0,
+   "error": "TimeoutError: The read operation timed out"
+  }
+ ],
+ "space_weather": {
+  "wind_at": "2026-12-20T11:16:00Z",
+  "wind_speed_km_s": 310.56,
+  "density_p_cm3": 17.61,
+  "flare_current_class": "A8.9",
+  "flare_latest_max_class": "B2.7",
+  "flare_latest_at": "2026-12-18T21:16:00Z",
+  "geomag_forecast": ":Product: Geomagnetic Forecast :Issued: 2026 Dec 19 2205 UTC # Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center # NOAA Ap Index Forecast Observed Ap 18 Dec 004 Estimated Ap 19 Dec 008 Predicted Ap 20 Dec-22 Dec 025-025-015 NOAA Geomagnetic Activity Probabilities 20 Dec-22 Dec Active 30/30/35 Minor storm 35/35/20 Moderate storm 15/15/05 Strong-Extreme storm 05/05/01 NOAA Kp index forecast 20 Dec - 22 Dec Dec 20 Dec 21 Dec 22 00-03UT 3.33 4.67 3.33 03-06UT 2.33 4.67 3."
+ },
+ "asteroids": {
+  "count_week": 44,
+  "closest": [
+   {
+    "name": "(2020 AZ1)",
+    "date": "2026-Dec-22 14:26",
+    "miss_ld": 22.3,
+    "miss_km": 8575668,
+    "vel_kmh": 14490,
+    "size_m": 21,
+    "hazardous": false
+   },
+   {
+    "name": "(2019 YZ3)",
+    "date": "2026-Dec-25 19:16",
+    "miss_ld": 22.85,
+    "miss_km": 8786966,
+    "vel_kmh": 79116,
+    "size_m": 242,
+    "hazardous": true
+   },
+   {
+    "name": "(2013 UX2)",
+    "date": "2026-Dec-21 08:38",
+    "miss_ld": 26.15,
+    "miss_km": 10054978,
+    "vel_kmh": 10765,
+    "size_m": 6,
+    "hazardous": false
+   },
+   {
+    "name": "(2003 YR1)",
+    "date": "2026-Dec-23 14:37",
+    "miss_ld": 36.87,
+    "miss_km": 14178409,
+    "vel_kmh": 63554,
+    "size_m": 156,
+    "hazardous": false
+   },
+   {
+    "name": "33342 (1998 WT24)",
+    "date": "2026-Dec-24 07:40",
+    "miss_ld": 39.38,
+    "miss_km": 15143237,
+    "vel_kmh": 43858,
+    "size_m": 1070,
+    "hazardous": true
+   }
+  ]
+ },
+ "meteors": {
+  "next": {
+   "name": "Ursids",
+   "peak": "2026-12-22",
+   "days_to_peak": 2
+  },
+  "active_now": "Ursids"
+ },
+ "lightning": {
+  "windows": []
+ },
+ "calendar": [
+  {
+   "date": "2026-12-23",
+   "label": "Family surgery"
+  },
+  {
+   "date": "2026-12-24",
+   "label": "Orb Riot jam submit deadline 7:00 AM ET"
+  },
+  {
+   "date": "2026-12-24",
+   "label": "Token reset 7:51 AM ET"
+  },
+  {
+   "date": "2026-12-26",
+   "label": "Volvo wake-ramp begins"
+  },
+  {
+   "date": "2026-12-26",
+   "label": "Google Takeout expiry"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "Price-set auto-apply"
+  },
+  {
+   "date": "2027-01-08",
+   "label": "NOURISH Phase 1 due 8:00 PM ET"
+  },
+  {
+   "date": "2027-01-11",
+   "label": "Volvo Day One"
+  },
+  {
+   "date": "2027-01-11",
+   "label": "STARFORGE winners announced"
+  },
+  {
+   "date": "2027-01-19",
+   "label": "Cascade deadline 2:59 PM ET"
+  }
+ ],
+ "events": [
+  {
+   "name": "Christmas Village at Draper Mercantile",
+   "when": "2026-12-20",
+   "cost": "not listed"
+  },
+  {
+   "name": "New River Voices Winter Concert \u2014 Christiansburg",
+   "when": "2026-12-20 15:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Children's Christmas Play \u2014 First Baptist Narrows",
+   "when": "2026-12-20 18:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Pulaski County Sportsplex \u2014 FREE open-house tour day",
+   "when": "2026-12-21",
+   "cost": "Free"
+  },
+  {
+   "name": "Granada Theater Christmas Movies begin \u2014 Bluefield ($5)",
+   "when": "2026-12-21 18:15",
+   "cost": "$5"
+  },
+  {
+   "name": "Glass & Gather: Christmas Eve Eve \u2014 Princeton Hammer & Stain",
+   "when": "2026-12-23 18:00",
+   "cost": "$65"
+  },
+  {
+   "name": "North Pole Invasion \u2014 drive-through lights, Pulaski County Motorsports Park",
+   "when": "2026-12-24 18:00",
+   "cost": "not listed"
+  },
+  {
+   "name": "Winterplace snow tubing park OPENS",
+   "when": "2026-12-26"
+  },
+  {
+   "name": "Pulaski County Sportsplex \u2014 possible soft opening (Dec 28\u201329)",
+   "when": "2026-12-28"
+  },
+  {
+   "name": "DAK Lights \u2014 LAST night, Randolph Park, Dublin",
+   "when": "2026-12-31 17:30",
+   "cost": "Free"
+  },
+  {
+   "name": "Princeton Downtown Countdown \u2014 Early Bird (kids) + main event",
+   "when": "2026-12-31 18:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Confetti and Connections \u2014 sober New Year's movie night, Pearisburg",
+   "when": "2026-12-31 18:00",
+   "cost": "Free"
+  },
+  {
+   "name": "New Year's Day",
+   "when": "2027-01-01"
+  },
+  {
+   "name": "Partner block",
+   "when": "2027-01-01"
+  },
+  {
+   "name": "Ice Skating at Mountain Lake, Pembroke",
+   "when": "2027-01-01",
+   "cost": "not listed"
+  },
+  {
+   "name": "New River Trail New Year Kickoff \u2014 Draper access",
+   "when": "2027-01-01",
+   "cost": "Free"
+  },
+  {
+   "name": "Claytor Lake First Day Hikes, Dublin",
+   "when": "2027-01-01 10:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Bluefield Holiday of Lights \u2014 final weekend",
+   "when": "2027-01-01 18:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Brooklynn anchor \u2014 Princeton",
+   "when": "2027-01-02"
+  },
+  {
+   "name": "Home Depot Kids Workshop \u2014 Claw Machine Bank, Christiansburg",
+   "when": "2027-01-02 09:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Ice Skating at Mountain Lake, Pembroke",
+   "when": "2027-01-02 10:00",
+   "cost": "not listed"
+  },
+  {
+   "name": "Sappy Saturday \u2014 maple syrup, Claytor Lake State Park, Dublin",
+   "when": "2027-01-02 14:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Bluefield Holiday of Lights",
+   "when": "2027-01-02 18:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Rest / reset",
+   "when": "2027-01-03"
+  },
+  {
+   "name": "Bluefield Holiday of Lights \u2014 LAST night",
+   "when": "2027-01-03 18:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Teacher workday \u2014 Giles + Pulaski (no school)",
+   "when": "2027-01-04"
+  },
+  {
+   "name": "Mill Creek Nature Park, Narrows",
+   "when": "2027-01-04",
+   "cost": "Free"
+  },
+  {
+   "name": "Animal Encounters with Mill Mountain Zoo \u2014 Christiansburg Library",
+   "when": "2027-01-04 15:00",
+   "cost": "Free"
+  },
+  {
+   "name": "Anastasia anchor \u2014 Newport/Narrows",
+   "when": "2027-01-05"
+  },
+  {
+   "name": "All three districts back in session",
+   "when": "2027-01-05"
+  },
+  {
+   "name": "Winterplace tubing is CLOSED Tuesdays",
+   "when": "2027-01-05"
+  },
+  {
+   "name": "Bentley anchor \u2014 Parrott/Pulaski",
+   "when": "2027-01-06"
+  },
+  {
+   "name": "Pulaski County Library Lego Club",
+   "when": "2027-01-06",
+   "cost": "Free"
+  },
+  {
+   "name": "Winterplace tubing is CLOSED Wednesdays",
+   "when": "2027-01-06"
+  },
+  {
+   "name": "Fantasy Mapmaking \u2014 Christiansburg Library",
+   "when": "2027-01-06 16:30",
+   "cost": "Free"
+  },
+  {
+   "name": "Buffer day",
+   "when": "2027-01-07"
+  },
+  {
+   "name": "Winterplace snow tubing \u2014 $30 deal day",
+   "when": "2027-01-07 15:00",
+   "cost": "$30"
+  },
+  {
+   "name": "Partner block",
+   "when": "2027-01-08"
+  },
+  {
+   "name": "Cascade Falls winter hike, Pembroke",
+   "when": "2027-01-08",
+   "cost": "Free"
+  },
+  {
+   "name": "\u26a0\ufe0f Claytor Lake State Park CLOSED Jan 8\u20139",
+   "when": "2027-01-08"
+  }
+ ],
+ "system": {
+  "platform": "win32",
+  "ram_total_gb": 15.7,
+  "ram_free_gb": 4.3,
+  "ram_load_pct": 72,
+  "disk_free_gb": 83.1,
+  "disk_total_gb": 952.4,
+  "uptime_h": 1.2,
+  "battery_pct": 100,
+  "ac_power": true,
+  "cpu_count": 20
+ },
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 71, 2 MiB, 8188 MiB",
+ "changes": {
+  "news_new": [],
+  "crypto_movers": [],
+  "river_trend_flips": [],
+  "quakes_delta_24h": 1,
+  "aircraft_delta": 1
+ },
+ "anomalies": [
+  {
+   "kind": "crypto",
+   "severity": 3,
+   "text": "BTW moved -33.2% in 24h"
+  },
+  {
+   "kind": "aurora",
+   "severity": 2,
+   "text": "Kp forecast max 5.0 in 3 days - aurora possible from VA"
+  },
+  {
+   "kind": "aircraft",
+   "severity": 1,
+   "text": "2 aircraft in the Pembroke box (usually empty) - nearest UAL2080 at 13.5 mi"
+  }
+ ],
+ "predictions": [
+  {
+   "made_at": "2026-12-20T11:20:51.269567+00:00",
+   "kind": "aurora_tonight",
+   "claim": "Aurora conditions tonight (Kp>=5): yes (3-day forecast max Kp 5.0)",
+   "settle_by": "2026-12-21T11:20:51.269567+00:00",
+   "predicted_yes": true
+  },
+  {
+   "made_at": "2026-12-20T11:20:51.269567+00:00",
+   "kind": "weather_call",
+   "claim": "Tomorrow high: ours 54.0F vs NWS 52F",
+   "settle_by": "2026-12-22T11:20:51.269567+00:00",
+   "target_date": "2026-12-21",
+   "our_call": 54.0,
+   "official": 52
+  }
+ ],
+ "scorecard": {
+  "settled": 0,
+  "correct": 0,
+  "ungraded": 0,
+  "log": []
+ },
+ "errors": [
+  "river: full-param fetch failed twice - core-only fallback",
+  "river: TimeoutError: The read operation timed out",
+  "sw_density: HTTPError: HTTP Error 404: Not Found",
+  "sw_sunspot: HTTPError: HTTP Error 404: Not Found"
+ ],
+ "digest_lines": [
+  "AS OF 6:20 AM - Surface collector v3",
+  "Weather: Today 49\u00b0F Sunny - Sunny, with a high near 49. West wind 0 to 8 mph.",
+  "Top story [A]: House collapses during fire in Roanoke",
+  "BTC $46,403 (-1.61957%)",
+  "Next launch: Falcon 9 Block 5 | Starlink Group 15-21 - 2026-12-20T20:59:29Z",
+  "Aircraft overhead in the box: 2",
+  "Quakes 2.5+ today: 50 (week 425)",
+  "Aurora: Kp now 1.33, max 3-day 5.0 - VA chance possible",
+  "Cameras verified live: 0 of 10",
+  "ANOMALY: BTW moved -33.2% in 24h",
+  "Closest asteroid: (2020 AZ1) at 22.3 LD on 2026-Dec-22 14:26",
+  "Next meteor shower: Ursids peaks 2026-12-22 (in 2d)"
+ ],
+ "points": 1719,
+ "empire": {
+  "desk": {
+   "realized_closed_pnl_usd": 999.01,
+   "net_cash_vs_allocations_usd": 333.83,
+   "open_positions": 1,
+   "open_position_strategies": [
+    "funding_rate_8h_ETH"
+   ],
+   "closed_trades": 30,
+   "strategies_tracked": 37,
+   "started_at": "2026-12-13T22:41:22Z",
+   "paper_only": true,
+   "last_close": {
+    "strategy": "funding_rate_8h",
+    "pnl_usd": -24.08,
+    "ts": 1797760800
+   }
+  },
+  "contests": {
+   "entered_submitted": 2,
+   "built_not_submitted": 4,
+   "staged_packet_files": 118,
+   "expired_missed": 7,
+   "parked": 2,
+   "source": "contest-ledger-internal.md (2026-12-18 audit)"
+  }
+ },
+ "published_at": "2026-12-20T06:25:57-05:00"
+}
