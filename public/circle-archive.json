@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-20",
+    "anomalies": [],
+    "counts": {
+      "quakes_global_m45": 18,
+      "quakes_local_m25": 2,
+      "biggest_quake_mag": 5.8,
+      "gw_alerts_week": 0,
+      "kp_latest": 1.33,
+      "kp_max_today": 1.67,
+      "aqi_max_today": 38,
+      "closest_neo_km": 30210933,
+      "moon_illum_pct": 83,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 1.33,
+      "kp_max_today": 1.67,
+      "biggest_quake_mag": 5.8,
+      "closest_neo_km": 30210933,
+      "aqi_max_today": 38,
+      "moon_illum_pct": 83,
+      "gw_alerts_week": 0,
+      "btc_usd": 46376,
+      "co2_ppm": "431.32",
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "01df0507986d116188d6b120ec4b1f8c6f71c1e6b0bc72e6023a98e00d92af25",
+    "hash": "f9d3675b9d45a00aac5d90e5fd20dbbe1a69da90bac9b80bc5e2aebfb2b46900"
+  },
+  {
     "date": "2026-12-19",
     "anomalies": [
       "M7.1 earthquake — East of Hokkaido, Japan"
