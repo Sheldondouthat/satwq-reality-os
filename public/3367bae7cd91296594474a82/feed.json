@@ -2801,29 +2801,9 @@
  ],
  "events": [
   {
-   "name": "Christmas Village at Draper Mercantile",
-   "when": "2026-12-20",
-   "cost": "not listed"
-  },
-  {
-   "name": "New River Voices Winter Concert \u2014 Christiansburg",
-   "when": "2026-12-20 15:00",
+   "name": "Pulaski County Sportsplex \u2014 FREE open-house tour day \u2014 LAST CHANCE",
+   "when": "2026-12-22 09:00",
    "cost": "Free"
-  },
-  {
-   "name": "Children's Christmas Play \u2014 First Baptist Narrows",
-   "when": "2026-12-20 18:00",
-   "cost": "Free"
-  },
-  {
-   "name": "Pulaski County Sportsplex \u2014 FREE open-house tour day",
-   "when": "2026-12-21",
-   "cost": "Free"
-  },
-  {
-   "name": "Granada Theater Christmas Movies begin \u2014 Bluefield ($5)",
-   "when": "2026-12-21 18:15",
-   "cost": "$5"
   },
   {
    "name": "Glass & Gather: Christmas Eve Eve \u2014 Princeton Hammer & Stain",
@@ -2882,6 +2862,11 @@
    "cost": "Free"
   },
   {
+   "name": "B.A.R.K. Ranger Dog Hike \u2014 Claytor Lake State Park",
+   "when": "2027-01-01 15:00",
+   "cost": "Free"
+  },
+  {
    "name": "Bluefield Holiday of Lights \u2014 final weekend",
    "when": "2027-01-01 18:00",
    "cost": "Free"
@@ -2899,6 +2884,11 @@
    "name": "Ice Skating at Mountain Lake, Pembroke",
    "when": "2027-01-02 10:00",
    "cost": "not listed"
+  },
+  {
+   "name": "Stuffed Animal Adoption \u2014 Blacksburg Library",
+   "when": "2027-01-02 12:00",
+   "cost": "Free"
   },
   {
    "name": "Sappy Saturday \u2014 maple syrup, Claytor Lake State Park, Dublin",
@@ -2944,6 +2934,16 @@
   {
    "name": "Winterplace tubing is CLOSED Tuesdays",
    "when": "2027-01-05"
+  },
+  {
+   "name": "Brick Blast \u2014 Christiansburg Library",
+   "when": "2027-01-05 16:30",
+   "cost": "Free"
+  },
+  {
+   "name": "Crafternoon for Kids \u2014 Blacksburg Library",
+   "when": "2027-01-05 16:30",
+   "cost": "Free"
   },
   {
    "name": "Bentley anchor \u2014 Parrott/Pulaski",
@@ -3075,20 +3075,18 @@
  "points": 2238,
  "empire": {
   "desk": {
-   "realized_closed_pnl_usd": 999.01,
-   "net_cash_vs_allocations_usd": 333.83,
-   "open_positions": 1,
-   "open_position_strategies": [
-    "funding_rate_8h_ETH"
-   ],
-   "closed_trades": 30,
+   "realized_closed_pnl_usd": 3196.26,
+   "net_cash_vs_allocations_usd": 2255.16,
+   "open_positions": 0,
+   "open_position_strategies": [],
+   "closed_trades": 49,
    "strategies_tracked": 37,
    "started_at": "2026-12-13T22:41:22Z",
    "paper_only": true,
    "last_close": {
-    "strategy": "funding_rate_8h",
-    "pnl_usd": -24.08,
-    "ts": 1797760800
+    "strategy": "futures_basis_TAO",
+    "pnl_usd": 73.27,
+    "ts": 1797980400
    }
   },
   "contests": {
@@ -3100,5 +3098,5 @@
    "source": "contest-ledger-internal.md (2026-12-18 audit)"
   }
  },
- "published_at": "2026-12-20T06:51:26-05:00"
+ "published_at": "2026-12-22T22:02:27-05:00"
 }
