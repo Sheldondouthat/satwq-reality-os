@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOTALITY — Live Wall</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230a1428'/><circle cx='8' cy='8' r='4' fill='none' stroke='%236fc3ff' stroke-width='1.6'/></svg>">
+<style>
+  :root{
+    --ink:#e8f1ff; --dim:#9db4d4; --faint:#6d84a5;
+    --glass:rgba(150,190,255,.07); --glass2:rgba(150,190,255,.13);
+    --line:rgba(160,200,255,.20); --line2:rgba(160,200,255,.38);
+    --red:#ff5d5d; --amber:#ffb347; --green:#52e6a4; --gold:#ffd75e;
+    --violet:#b79cff; --sky:#6fc3ff; --pink:#ff8fd0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); overflow:hidden;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(70,110,220,.28), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(120,60,200,.20), transparent 55%),
+      linear-gradient(160deg,#060b18 0%,#0a1428 55%,#070d1d 100%);
+  }
+  #app{display:flex; flex-direction:column; height:100vh; padding:10px 12px 8px; gap:8px}
+
+  /* ---------- header ---------- */
+  header{display:flex; align-items:center; gap:14px; padding:8px 14px;
+    background:var(--glass); border:1px solid var(--line); border-radius:14px;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)}
+  .brand{font-size:26px; font-weight:800; letter-spacing:.35em; white-space:nowrap}
+  .brand small{display:block; font-size:9px; letter-spacing:.3em; color:var(--dim); font-weight:600}
+  .hstat{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .hstat b{font-size:15px; white-space:nowrap}
+  .hstat span{font-size:10px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap}
+  .hspacer{flex:1}
+  .chip{padding:5px 10px; border-radius:999px; border:1px solid var(--line2);
+    font-size:11px; font-weight:700; letter-spacing:.06em; white-space:nowrap; background:rgba(0,0,0,.25)}
+  .chip.ok{color:var(--green); border-color:rgba(82,230,164,.5)}
+  .chip.stale{color:#fff; background:rgba(255,60,60,.28); border-color:var(--red)}
+  #stalebar{display:none; padding:6px 14px; border-radius:10px; font-size:12.5px; font-weight:600;
+    background:rgba(255,70,70,.14); border:1px solid rgba(255,93,93,.55); color:#ffd9d9}
+  #stalebar.show{display:block}
+  #stalebar b{color:#fff}
+
+  /* ---------- calendar frost band ---------- */
+  #calband{display:flex; gap:8px; overflow-x:auto; padding:8px 10px; border-radius:14px;
+    background:rgba(190,220,255,.10); border:1px solid var(--line2);
+    backdrop-filter:blur(22px) saturate(1.3); -webkit-backdrop-filter:blur(22px) saturate(1.3);
+    scrollbar-width:none}
+  #calband::-webkit-scrollbar{display:none}
+  .calchip{flex:0 0 auto; min-width:118px; padding:6px 10px; border-radius:10px;
+    background:rgba(10,20,40,.35); border:1px solid var(--line)}
+  .calchip .d{font-size:10px; color:var(--sky); font-weight:700; letter-spacing:.1em}
+  .calchip .l{font-size:12px; font-weight:600; line-height:1.25}
+  .calchip.soon{border-color:var(--amber); box-shadow:0 0 0 1px rgba(255,179,71,.35) inset}
+  .calchip .cd{font-size:10px; color:var(--amber); font-weight:700}
+
+  /* ---------- wall grid ---------- */
+  #wall{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:9px; padding-right:2px; scrollbar-width:thin}
+  .layer{display:flex; flex-direction:column; gap:6px}
+  .tiles{display:grid; gap:7px; grid-template-columns:repeat(auto-fill,minmax(172px,1fr));
+    grid-auto-rows:96px; grid-auto-flow:dense}
+  .sec{display:flex; align-items:center; gap:10px;
+    font-size:11px; font-weight:800; letter-spacing:.28em; color:var(--dim); text-transform:uppercase}
+  .sec::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line2),transparent)}
+  .tile{position:relative; border-radius:12px; padding:8px 10px; overflow:hidden;
+    background:var(--glass); border:1px solid var(--line);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    display:flex; flex-direction:column; gap:2px}
+  .tile:hover{background:var(--glass2)}
+  .tile .lab{font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--dim);
+    text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tile .big{font-size:21px; font-weight:800; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tile .mid{font-size:13.5px; font-weight:700; line-height:1.2; overflow:hidden;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical}
+  .tile .sub{font-size:11px; color:var(--dim); line-height:1.3; overflow:hidden;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+  .tile .move{margin-top:auto; font-size:10px; font-weight:700; letter-spacing:.05em; color:var(--gold);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tile.w2{grid-column:span 2}
+  .tile.h2{grid-row:span 2}
+  .up{color:var(--green)} .down{color:var(--red)} .warn{color:var(--amber)}
+  .tile.anom{border-color:rgba(255,93,93,.65); background:rgba(255,60,60,.10)}
+  .tile.anom .lab{color:#ff9d9d}
+  .tile.coll{border-color:rgba(255,215,94,.55); background:rgba(255,200,60,.08)}
+  .tile.coll .mid{-webkit-line-clamp:2}
+  .tile.coll .lab{color:var(--gold)}
+  .tile.opp{border-color:rgba(82,230,164,.45)}
+  .tile.front{border-color:rgba(183,156,255,.45)}
+  .tile.front .lab{color:var(--violet)}
+  .tile.emp{border-color:rgba(82,230,164,.35); background:rgba(40,200,140,.06)}
+  .stamp{position:absolute; top:6px; right:8px; font-size:10px; font-weight:900; letter-spacing:.08em;
+    padding:1px 6px; border:2px solid var(--red); color:var(--red); border-radius:4px;
+    transform:rotate(6deg); opacity:.9}
+  .stamp.b{border-color:var(--amber); color:var(--amber)}
+  .stamp.c{border-color:var(--dim); color:var(--dim)}
+  a{color:inherit; text-decoration:none}
+  .spark{align-self:stretch; margin-top:2px}
+  .evcost{color:var(--green); font-weight:800}
+
+  /* ---------- machine corner strip ---------- */
+  #machine{position:fixed; right:12px; bottom:10px; z-index:5; display:flex; gap:12px; align-items:center;
+    padding:6px 12px; border-radius:999px; font-size:11px; color:var(--dim);
+    background:rgba(8,14,28,.82); border:1px solid var(--line2);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px)}
+  #machine b{color:var(--ink)}
+  #machine .mlab{font-weight:800; letter-spacing:.2em; color:var(--faint); font-size:9.5px}
+  #fatal{display:none; padding:22px; font-size:15px; color:#ffd9d9}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">TOTALITY<small>LIVE WALL · GILES COUNTY / NRV · VIRGINIA</small></div>
+    <div class="hstat"><span>Edition — data as of</span><b id="h-asof">…</b></div>
+    <div class="hstat"><span>Feed merged</span><b id="h-pub">…</b></div>
+    <div class="hstat"><span>Data points</span><b id="h-points">…</b></div>
+    <div class="hspacer"></div>
+    <div class="chip" id="h-age">…</div>
+    <div class="chip ok" id="h-clock">…</div>
+  </header>
+  <div id="stalebar"></div>
+  <div id="calband" title="Calendar — frost band"></div>
+  <main id="wall"></main>
+  <div id="fatal"></div>
+</div>
+<div id="machine"><span class="mlab">MACHINE</span><span id="m-body">…</span></div>
+
+<script>
+"use strict";
+const ET = "America/New_York";
+const $ = id => document.getElementById(id);
+const fmtET = (iso, opts) => {
+  const d = new Date(iso); if (isNaN(d)) return String(iso||"");
+  return d.toLocaleString("en-US", Object.assign({timeZone:ET, month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}, opts||{}));
+};
+const fmtDay = iso => { const d=new Date(iso+"T12:00:00"); return isNaN(d)?iso:
+  d.toLocaleDateString("en-US",{timeZone:ET,weekday:"short",month:"short",day:"numeric"}); };
+const money = n => (n==null||isNaN(n)) ? "—" : (n<0?"−$":"$") + Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2});
+const num = (n,d=0) => (n==null||isNaN(n)) ? "—" : Number(n).toLocaleString("en-US",{maximumFractionDigits:d});
+const arrow = n => n>0 ? "▲" : n<0 ? "▼" : "■";
+const cls = n => n>0 ? "up" : n<0 ? "down" : "";
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ageStr = ms => { const m=Math.max(0,Math.round(ms/60000));
+  if (m<60) return m+"m"; const h=Math.floor(m/60); if (h<48) return h+"h "+(m%60)+"m";
+  return Math.floor(h/24)+"d "+(h%24)+"h"; };
+const daysUntil = iso => { const now=new Date(); const t=new Date(iso+"T12:00:00");
+  return Math.round((t - new Date(now.toLocaleDateString("en-US",{timeZone:ET})+" 12:00"))/86400000); };
+
+let FEED = null;
+
+/* tile factory — empty data returns "" (an empty window does not exist) */
+function T(o){
+  if (!o || o.body == null || o.body === "") return "";
+  const classes = ["tile", o.cls||"", o.w2?"w2":"", o.h2?"h2":""].join(" ");
+  return `<div class="${classes}">` +
+    (o.stamp ? `<div class="stamp ${o.stampCls||""}">${esc(o.stamp)}</div>` : "") +
+    (o.lab ? `<div class="lab">${esc(o.lab)}</div>` : "") +
+    o.body + (o.sub || "") +
+    (o.move ? `<div class="move">▸ ${esc(o.move)}</div>` : "") + `</div>`;
+}
+const big = (v,c) => `<div class="big ${c||""}">${v}</div>`;
+const mid = v => `<div class="mid">${v}</div>`;
+const sub = v => `<div class="sub">${v}</div>`;
+const SEC = name => `<div class="sec">${esc(name)}</div>`;
+
+/* ================= LAYER builders ================= */
+function layerAnomalies(f){
+  let out = SEC("1 · Anomalies — the weird is the signal");
+  let n = 0;
+  for (const a of (f.anomalies||[])){
+    out += T({cls:"anom", lab:"Anomaly · sev "+(a.severity??"—"),
+      body: mid(esc(a.text)), move:"investigate"}); n++;
+  }
+  if ((f.errors||[]).length)
+    out += T({cls:"anom", lab:"Feed health", w2:true,
+      body: mid((f.errors||[]).length+" collector errors this edition"),
+      sub: sub(esc((f.errors||[])[0])), move:"collector: check sources"}), n++;
+  return n ? out : "";
+}
+
+function computeCollisions(f){
+  const cols = [];
+  const cal = f.calendar||[];
+  const wx = ((f.weather||{}).periods||[]);
+  const wet = wx.find(p => /rain|snow|storm|shower|precip/i.test(p.short||""));
+  const soon = cal.find(c => { const d=daysUntil(c.date); return d>=0 && d<=3; });
+  if (soon && wet)
+    cols.push({a: soon.label+" — "+fmtDay(soon.date), b: wet.name+": "+wet.short+" ("+(wet.precip_prob??"—")+"% precip)",
+      text:"A dated clock lands inside a wet window", move:"stage around the weather"});
+  const built = ((f.empire||{}).contests||{}).built_not_submitted;
+  const dl = cal.find(c => /deadline|submit/i.test(c.label) && daysUntil(c.date)>=0);
+  if (built && dl)
+    cols.push({a: built+" builds sit unsubmitted", b: dl.label+" — "+fmtDay(dl.date),
+      text:"Finished work is parked in front of a live clock", move:"his tap: submit before the clock"});
+  const aur = (f.predictions||[]).find(p => p.kind==="aurora_tonight" && p.predicted_yes);
+  const sw = f.space_weather||{};
+  if (aur && sw.wind_speed_km_s)
+    cols.push({a:"Wall predicts aurora tonight", b:"Solar wind "+num(sw.wind_speed_km_s)+" km/s · flare "+(sw.flare_current_class||"—"),
+      text:"The prediction has live space weather behind it", move:"look north after dark"});
+  return cols;
+}
+function layerCollisions(f){
+  const cols = computeCollisions(f);
+  if (!cols.length) return "";
+  let out = SEC("2 · Collisions — two facts, one move");
+  for (const c of cols)
+    out += T({cls:"coll", lab:"Collision", w2:true,
+      body: mid(esc(c.a)+"  ×  "+esc(c.b)), sub: sub(esc(c.text)+" · computed on the wall from feed data"),
+      move: c.move});
+  return out;
+}
+
+function layerOpportunities(f){
+  let out = SEC("3 · Opportunities — money on the ground, with clocks");
+  let n = 0;
+  const ct = (f.empire||{}).contests||{};
+  if (ct.built_not_submitted)
+    out += T({cls:"opp", lab:"Built — his tap pending",
+      body: big(ct.built_not_submitted+" builds"), sub: sub("finished, unsubmitted — value parked"),
+      move:"his tap: submit"}), n++;
+  if (ct.staged_packet_files)
+    out += T({cls:"opp", lab:"Staged packets", body: big(num(ct.staged_packet_files)),
+      sub: sub("packets prepped and waiting")}), n++;
+  const now = Date.now();
+  for (const ev of (f.events||[])){
+    const t = new Date(String(ev.when).replace(" ","T"));
+    if (isNaN(t) || t.getTime() < now-36e5) continue;
+    if (n >= 14) break;
+    const free = /free/i.test(ev.cost||"");
+    out += T({cls:"opp", lab:"Local event · "+fmtDay(String(ev.when).slice(0,10)),
+      body: mid(esc(ev.name)),
+      sub: sub((ev.cost ? `cost <span class="evcost">${esc(ev.cost)}</span> · ` : "") +
+               "drive time: not fed"),
+      move: free ? "decide: go / skip — it is free" : "decide: go / skip"}); n++;
+  }
+  return n ? out : "";
+}
+
+function layerPredictions(f){
+  let out = SEC("4 · Predictions — graded, on the record");
+  let n = 0;
+  for (const p of (f.predictions||[])){
+    out += T({lab:"Prediction · "+esc(p.kind||""), w2:true,
+      body: mid(esc(p.claim)), sub: sub("made "+esc(p.made_local||"")+" · settles "+fmtET(p.settle_by)),
+      move:"the wall keeps score"}); n++;
+  }
+  const sc = f.scorecard||{};
+  if (sc.settled != null)
+    out += T({lab:"Scorecard", body: big(sc.settled+" settled"),
+      sub: sub(sc.settled ? (sc.correct+" correct") : "no predictions settled yet — the record is open"),
+      move:"grade every call"}), n++;
+  return n ? out : "";
+}
+
+function sparkline(vals, w=150, h=26){
+  const ok = vals.filter(v => v!=null && !isNaN(v));
+  if (ok.length < 2) return "";
+  const mn = Math.min(...ok), mx = Math.max(...ok), rg = (mx-mn)||1;
+  const pts = vals.map((v,i)=> v==null?null:( (i/(vals.length-1))*w ).toFixed(1)+","+(h-3-((v-mn)/rg)*(h-6)).toFixed(1)).filter(Boolean).join(" ");
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="#6fc3ff" stroke-width="1.6"/></svg>`;
+}
+
+function layerFrontier(f){
+  let out = SEC("5 · Frontier shelf");
+  let n = 0;
+  const sw = f.space_weather||{};
+  if (sw.wind_speed_km_s != null)
+    out += T({cls:"front", lab:"Solar wind", body: big(num(sw.wind_speed_km_s)+" km/s"),
+      sub: sub("density "+num(sw.density_p_cm3,1)+" p/cm³ · "+esc(sw.wind_at_local||""))}), n++;
+  if (sw.flare_current_class)
+    out += T({cls:"front", lab:"Solar flare — now", body: big(esc(sw.flare_current_class)),
+      sub: sub("latest max "+esc(sw.flare_latest_max_class||"—")+" · "+esc(sw.flare_latest_at_local||""))}), n++;
+  const au = f.aurora||{};
+  if (au.kp_now != null)
+    out += T({cls:"front", lab:"Aurora · Kp now", body: big(num(au.kp_now,2)),
+      sub: sub("3-day max Kp "+num(au.kp_max_3day,1)+(au.kp_max_3day>=5?" — VA chance possible":" — quiet")),
+      move: au.kp_max_3day>=5 ? "watch the northern sky" : ""}), n++;
+  const ast = (f.asteroids||{}).closest||[];
+  if (ast.length)
+    out += T({cls:"front", lab:"Closest asteroid", w2:true,
+      body: mid(esc(ast[0].name)+" — "+num(ast[0].miss_ld,1)+" lunar distances"),
+      sub: sub(esc(ast[0].when_local||"")+" · "+num(ast[0].size_m)+" m · "+num(ast[0].vel_kmh)+" km/h"+
+               ((f.asteroids||{}).count_week ? " · "+f.asteroids.count_week+" tracked this week" : ""))}), n++;
+  const mt = (f.meteors||{}).next;
+  if (mt)
+    out += T({cls:"front", lab:"Meteor shower", body: mid(esc(mt.name)),
+      sub: sub("peaks "+fmtDay(mt.peak)+" ("+mt.days_to_peak+"d)"),
+      move:"dark-sky night: look up"}), n++;
+  const iss = (f.satellites||{}).iss;
+  if (iss)
+    out += T({cls:"front", lab:"ISS", body: mid("ISS · "+num(iss.dist_mi)+" mi away"),
+      sub: sub(num(iss.velocity_mph)+" mph · alt "+num(iss.alt_mi)+" mi · "+esc(iss.visibility||""))}), n++;
+  for (const L of (Array.isArray(f.launches)?f.launches:[]).slice(0,3))
+    out += T({cls:"front", lab:"Launch · "+esc(L.provider||""), w2:true,
+      body: mid(esc(L.name)), sub: sub(esc(L.net_local||"")+" · "+esc(L.status||"")),
+      move:"watch the window"}), n++;
+  const ln = f.lightning||{};
+  out += T({cls:"front", lab:"Lightning — local",
+    body: big(((ln.windows||[]).length)+" strikes"),
+    sub: sub("in the collector's local windows this edition")}), n++;
+  return n ? out : "";
+}
+
+function layerEmpire(f){
+  let out = SEC("6 · The empire, live — the board is never zero");
+  let n = 0;
+  const d = (f.empire||{}).desk;
+  if (d){
+    out += T({cls:"emp", lab:"Paper desk — realized P&L", w2:true,
+      body: big(arrow(d.realized_closed_pnl_usd)+" "+money(d.realized_closed_pnl_usd), cls(d.realized_closed_pnl_usd)),
+      sub: sub(d.closed_trades+" closed trades · "+d.strategies_tracked+" strategies · paper only"),
+      move:"research instrument — gates before real money"}); n++;
+    out += T({cls:"emp", lab:"Desk — net cash vs allocations",
+      body: big(arrow(d.net_cash_vs_allocations_usd)+" "+money(d.net_cash_vs_allocations_usd), cls(d.net_cash_vs_allocations_usd)),
+      sub: sub(d.open_positions+" open position(s)")}); n++;
+    if (d.last_close)
+      out += T({cls:"emp", lab:"Desk — last close", w2:true,
+        body: mid(esc(d.last_close.strategy||"")),
+        sub: sub(money(d.last_close.pnl_usd)+" · "+fmtET(new Date((d.last_close.ts||0)*1000).toISOString()))}), n++;
+  }
+  const ct = (f.empire||{}).contests||{};
+  if (ct.entered_submitted != null)
+    out += T({cls:"emp", lab:"Contests — entered", body: big(num(ct.entered_submitted)),
+      sub: sub((ct.expired_missed??0)+" expired/missed · "+(ct.parked??0)+" parked by his word")}), n++;
+  const volvo = (f.calendar||[]).find(c => /volvo day one/i.test(c.label));
+  if (volvo){
+    const dd = daysUntil(volvo.date);
+    out += T({cls:"emp", lab:"Volvo Day One", body: big(dd+" days"),
+      sub: sub(fmtDay(volvo.date)), move:"the ramp is the move"}); n++;
+  }
+  if (f.points != null)
+    out += T({cls:"emp", lab:"Totality points", body: big(num(f.points)),
+      sub: sub("data points in this edition")}), n++;
+  return n ? out : "";
+}
+
+function layerChanges(f){
+  const ch = f.changes||{};
+  let out = SEC("7 · Change layer — what moved since the last edition");
+  let n = 0;
+  for (const h of (ch.news_new||[]).slice(0,3))
+    out += T({lab:"New since last edition", w2:true, body: mid(esc(h))}), n++;
+  for (const mv of (ch.crypto_movers||[]).slice(0,4))
+    out += T({lab:"Crypto mover — edition diff", body: big(esc(mv.sym), cls(mv.now-mv.was)),
+      sub: sub("was "+mv.was.toFixed(3)+" → now "+mv.now.toFixed(3)+" (collector diff, units as fed)")}), n++;
+  if (ch.quakes_delta_24h != null)
+    out += T({lab:"Quakes delta 24h", body: big(arrow(ch.quakes_delta_24h)+" "+ch.quakes_delta_24h, cls(ch.quakes_delta_24h)),
+      sub: sub("vs prior edition")}), n++;
+  if (ch.aircraft_delta != null)
+    out += T({lab:"Aircraft delta", body: big(arrow(ch.aircraft_delta)+" "+ch.aircraft_delta, cls(ch.aircraft_delta)),
+      sub: sub("in the local box, vs prior edition")}), n++;
+  for (const fl of (ch.river_trend_flips||[]))
+    out += T({lab:"River trend flip", body: mid(esc(String(fl)))}), n++;
+  return n ? out : "";
+}
+
+function layerLocal(f){
+  let out = SEC("Local — hyper-local, near-real-time");
+  let n = 0;
+  const per = ((f.weather||{}).periods||[]);
+  const cur = per[0];
+  if (cur)
+    out += T({lab:"Weather — "+esc(cur.name), w2:true, h2:true,
+      body: big(cur.temp+"°"+(cur.unit||"F")+" · "+esc(cur.short)),
+      sub: sub(esc(cur.detailed||"")+" Wind "+esc(cur.wind||"")+
+               (cur.precip_prob!=null?" · precip "+cur.precip_prob+"%":""))}), n++;
+  for (const p of per.slice(1,5))
+    out += T({lab:"Weather — "+esc(p.name), body: big(p.temp+"°"+(p.unit||"F")),
+      sub: sub(esc(p.short)+" · wind "+esc(p.wind||""))}), n++;
+  const om = (f.openmeteo||{}).current;
+  if (om)
+    out += T({lab:"Open-Meteo — now", body: big(num(om.temperature_2m,1)+"°F"),
+      sub: sub("feels "+num(om.apparent_temperature,1)+"° · humidity "+num(om.relative_humidity_2m)+"% · wind "+num(om.wind_speed_10m,1)+" mph")}), n++;
+  const aq = f.aqi||{};
+  if (aq.us_aqi != null)
+    out += T({lab:"Air quality", body: big("AQI "+num(aq.us_aqi), aq.us_aqi<=50?"up":"warn"),
+      sub: sub("PM2.5 "+num(aq.pm2_5,1)+" · ozone "+num(aq.ozone))}), n++;
+  const q = f.quakes||{};
+  if (q.count_24h != null)
+    out += T({lab:"Quakes 2.5+ — 24h", body: big(num(q.count_24h)),
+      sub: sub("week "+num(q.week_count)+" · largest "+(q.largest_day?("M"+q.largest_day.mag+" "+esc(q.largest_day.place)):"—"))}), n++;
+  for (const a of (f.aircraft||[]).slice(0,4))
+    out += T({lab:"Aircraft — local box", body: mid(esc(a.callsign||"?")),
+      sub: sub(num(a.dist_mi,1)+" mi · "+num(a.alt_ft)+" ft · "+num(a.speed_kts)+" kts")}), n++;
+  if ((f.aircraft||[]).length)
+    out += T({lab:"Aircraft — in box", body: big(num(f.aircraft.length)),
+      sub: sub("overhead in the Pembroke box this edition")}), n++;
+  const live = (f.cams||[]).filter(c => c.ok).length, tot = (f.cams||[]).length;
+  if (tot)
+    out += T({lab:"Local cams verified live", body: big(live+" / "+tot, live?"up":"warn"),
+      sub: sub(esc(((f.cams||[])[0]||{}).name||""))}), n++;
+  if (f.river)
+    out += T({lab:"River", w2:true, body: mid(esc(JSON.stringify(f.river).slice(0,90)))}), n++;
+  return n ? out : "";
+}
+
+function layerNews(f){
+  let out = SEC("News — graded, local first");
+  let n = 0;
+  const items = [...(f.news||[])].sort((a,b) => (b.local?1:0)-(a.local?1:0)).slice(0,10);
+  for (const it of items){
+    const g = (it.grade||"").toUpperCase();
+    out += T({lab:(it.local?"Local · ":"Wire · ")+esc(it.feed||""), w2:true,
+      stamp: g||null, stampCls: g==="A"?"":g==="B"?"b":"c",
+      body: mid(`<a href="${esc(it.link||"#")}" target="_blank" rel="noopener">${esc(it.title)}</a>`),
+      sub: sub(esc(it.summary||"")+" · "+esc(it.published_local||""))}); n++;
+  }
+  for (const h of (f.hn||[]).slice(0,4))
+    out += T({lab:"Hacker News", w2:true, body: mid(esc(h.title)), sub: sub("score "+num(h.score))}), n++;
+  return n ? out : "";
+}
+
+const px = p => { if (p==null||isNaN(p)) return "—";
+  if (p>=100) return num(p); if (p>=1) return num(p,2);
+  if (p>=0.01) return num(p,4); return String(Number(p.toPrecision(2))); };
+
+function layerCrypto(f){
+  const list = f.crypto||[];
+  if (!list.length) return "";
+  let out = SEC("Markets — crypto board");
+  const majors = list.filter(c => ["BTC","ETH"].includes(c.sym));
+  const movers = [...list].sort((a,b) => Math.abs(b.chg24)-Math.abs(a.chg24)).slice(0,10);
+  for (const c of [...majors, ...movers.filter(m => !majors.includes(m))].slice(0,12))
+    out += T({lab: esc(c.sym)+" · "+esc(c.name||""),
+      body: big("$"+px(c.price), cls(c.chg24)),
+      sub: sub(`<span class="${cls(c.chg24)}">${arrow(c.chg24)} ${num(c.chg24,2)}% 24h</span> · ${num(c.chg7d,2)}% 7d · ATH ${num(c.ath_dist_pct,1)}%`)});
+  return out;
+}
+
+/* ================= chrome ================= */
+function renderCalendar(f){
+  const band = $("calband");
+  const items = (f.calendar||[]).filter(c => daysUntil(c.date) >= -0);
+  band.innerHTML = items.map(c => {
+    const d = daysUntil(c.date);
+    return `<div class="calchip ${d<=3?"soon":""}"><div class="d">${esc(fmtDay(c.date).toUpperCase())}</div>`+
+      `<div class="l">${esc(c.label)}</div><div class="cd">${d===0?"TODAY":d===1?"tomorrow":"in "+d+"d"}</div></div>`;
+  }).join("") || `<div class="calchip"><div class="l">No dated items in feed</div></div>`;
+}
+
+function renderMachine(f){
+  const s = f.system||{};
+  const parts = [];
+  if (s.ram_load_pct != null) parts.push(`RAM <b>${num(s.ram_load_pct)}%</b>`);
+  if (s.disk_free_gb != null) parts.push(`DISK FREE <b>${num(s.disk_free_gb)} GB</b>`);
+  if (s.uptime_h != null) parts.push(`UP <b>${num(s.uptime_h,1)}h</b>`);
+  if (s.battery_pct != null) parts.push(`BATT <b>${num(s.battery_pct)}%${s.ac_power?" · AC":""}</b>`);
+  if (f.gpu) { const g = String(f.gpu).split(","); parts.push(`GPU <b>${esc((g[1]||"").trim())}°C</b>`); }
+  if (f.points != null) parts.push(`POINTS <b>${num(f.points)}</b>`);
+  $("m-body").innerHTML = parts.join(" · ") || "no machine data in feed";
+}
+
+function sectionize(html){
+  return html.split(/(?=<div class="sec">)/).filter(Boolean).map(p => {
+    const m = p.match(/^(<div class="sec">[\s\S]*?<\/div>)([\s\S]*)$/);
+    return m ? `<div class="layer">${m[1]}<div class="tiles">${m[2]}</div></div>`
+             : `<div class="layer"><div class="tiles">${p}</div></div>`;
+  }).join("");
+}
+
+function render(f){
+  FEED = f;
+  const gen = f.generated_at, pub = f.published_at;
+  $("h-asof").textContent = gen ? fmtET(gen) + " ET" : "unknown";
+  $("h-pub").textContent = pub ? fmtET(pub) + " ET" : "—";
+  $("h-points").textContent = f.points != null ? num(f.points) : "—";
+  const ageMs = gen ? (Date.now() - new Date(gen).getTime()) : null;
+  const stale = ageMs != null && ageMs > 2*3600e3;
+  const chip = $("h-age");
+  chip.textContent = ageMs == null ? "AGE UNKNOWN" : ("DATA AGE " + ageStr(ageMs).toUpperCase());
+  chip.className = "chip" + (stale ? " stale" : " ok");
+  const bar = $("stalebar");
+  if (stale){
+    bar.className = "show";
+    bar.innerHTML = `⚠ <b>STALE EDITION</b> — collector data as of <b>${esc(fmtET(gen))} ET</b> (${esc(ageStr(ageMs))} old). ` +
+      `The collector has not published a newer edition; the wall shows the newest data that exists, labeled, never faked. ` +
+      `▸ MOVE: restore the collector cadence on the Envy.`;
+  } else bar.className = "";
+  renderCalendar(f);
+  $("wall").innerHTML = sectionize(
+    layerAnomalies(f) + layerCollisions(f) + layerOpportunities(f) +
+    layerPredictions(f) + layerFrontier(f) + layerEmpire(f) +
+    layerChanges(f) + layerLocal(f) + layerNews(f) + layerCrypto(f));
+  renderMachine(f);
+}
+
+function tickClock(){
+  const now = new Date();
+  $("h-clock").textContent = now.toLocaleTimeString("en-US",{timeZone:ET,hour:"numeric",minute:"2-digit",second:"2-digit"}) + " ET";
+  if (FEED && FEED.generated_at){
+    const ageMs = Date.now() - new Date(FEED.generated_at).getTime();
+    const chip = $("h-age");
+    chip.textContent = "DATA AGE " + ageStr(ageMs).toUpperCase();
+    chip.className = "chip" + (ageMs > 2*3600e3 ? " stale" : " ok");
+  }
+}
+
+async function load(){
+  try {
+    const r = await fetch("feed.json?ts=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error("feed HTTP " + r.status);
+    render(await r.json());
+  } catch (e) {
+    const el = $("fatal");
+    el.style.display = "block";
+    el.textContent = "FEED UNAVAILABLE — " + e.message + ". The wall does not invent data. ▸ MOVE: run the publisher.";
+  }
+}
+load();
+setInterval(load, 5*60*1000);       /* fast layers refresh inside the hour */
+setInterval(tickClock, 1000);
+tickClock();
+</script>
+</body>
+</html>
