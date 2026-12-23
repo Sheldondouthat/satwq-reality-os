@@ -512,8 +512,16 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.54058982d6099ee6a472f92fb773b90cc00fa28f.001.1": "2026-12-23T17:20:43.745Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.717dd971a53f76c1fb0add94fdbb29255118a84e.001.1": "2026-12-23T17:20:43.745Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.94066c960c4730800d8cf8a5a537d9e58237cb50.001.1": "2026-12-23T17:20:43.745Z",
-    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9a608288686a81737410b4f97cb5394b41d4f89.001.1": "2026-12-23T17:20:43.745Z"
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9a608288686a81737410b4f97cb5394b41d4f89.001.1": "2026-12-23T17:20:43.745Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3e213a6c776c6de4526e183ba690629f7cb42a16.001.1": "2026-12-23T22:04:42.532Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f7eacd726f56a16ad2338be6347bc9a4854a74fb.001.1": "2026-12-23T22:04:42.532Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.45896d89d6b5e86dcf7a9a937ad81ff5a34ae0e9.001.1": "2026-12-23T22:04:42.532Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.351af24b4c497a8ac3cc14e28cebe632700e104d.001.1": "2026-12-23T22:04:42.532Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b3cd33a782876d264651dfe65f113a08440180d.001.1": "2026-12-23T22:04:42.532Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f86d18aa7fb1fb8b4b7d89e81a4009c7e1e76f66.001.1": "2026-12-23T22:04:42.532Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c27e15aa474ce501aa7e221ae0d45b0aab534b9.001.1": "2026-12-23T22:04:42.532Z",
+    "faa:gdp:MSP": "2026-12-23T22:04:42.532Z"
   },
-  "updatedAt": "2026-12-23T17:20:43.745Z",
+  "updatedAt": "2026-12-23T22:04:42.532Z",
   "topic": "satwq-alerts"
 }
