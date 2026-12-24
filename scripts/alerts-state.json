@@ -534,8 +534,12 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d39cc6cd74c4ed3fbc81ee79027838bd4bd79544.001.1": "2026-12-24T02:40:41.385Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7fd2bedcd44f20aedfba5d63d539c32460a72b28.001.1": "2026-12-24T02:40:41.385Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.49f9ce2401815a3ed2c0fe0dfb2005d43360682c.001.1": "2026-12-24T02:40:41.385Z",
-    "mirova:223020:23-Dec-2026 23:48:01": "2026-12-24T02:40:41.385Z"
+    "mirova:223020:23-Dec-2026 23:48:01": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1461e9af8f34b1bf4f8a48f6d2776f4bfc3e1245.001.1": "2026-12-24T16:45:08.616Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8be57560870df85abfac1592bda088c7b8c0061.001.1": "2026-12-24T16:45:08.616Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c2a4cee0b6faa7331d695b1d63d6cb4182f8294e.001.1": "2026-12-24T16:45:08.616Z",
+    "faa:closure:CDW": "2026-12-24T16:45:08.616Z"
   },
-  "updatedAt": "2026-12-24T09:26:07.690Z",
+  "updatedAt": "2026-12-24T16:45:08.616Z",
   "topic": "satwq-alerts"
 }
