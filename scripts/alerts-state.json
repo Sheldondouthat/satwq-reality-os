@@ -520,8 +520,22 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b3cd33a782876d264651dfe65f113a08440180d.001.1": "2026-12-23T22:04:42.532Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f86d18aa7fb1fb8b4b7d89e81a4009c7e1e76f66.001.1": "2026-12-23T22:04:42.532Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c27e15aa474ce501aa7e221ae0d45b0aab534b9.001.1": "2026-12-23T22:04:42.532Z",
-    "faa:gdp:MSP": "2026-12-23T22:04:42.532Z"
+    "faa:gdp:MSP": "2026-12-23T22:04:42.532Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fea2d696e5ceed426b4e386634448ed230888b0b.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.621c5899b14d9df1f9acd38c3f4be1334817fbc4.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.52eab2f66fcaa6170523279456a0a52042868db3.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8ab86c31b1170309bde6bb78c4d268a61d4feb4.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8c5fe462cd6537670174ed423f1ee3458b615571.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.52e60c5c844a0e270213b454c284137ff2a5bbc3.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.54d794760154e46efe1af0b15ec1dbb73c6eaa0f.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f279af6116f339a35bcc4da41fc11827b7b77307.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.36dd499b8829f95d2504bb93c5fbe7cd44c19642.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.49ab43f403dd9c394437832df575d0d9420f9a17.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d39cc6cd74c4ed3fbc81ee79027838bd4bd79544.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7fd2bedcd44f20aedfba5d63d539c32460a72b28.001.1": "2026-12-24T02:40:41.385Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.49f9ce2401815a3ed2c0fe0dfb2005d43360682c.001.1": "2026-12-24T02:40:41.385Z",
+    "mirova:223020:23-Dec-2026 23:48:01": "2026-12-24T02:40:41.385Z"
   },
-  "updatedAt": "2026-12-23T22:04:42.532Z",
+  "updatedAt": "2026-12-24T02:40:41.385Z",
   "topic": "satwq-alerts"
 }
