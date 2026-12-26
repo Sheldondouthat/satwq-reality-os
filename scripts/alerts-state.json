@@ -551,8 +551,9 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8437ae44445b1cf795bc9b537d0fb6d9830cecc8.001.1": "2026-12-25T01:53:11.270Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f297152074d47bb9c327c7de2153be49fc0507a.001.1": "2026-12-25T08:45:22.839Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.56ed905fc9c925a5c353c996d412b5ddf9ee6b72.001.1": "2026-12-25T08:45:22.839Z",
-    "faa:closure:LMT": "2026-12-25T08:45:22.839Z"
+    "faa:closure:LMT": "2026-12-25T08:45:22.839Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99bf0ef03aa69c52e899db91def3d08d46378625.001.1": "2026-12-26T07:50:01.000Z"
   },
-  "updatedAt": "2026-12-26T01:30:36.996Z",
+  "updatedAt": "2026-12-26T07:50:01.000Z",
   "topic": "satwq-alerts"
 }
