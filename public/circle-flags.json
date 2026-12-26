@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T11:16:06.089Z",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T11:16:08.292Z",
   "flags": [],
   "counts": {
-    "quakes_global_m45": 12,
+    "quakes_global_m45": 9,
     "quakes_local_m25": 4,
-    "biggest_quake_mag": 5.3,
+    "biggest_quake_mag": 5.5,
     "gw_alerts_week": 0,
-    "kp_latest": 3.33,
-    "kp_max_today": 3.33,
+    "kp_latest": 1.33,
+    "kp_max_today": 1.33,
     "aqi_max_today": 35,
-    "closest_neo_km": 8786966,
-    "moon_illum_pct": 97,
+    "closest_neo_km": 29079940,
+    "moon_illum_pct": 92,
     "space_headlines": 5,
     "local_outlets_live": 2
   }
