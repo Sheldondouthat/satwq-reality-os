@@ -553,6 +553,6 @@
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.56ed905fc9c925a5c353c996d412b5ddf9ee6b72.001.1": "2026-12-25T08:45:22.839Z",
     "faa:closure:LMT": "2026-12-25T08:45:22.839Z"
   },
-  "updatedAt": "2026-12-25T21:20:06.674Z",
+  "updatedAt": "2026-12-26T01:30:36.996Z",
   "topic": "satwq-alerts"
 }
