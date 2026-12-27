@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-27",
+    "anomalies": [],
+    "counts": {
+      "quakes_global_m45": 10,
+      "quakes_local_m25": 5,
+      "biggest_quake_mag": 5.5,
+      "gw_alerts_week": 0,
+      "kp_latest": 1.33,
+      "kp_max_today": 1.33,
+      "aqi_max_today": 38,
+      "closest_neo_km": 17224365,
+      "moon_illum_pct": 85,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 1.33,
+      "kp_max_today": 1.33,
+      "biggest_quake_mag": 5.5,
+      "closest_neo_km": 17224365,
+      "aqi_max_today": 38,
+      "moon_illum_pct": 85,
+      "gw_alerts_week": 0,
+      "btc_usd": 49741,
+      "co2_ppm": null,
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "61f526133af1f7de1902caf4bb334d6988c33a0f7be5c4d6bcf68824eb619f08",
+    "hash": "b870cd82f902e33da2673564c088b1714b72c27c8aafa631eee8d193b1fffa7c"
+  },
+  {
     "date": "2026-12-26",
     "anomalies": [],
     "counts": {
