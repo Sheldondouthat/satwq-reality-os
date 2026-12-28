@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-28",
+    "anomalies": [
+      "Quake clustering — 4 M4.5+ events in 24 h around Greece (swarm/aftershock pattern, computed from the feed)"
+    ],
+    "counts": {
+      "quakes_global_m45": 17,
+      "quakes_local_m25": 4,
+      "biggest_quake_mag": 5.8,
+      "gw_alerts_week": 0,
+      "kp_latest": 0.67,
+      "kp_max_today": 1.33,
+      "aqi_max_today": 29,
+      "closest_neo_km": null,
+      "moon_illum_pct": 76,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 0.67,
+      "kp_max_today": 1.33,
+      "biggest_quake_mag": 5.8,
+      "closest_neo_km": null,
+      "aqi_max_today": 29,
+      "moon_illum_pct": 76,
+      "gw_alerts_week": 0,
+      "btc_usd": 48358,
+      "co2_ppm": "431.27",
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "b870cd82f902e33da2673564c088b1714b72c27c8aafa631eee8d193b1fffa7c",
+    "hash": "bf98e6d7950dc21bb93ad53e679436f71912c13d056dad121021eb939d549704"
+  },
+  {
     "date": "2026-12-27",
     "anomalies": [],
     "counts": {
