@@ -1,17 +1,20 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T11:16:06.047Z",
-  "flags": [],
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T11:16:08.058Z",
+  "flags": [
+    "M6.0 earthquake — 144 km S of Boyolangu, Indonesia",
+    "M6.0 earthquake — 50 km WNW of San Antonio de los Cobres, Argentina"
+  ],
   "counts": {
-    "quakes_global_m45": 10,
-    "quakes_local_m25": 4,
-    "biggest_quake_mag": 5.3,
+    "quakes_global_m45": 13,
+    "quakes_local_m25": 2,
+    "biggest_quake_mag": 6,
     "gw_alerts_week": 0,
-    "kp_latest": 4,
-    "kp_max_today": 4,
-    "aqi_max_today": 27,
-    "closest_neo_km": 43967185,
-    "moon_illum_pct": 65,
+    "kp_latest": 2.33,
+    "kp_max_today": 3.33,
+    "aqi_max_today": 39,
+    "closest_neo_km": 35820112,
+    "moon_illum_pct": 44,
     "space_headlines": 5,
     "local_outlets_live": 2
   }

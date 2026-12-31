@@ -1,5 +1,39 @@
 [
   {
+    "date": "2026-12-31",
+    "anomalies": [
+      "M6.0 earthquake — 144 km S of Boyolangu, Indonesia",
+      "M6.0 earthquake — 50 km WNW of San Antonio de los Cobres, Argentina"
+    ],
+    "counts": {
+      "quakes_global_m45": 13,
+      "quakes_local_m25": 2,
+      "biggest_quake_mag": 6,
+      "gw_alerts_week": 0,
+      "kp_latest": 2.33,
+      "kp_max_today": 3.33,
+      "aqi_max_today": 39,
+      "closest_neo_km": 35820112,
+      "moon_illum_pct": 44,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 2.33,
+      "kp_max_today": 3.33,
+      "biggest_quake_mag": 6,
+      "closest_neo_km": 35820112,
+      "aqi_max_today": 39,
+      "moon_illum_pct": 44,
+      "gw_alerts_week": 0,
+      "btc_usd": 51021,
+      "co2_ppm": null,
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "5c11a32405805bafd35b984aa18fc0e441f71fd2c8e22d8462105520163ab9f9",
+    "hash": "6fb038544856073dab707195108ff7474842b7f5430464a7a082e9eb76d73f8e"
+  },
+  {
     "date": "2026-12-29",
     "anomalies": [],
     "counts": {
