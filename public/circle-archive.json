@@ -1,5 +1,36 @@
 [
   {
+    "date": "2027-01-01",
+    "anomalies": [],
+    "counts": {
+      "quakes_global_m45": 7,
+      "quakes_local_m25": 2,
+      "biggest_quake_mag": 5.1,
+      "gw_alerts_week": 0,
+      "kp_latest": 2.67,
+      "kp_max_today": 2.67,
+      "aqi_max_today": 51,
+      "closest_neo_km": null,
+      "moon_illum_pct": 33,
+      "space_headlines": 5,
+      "local_outlets_live": 2
+    },
+    "snapshot": {
+      "kp_latest": 2.67,
+      "kp_max_today": 2.67,
+      "biggest_quake_mag": 5.1,
+      "closest_neo_km": null,
+      "aqi_max_today": 51,
+      "moon_illum_pct": 33,
+      "gw_alerts_week": 0,
+      "btc_usd": 49589,
+      "co2_ppm": "431.96",
+      "oni_anomaly": "+2.73"
+    },
+    "prev_hash": "6fb038544856073dab707195108ff7474842b7f5430464a7a082e9eb76d73f8e",
+    "hash": "ca9f1ce2ca203d5a2703dff27439067d6240579aa653cc83a2fe79131a9ae474"
+  },
+  {
     "date": "2026-12-31",
     "anomalies": [
       "M6.0 earthquake — 144 km S of Boyolangu, Indonesia",
