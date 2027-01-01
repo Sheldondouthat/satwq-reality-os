@@ -576,8 +576,9 @@
     "quake:us7000u9d2": "2026-12-30T18:28:17.931Z",
     "quake:us7000u9hv": "2026-12-31T05:55:13.373Z",
     "mirova:223020:31-Dec-2026 02:00:00": "2026-12-31T05:55:13.373Z",
-    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e352c1d69c5ef476ee2388235247a289239c5fb.001.1": "2026-12-31T14:04:51.220Z"
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e352c1d69c5ef476ee2388235247a289239c5fb.001.1": "2026-12-31T14:04:51.220Z",
+    "faa:closure:IDA": "2027-01-01T09:28:56.558Z"
   },
-  "updatedAt": "2027-01-01T01:50:12.161Z",
+  "updatedAt": "2027-01-01T09:28:56.558Z",
   "topic": "satwq-alerts"
 }
