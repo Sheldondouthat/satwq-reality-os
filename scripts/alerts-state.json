@@ -577,8 +577,23 @@
     "quake:us7000u9hv": "2026-12-31T05:55:13.373Z",
     "mirova:223020:31-Dec-2026 02:00:00": "2026-12-31T05:55:13.373Z",
     "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e352c1d69c5ef476ee2388235247a289239c5fb.001.1": "2026-12-31T14:04:51.220Z",
-    "faa:closure:IDA": "2027-01-01T09:28:56.558Z"
+    "faa:closure:IDA": "2027-01-01T09:28:56.558Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.94f01ee55cfc1e78db57c4f5d22fda1fb66ac829.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.60cff9035c862f95462692d2072c333186727e0b.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c42b4e41a2b0a1f788a09acad5b1c4ebf4251329.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aa8ac0d8f86fa22c0f7a24f3e31d303314914b13.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.439124407ccd85a62173b4f41fe060691519cefb.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bded82d7cc1074d57cf9d1f01a734b3f804654d.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.df7be59506615db8871292f3c7b701626757ec96.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3379522d722a95f48ba602f391af0167a8d3d6a3.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e50119dc10c7b8cd9fb0c999c5ce4dc01ad82d6.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.da2b3ce88154bdde7b78ff418ebfe2b94b951cf0.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cad945f8b0548dcf002752bf7007a4602740456e.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9c7bcc82ce9096349c6dde4d70e402e561be05bb.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.16733bfe2f6880f00f4e463e3fd29dbea4a8b676.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c10c14747995341de825002e89a3fbbf02e64fbc.001.1": "2027-01-01T17:39:59.268Z",
+    "nws:https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf87b31fb3b88286d4c4ef5c39071f92020c16ca.001.1": "2027-01-01T17:39:59.268Z"
   },
-  "updatedAt": "2027-01-01T09:28:56.558Z",
+  "updatedAt": "2027-01-01T17:39:59.268Z",
   "topic": "satwq-alerts"
 }
